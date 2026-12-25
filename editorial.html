@@ -1778,12 +1778,22 @@ html[data-mx-header=hidden] .site-header:not(:focus-within) {
 .site-header .brand-lockup {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
 }
 .site-header .brand-lockup img {
-  width: 24px !important;
-  height: 24px !important;
-  opacity: .9;
+  width: 38px !important;
+  height: 38px !important;
+  opacity: 1 !important;
+  transition: transform .45s var(--sa-ease);
+}
+.site-header .brand-lockup:hover img {
+  transform: scale(1.05);
+}
+@media (max-width: 899px) {
+  .site-header .brand-lockup img {
+    width: 32px !important;
+    height: 32px !important;
+  }
 }
 .site-header .header-wordmark {
   position: static !important;
@@ -1833,6 +1843,29 @@ html[data-mx-header=hidden] .site-header:not(:focus-within) {
 }
 .site-header .desktop-nav a.active {
   color: var(--accent) !important;
+}
+/* Dual-span vertical roll hover on desktop nav links (Sun-Ad signature) */
+.sa-nav-roll {
+  position: relative;
+  display: inline-grid;
+  overflow: hidden;
+  line-height: 1.3;
+}
+.sa-nav-roll > span {
+  grid-area: 1 / 1;
+  transition: transform .48s var(--sa-ease);
+}
+.sa-nav-roll > span:last-child {
+  transform: translate3d(0, 115%, 0);
+  color: var(--accent);
+}
+@media (hover: hover) {
+  .site-header .desktop-nav a:hover .sa-nav-roll > span:first-child {
+    transform: translate3d(0, -115%, 0);
+  }
+  .site-header .desktop-nav a:hover .sa-nav-roll > span:last-child {
+    transform: translate3d(0, 0, 0);
+  }
 }
 .site-header .header-actions {
   grid-column: 4 !important;
@@ -1987,14 +2020,33 @@ main#main-content {
 }
 .sa-hero__title {
   margin: 0;
-  font: 500 clamp(24px, 2.5vw, 38px)/1.56 var(--font-display);
-  letter-spacing: .05em;
+  font: 700 clamp(34px, 4vw, 60px)/1.22 var(--font-display);
+  letter-spacing: -.03em;
   color: var(--ink);
-  text-wrap: balance;
+}
+.sa-hero__morph {
+  display: inline-block;
+  color: var(--accent);
+}
+.sa-hero__morph .letter-morph,
+.sa-hero__morph .letter-morph__word {
+  color: inherit;
 }
 html[lang=en] .sa-hero__title {
-  font: 400 clamp(30px, 3.2vw, 48px)/1.22 var(--font-display);
-  letter-spacing: -.02em;
+  font: 500 clamp(34px, 3.8vw, 56px)/1.18 var(--font-display);
+  letter-spacing: -.025em;
+}
+
+/* Calm Hero entrance choreography (easeOutQuart, zero bounce) */
+@media (prefers-reduced-motion: no-preference) {
+  .sa-hero__kicker { animation: saHeroRise .85s var(--sa-ease) .04s both; }
+  .sa-hero__title { animation: saHeroRise .95s var(--sa-ease) .10s both; }
+  .sa-hero__sub { animation: saHeroRise .95s var(--sa-ease) .18s both; }
+  .sa-hero__bottom { animation: saHeroRise 1.05s var(--sa-ease) .24s both; }
+}
+@keyframes saHeroRise {
+  from { opacity: 0; transform: translate3d(0, 32px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
 }
 .sa-hero__sub {
   margin: 0;
@@ -2710,6 +2762,88 @@ html[data-theme=dark] .sa-marquee__item {
   .sa-small-card__media img {
     transition: none;
   }
+}
+
+/* ---------- 10. Harajuku Sun-Ad Scroll-Triggered Image Reveals, Hairline Rules & Subtle Parallax ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .sa-reveal {
+    opacity: 0;
+    transform: translate3d(0, 56px, 0);
+    transition:
+      opacity .92s cubic-bezier(.445, .05, .55, .95),
+      transform 1.1s var(--sa-ease);
+    will-change: opacity, transform;
+  }
+  .sa-reveal.is-sa-in {
+    opacity: 1;
+    transform: translate3d(0, var(--sa-py, 0px), 0);
+  }
+  /* Asymmetric stagger for sparse row right card */
+  .sa-sparse-row > .sa-small-card:nth-child(2).sa-reveal {
+    transition-delay: .12s;
+  }
+  /* Inner image soft architectural settle: scale 1.09 -> 1.0 */
+  .sa-reveal .sa-plate__media img,
+  .sa-reveal .sa-small-card__media img,
+  .sa-reveal .sa-ai-triptych img,
+  .sa-reveal .ed-work__image img,
+  .sa-reveal .ed-archive-item__image img {
+    transform: scale(1.09);
+    opacity: .85;
+    transition:
+      transform 1.35s var(--sa-ease),
+      opacity .95s var(--sa-ease) !important;
+  }
+  .sa-reveal.is-sa-in .sa-plate__media img,
+  .sa-reveal.is-sa-in .sa-small-card__media img,
+  .sa-reveal.is-sa-in .sa-ai-triptych img,
+  .sa-reveal.is-sa-in .ed-work__image img,
+  .sa-reveal.is-sa-in .ed-archive-item__image img {
+    transform: scale(1);
+    opacity: 1;
+  }
+  /* Keep hover zoom crisp after reveal completes */
+  @media (hover: hover) {
+    .sa-plate.is-sa-in:hover .sa-plate__media img {
+      transform: scale(1.032) !important;
+      transition-duration: .95s !important;
+    }
+    .sa-small-card.is-sa-in:hover .sa-small-card__media img {
+      transform: scale(1.038) !important;
+      transition-duration: .95s !important;
+    }
+    .sa-plate.is-sa-in:hover .sa-ai-triptych img {
+      transform: scale(1.04) !important;
+      transition-duration: .95s !important;
+    }
+  }
+  /* Staggered AI triptych frames */
+  .sa-ai-row .sa-ai-triptych figure:nth-child(2) img { transition-delay: .09s !important; }
+  .sa-ai-row .sa-ai-triptych figure:nth-child(3) img { transition-delay: .18s !important; }
+
+  /* Horizontal hairline rules drawing left-to-right (Sun-Ad signature) */
+  .home-page #approach .approach-services article {
+    position: relative;
+    border-top: 0 !important;
+  }
+  .home-page #approach .approach-services article::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    height: 1px;
+    background: var(--sa-dark-line);
+    transform-origin: left center;
+    transform: scaleX(0);
+    transition: transform 1.05s var(--sa-ease);
+  }
+  .home-page #approach .approach-services article.is-sa-in::after {
+    transform: scaleX(1);
+  }
+  .home-page #approach .approach-services article:nth-child(2) { transition-delay: .08s; }
+  .home-page #approach .approach-services article:nth-child(3) { transition-delay: .16s; }
+  .home-page #approach .approach-services article:nth-child(4) { transition-delay: .24s; }
 }
 </style></head><body>
 <div id="root"></div><noscript>请用浏览器打开此文件，并允许 JavaScript 以查看完整作品集。</noscript>
@@ -7870,10 +8004,24 @@ function SunAdHero({language}) {
         h('p', {className: 'sa-hero__kicker'}, tr('BRAND VISUAL DESIGNER · 2025 — 2026', 'BRAND VISUAL DESIGNER · 2025 — 2026')),
         h(
           'h1',
-          {id: 'home-title', className: 'sa-hero__title'},
-          zh
-            ? h(b.Fragment, null, '你好，我是陈晓奕。', h('br'), '专注品牌识别、包装系统与商业视觉落地。')
-            : h(b.Fragment, null, 'Hello, I’m Xiaoyi Chen.', h('br'), 'Brand identity, packaging & visual systems.')
+          {
+            id: 'home-title',
+            className: 'sa-hero__title',
+            'aria-label': tr('我是陈晓奕，品牌视觉设计师。', 'Xiaoyi Chen, brand designer'),
+          },
+          tr('我是陈晓奕，', 'Xiaoyi Chen'),
+          h('br'),
+          h(
+            'span',
+            {className: 'sa-hero__morph'},
+            h(kT, {
+              key: language,
+              words: ST[language],
+              interval: 3900,
+              duration: 480,
+              pauseHint: tr('悬停或聚焦文字可暂停切换', 'Hover or focus to pause'),
+            })
+          )
         )
       ),
       h(
@@ -8410,6 +8558,142 @@ function SunAdRoomButton({language}) {
       const el = document.elementFromPoint(mx, my)
       if (!el || !el.closest(SEL)) setBadge(false)
     }, {passive: true})
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot)
+  else boot()
+})()
+
+// Harajuku Sun-Ad editorial motion suite:
+// 1. Scroll-triggered image reveal (easeOutQuart 64px rise + inner scale 1.09 -> 1.0 + staggered rhythm)
+// 2. Hairline dividers drawing left-to-right (scaleX 0 -> 1)
+// 3. Dual-span vertical roll hover on desktop navigation links
+// 4. Subtle vertical scroll parallax on asymmetric Works card & About visual
+;(function mountSunAdEditorialMotion() {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return
+
+  const seenReveal = new WeakSet()
+  const revealObs = new IntersectionObserver(
+    entries => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return
+        entry.target.classList.add('is-sa-in')
+        revealObs.unobserve(entry.target)
+      })
+    },
+    {threshold: 0.06, rootMargin: '0px 0px -4% 0px'}
+  )
+
+  const REVEAL_SEL = [
+    '.sa-works__head',
+    '.sa-plate',
+    '.sa-small-card',
+    '.sa-ai-row',
+    '.sa-works__more',
+    '.home-page #approach .approach-intro',
+    '.home-page #approach .approach-services article',
+    '.home-page #about .about-image',
+    '.home-page #about .about-copy',
+    '.home-page #visual-archive .home-section__heading',
+    '.sa-footer-top',
+    '.sa-footer-next',
+    '.ed-work',
+    '.ed-archive-item',
+  ].join(', ')
+
+  function scanReveals(root) {
+    if (!root || !root.querySelectorAll) return
+    const vh = window.innerHeight
+    root.querySelectorAll(REVEAL_SEL).forEach(el => {
+      if (seenReveal.has(el)) return
+      seenReveal.add(el)
+      el.classList.add('sa-reveal')
+      const r = el.getBoundingClientRect()
+      if (r.top < vh * 0.92) {
+        requestAnimationFrame(() => el.classList.add('is-sa-in'))
+      } else {
+        revealObs.observe(el)
+      }
+    })
+  }
+
+  // Dual-span vertical text roll on desktop nav links (React-safe: preserves React's original Text node!)
+  function enhanceNavRoll() {
+    document.querySelectorAll('.site-header .desktop-nav a').forEach(a => {
+      const existing = a.querySelector('.sa-nav-roll')
+      if (existing) {
+        const spans = existing.querySelectorAll('span')
+        if (spans.length === 2 && spans[1].textContent !== spans[0].textContent) {
+          spans[1].textContent = spans[0].textContent
+        }
+        return
+      }
+      const textNode = Array.from(a.childNodes).find(n => n.nodeType === 3 && n.nodeValue.trim())
+      if (!textNode) return
+      const wrap = document.createElement('span')
+      wrap.className = 'sa-nav-roll'
+      const s1 = document.createElement('span')
+      s1.appendChild(textNode) // React Fiber retains this exact Text node for ZH/EN updates
+      const s2 = document.createElement('span')
+      s2.setAttribute('aria-hidden', 'true')
+      s2.textContent = s1.textContent
+      wrap.append(s1, s2)
+      a.appendChild(wrap)
+    })
+  }
+
+  // Subtle architectural scroll parallax on asymmetric column items
+  let pRaf = 0
+  function updateParallax() {
+    pRaf = 0
+    if (window.innerWidth < 960) return
+    const vh = window.innerHeight
+    const targets = [
+      {sel: '.sa-sparse-row > .sa-small-card:nth-child(2)', amp: -28},
+      {sel: '.home-page #about .about-image', amp: -20},
+    ]
+    for (const item of targets) {
+      const el = document.querySelector(item.sel)
+      if (!el) continue
+      const r = el.getBoundingClientRect()
+      if (r.bottom < -120 || r.top > vh + 120) continue
+      const p = ((r.top + r.height * 0.5) / vh - 0.5) * 2
+      const clamped = Math.max(-1, Math.min(1, p))
+      el.style.setProperty('--sa-py', (clamped * item.amp).toFixed(1) + 'px')
+    }
+    // Safety sweep: ensure anything scrolled past or near bottom never stays hidden
+    const maxY = Math.max(1, document.documentElement.scrollHeight - vh)
+    const nearBot = maxY - window.scrollY < 160
+    document.querySelectorAll('.sa-reveal:not(.is-sa-in)').forEach(el => {
+      const r = el.getBoundingClientRect()
+      if (nearBot || r.top < vh + 30) {
+        el.classList.add('is-sa-in')
+        revealObs.unobserve(el)
+      }
+    })
+  }
+  function scheduleParallax() {
+    if (!pRaf) pRaf = requestAnimationFrame(updateParallax)
+  }
+
+  function boot() {
+    const main = document.querySelector('main')
+    if (!main) {
+      requestAnimationFrame(boot)
+      return
+    }
+    scanReveals(main)
+    enhanceNavRoll()
+    scheduleParallax()
+    new MutationObserver(() => {
+      scanReveals(main)
+      enhanceNavRoll()
+    }).observe(main, {childList: true, subtree: true})
+    const header = document.querySelector('.site-header')
+    if (header) {
+      new MutationObserver(() => enhanceNavRoll()).observe(header, {childList: true, subtree: true, characterData: true})
+    }
+    window.addEventListener('scroll', scheduleParallax, {passive: true})
+    window.addEventListener('resize', scheduleParallax, {passive: true})
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot)
   else boot()
