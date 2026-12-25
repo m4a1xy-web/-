@@ -1433,13 +1433,15 @@ html:has(.pb-run){overflow-x:clip}
 .pb-run.is-ready #print-show{top:calc(100% - 134svh);scroll-margin-top:0}
 
 
-</style><style id="mx-atrium">/* Full-screen 3D Celestial Sanctuary Hero + Two-Stage Camera Pan + Dual-Theme Glassmorphic Bento */
+</style><style id="mx-atrium">/* Full-screen 3D Gothic Celestial Sanctuary behind Xiaoyi Chen's original Hero layout */
 
-/* Hide ambient floating blooms & sun scene while full-screen 3D Atrium Hero is on screen */
+/* Hide ambient floating blooms, sun scene, and corner mascot while full-screen 3D Sanctuary Hero is on screen */
 html.atrium-in-view .mx-home-blooms,
-html.atrium-in-view .mx-sun-scene {
+html.atrium-in-view .mx-sun-scene,
+html.atrium-in-view .corner-mascot {
   opacity: 0 !important;
-  transition: opacity .45s ease;
+  pointer-events: none !important;
+  transition: opacity .42s ease;
 }
 
 .home-hero.dec-home.atrium-hero {
@@ -1450,33 +1452,31 @@ html.atrium-in-view .mx-sun-scene {
   margin-left: -50vw;
   min-height: 100svh;
   margin-top: calc(-1 * var(--mast, 76px));
-  padding: calc(var(--mast, 76px) + 28px) 0 44px;
+  padding: calc(var(--mast, 76px) + 24px) 0 36px;
   overflow: clip;
   isolation: isolate;
   --at-accent: #b96d38;
-  --at-accent-soft: rgba(185, 109, 56, .16);
   --at-glass: rgba(248, 245, 238, .66);
-  --at-glass-hover: rgba(252, 250, 245, .82);
-  --at-border: rgba(32, 33, 30, .11);
+  --at-glass-hover: rgba(252, 250, 245, .86);
+  --at-border: rgba(32, 33, 30, .12);
   --at-border-accent: rgba(168, 65, 35, .32);
   --at-shadow: 0 18px 46px -22px rgba(40, 28, 16, .22), inset 0 1px 0 rgba(255, 255, 255, .62);
   --at-text: #1f201d;
-  --at-muted: #59564f;
+  --at-muted: #55524b;
 }
 
 html[data-theme=dark] .home-hero.dec-home.atrium-hero {
-  --at-accent: #d8b272;
-  --at-accent-soft: rgba(216, 178, 114, .18);
-  --at-glass: rgba(15, 17, 23, .58);
-  --at-glass-hover: rgba(22, 25, 34, .74);
+  --at-accent: #d4b483;
+  --at-glass: rgba(12, 13, 18, .54);
+  --at-glass-hover: rgba(20, 22, 30, .74);
   --at-border: rgba(255, 255, 255, .11);
-  --at-border-accent: rgba(216, 178, 114, .34);
-  --at-shadow: 0 24px 60px -22px rgba(0, 0, 0, .68), inset 0 1px 0 rgba(255, 255, 255, .08);
+  --at-border-accent: rgba(212, 180, 131, .34);
+  --at-shadow: 0 24px 64px -22px rgba(0, 0, 0, .74), inset 0 1px 0 rgba(255, 255, 255, .08);
   --at-text: #f3f2ee;
-  --at-muted: #b4b5ae;
+  --at-muted: #b4b7c0;
 }
 
-/* Full-bleed 3D canvas + subtle bottom blend into var(--warm) */
+/* Full-bleed 3D canvas + subtle readability & bottom merge vignette */
 .atrium-canvas-wrap {
   position: absolute;
   inset: 0;
@@ -1497,24 +1497,13 @@ html[data-theme=dark] .home-hero.dec-home.atrium-hero {
   inset: 0;
   pointer-events: none;
   background:
-    linear-gradient(96deg, color-mix(in srgb, var(--warm) 74%, transparent) 0%, color-mix(in srgb, var(--warm) 42%, transparent) 34%, transparent 62%),
-    linear-gradient(to bottom, color-mix(in srgb, var(--warm) 28%, transparent) 0%, transparent 16%, transparent 80%, var(--warm) 100%);
-  transition: opacity .65s ease;
+    linear-gradient(96deg, color-mix(in srgb, var(--warm) 72%, transparent) 0%, color-mix(in srgb, var(--warm) 38%, transparent) 30%, transparent 56%),
+    linear-gradient(to bottom, color-mix(in srgb, var(--warm) 26%, transparent) 0%, transparent 15%, transparent 82%, var(--warm) 100%);
 }
 html[data-theme=dark] .atrium-vignette {
   background:
-    linear-gradient(96deg, rgba(7, 8, 12, .74) 0%, rgba(7, 8, 12, .42) 34%, transparent 64%),
-    linear-gradient(to bottom, rgba(7, 8, 12, .36) 0%, transparent 18%, transparent 82%, var(--warm) 100%);
-}
-.atrium-hero.is-bento .atrium-vignette {
-  background:
-    linear-gradient(276deg, color-mix(in srgb, var(--warm) 48%, transparent) 0%, transparent 56%),
-    linear-gradient(to bottom, color-mix(in srgb, var(--warm) 24%, transparent) 0%, transparent 16%, transparent 80%, var(--warm) 100%);
-}
-html[data-theme=dark] .atrium-hero.is-bento .atrium-vignette {
-  background:
-    linear-gradient(276deg, rgba(7, 8, 12, .56) 0%, transparent 58%),
-    linear-gradient(to bottom, rgba(7, 8, 12, .34) 0%, transparent 18%, transparent 82%, var(--warm) 100%);
+    linear-gradient(96deg, rgba(7, 8, 12, .74) 0%, rgba(7, 8, 12, .38) 32%, transparent 58%),
+    linear-gradient(to bottom, rgba(7, 8, 12, .34) 0%, transparent 16%, transparent 84%, var(--warm) 100%);
 }
 
 /* Inner aligned stage */
@@ -1522,36 +1511,21 @@ html[data-theme=dark] .atrium-hero.is-bento .atrium-vignette {
   position: relative;
   z-index: 2;
   width: min(calc(100% - 96px), var(--max, 1440px));
-  min-height: calc(100svh - var(--mast, 76px) - 72px);
+  min-height: calc(100svh - var(--mast, 76px) - 60px);
   margin: 0 auto;
   display: grid;
+  grid-template-rows: 1fr auto;
   align-items: center;
   pointer-events: none;
 }
 
-/* Both Stage 0 & Stage 1 share the same grid cell and smoothly cross-transition */
-.atrium-entrance,
-.atrium-bento-stage {
-  grid-area: 1 / 1;
-  transition: opacity .65s var(--mx-expo, cubic-bezier(.16, 1, .3, 1)), transform .78s var(--mx-expo, cubic-bezier(.16, 1, .3, 1));
-}
-
-/* ---------- Stage 0: Full-Screen 3D Entrance (Open Original Xiaoyi Typography, zero clunky box) ---------- */
+/* Original Xiaoyi open typography floating directly over the 3D sanctuary */
 .atrium-entrance {
-  max-width: 560px;
+  max-width: 540px;
   padding: 12px 0;
-  background: none;
-  border: 0;
-  box-shadow: none;
   color: var(--at-text);
   pointer-events: auto;
 }
-.atrium-hero.is-bento .atrium-entrance {
-  opacity: 0;
-  transform: translate3d(-36px, 0, 0) scale(.97);
-  pointer-events: none;
-}
-
 .atrium-eyebrow {
   display: inline-flex !important;
   align-items: center;
@@ -1570,7 +1544,6 @@ html[data-theme=dark] .atrium-hero.is-bento .atrium-vignette {
   box-shadow: 0 0 12px var(--at-accent);
   flex: none;
 }
-
 .atrium-hero .atrium-entrance h1 {
   color: var(--at-text);
   font-size: clamp(44px, 5.2vw, 76px);
@@ -1589,131 +1562,49 @@ html[data-theme=dark] .atrium-hero.is-bento .atrium-vignette {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 20px;
+  gap: 22px;
   margin-top: 28px;
 }
-.atrium-enter-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 12px;
-  min-height: 48px;
-  padding: 0 24px;
-  border-radius: 999px;
-  border: 1px solid var(--at-border-accent);
-  background: color-mix(in srgb, var(--at-text) 92%, transparent);
-  color: var(--warm);
-  font: 500 13.5px/1 var(--font-body);
-  letter-spacing: .04em;
-  cursor: pointer;
-  transition: transform .38s var(--mx-expo, ease), background-color .25s ease, box-shadow .32s ease;
+html[data-theme=dark] .atrium-primary-pill {
+  background: rgba(243, 242, 238, .12);
+  color: #f6f4ee;
+  border: 1px solid rgba(255, 255, 255, .24);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
 }
-html[data-theme=dark] .atrium-enter-btn {
-  background: rgba(216, 178, 114, .16);
-  color: #f6efe2;
-  border-color: rgba(216, 178, 114, .48);
-  -webkit-backdrop-filter: blur(12px);
-  backdrop-filter: blur(12px);
+html[data-theme=dark] .atrium-primary-pill:hover {
+  background: rgba(212, 180, 131, .22);
+  border-color: rgba(212, 180, 131, .5);
 }
-.atrium-enter-btn:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 10px 26px -10px var(--at-accent);
-}
-html[data-theme=dark] .atrium-enter-btn:hover {
-  background: rgba(216, 178, 114, .26);
-}
-.atrium-enter-arrow {
-  display: inline-block;
-  transition: transform .38s var(--mx-expo, ease);
-}
-.atrium-enter-btn:hover .atrium-enter-arrow {
-  transform: translateX(4px);
-}
-.atrium-ghost-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 8px 2px;
-  font-size: 13.5px;
+.atrium-secondary-link {
   color: var(--at-muted);
-  border-bottom: 1px solid color-mix(in srgb, var(--at-muted) 35%, transparent);
-  transition: color .22s ease, border-color .22s ease;
 }
-.atrium-ghost-link:hover {
+.atrium-secondary-link:hover {
   color: var(--at-text);
-  border-color: var(--at-accent);
-}
-.atrium-micro-hint {
-  margin: 18px 0 0;
-  font: 10.5px/1.5 var(--font-mono);
-  letter-spacing: .08em;
-  color: var(--at-muted);
-  opacity: .72;
 }
 
-/* ---------- Stage 1: Left HUD + Right Frosted-Glass Portfolio Bento ---------- */
-.atrium-bento-stage {
-  display: grid;
-  grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr);
-  gap: clamp(24px, 3.6vw, 56px);
-  align-items: stretch;
-  min-height: calc(100svh - var(--mast, 76px) - 88px);
-  opacity: 0;
-  transform: translate3d(38px, 0, 0);
-  pointer-events: none;
-}
-.atrium-hero.is-bento .atrium-bento-stage {
-  opacity: 1;
-  transform: translate3d(0, 0, 0);
-}
-
-.atrium-left-hud {
+/* Subtle bottom HUD bar (orbit hint + Paper Room easter egg pill) */
+.atrium-corner-hud {
   display: flex;
-  flex-direction: column;
   justify-content: space-between;
-  padding: 6px 0;
-  pointer-events: none;
-}
-.atrium-status-badge {
-  display: inline-flex;
   align-items: center;
-  gap: 9px;
-  align-self: flex-start;
-  padding: 7px 14px;
-  border-radius: 999px;
-  background: var(--at-glass);
-  -webkit-backdrop-filter: blur(18px);
-  backdrop-filter: blur(18px);
-  border: 1px solid var(--at-border);
-  font: 500 10.5px/1 var(--font-mono);
-  letter-spacing: .12em;
-  color: var(--at-muted);
-  pointer-events: auto;
-}
-.atrium-bottom-hud {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  align-items: flex-start;
+  gap: 16px;
+  padding-top: 12px;
+  pointer-events: none;
 }
 .atrium-orbit-hint {
-  margin: 0;
   font: 10.5px/1.4 var(--font-mono);
-  letter-spacing: .09em;
+  letter-spacing: .1em;
+  text-transform: uppercase;
   color: var(--at-muted);
-  opacity: .84;
-}
-.atrium-hud-pills {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  pointer-events: auto;
+  opacity: .76;
 }
 .atrium-hud-btn {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  height: 38px;
-  padding: 0 15px;
+  height: 36px;
+  padding: 0 14px;
   border-radius: 999px;
   background: var(--at-glass);
   -webkit-backdrop-filter: blur(20px) saturate(1.25);
@@ -1723,15 +1614,13 @@ html[data-theme=dark] .atrium-enter-btn:hover {
   font: 500 12px/1 var(--font-body);
   cursor: pointer;
   box-shadow: var(--at-shadow);
+  pointer-events: auto;
   transition: background-color .22s ease, border-color .22s ease, transform .3s var(--mx-expo, ease);
 }
 .atrium-hud-btn:hover {
   background: var(--at-glass-hover);
   border-color: var(--at-border-accent);
   transform: translateY(-1px);
-}
-.atrium-hud-btn--accent {
-  border-color: var(--at-border-accent);
 }
 .atrium-eq {
   display: inline-flex;
@@ -1752,228 +1641,6 @@ html[data-theme=dark] .atrium-enter-btn:hover {
 @keyframes atriumEq {
   0% { transform: scaleY(.45) }
   100% { transform: scaleY(1) }
-}
-
-/* Right Bento Column */
-.atrium-bento {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: 14px;
-  pointer-events: auto;
-}
-.atrium-hero.is-entrance .atrium-bento,
-.atrium-hero.is-entrance .atrium-hud-pills,
-.atrium-hero.is-entrance .atrium-status-badge {
-  pointer-events: none;
-}
-
-.atrium-card {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  padding: 20px 22px;
-  border-radius: 18px;
-  corner-shape: squircle;
-  background: var(--at-glass);
-  -webkit-backdrop-filter: blur(22px) saturate(1.25);
-  backdrop-filter: blur(22px) saturate(1.25);
-  border: 1px solid var(--at-border);
-  box-shadow: var(--at-shadow);
-  color: var(--at-text);
-  text-align: left;
-  transition: background-color .26s ease, border-color .26s ease, transform .4s var(--mx-expo, ease);
-}
-.atrium-card__top {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px;
-  margin-bottom: 12px;
-  font: 500 10.5px/1.3 var(--font-mono);
-  letter-spacing: .1em;
-  color: var(--at-muted);
-}
-.atrium-card__badge {
-  padding: 3px 9px;
-  border-radius: 999px;
-  background: var(--at-accent-soft);
-  color: var(--at-accent);
-  font-size: 10px;
-}
-.atrium-card__more {
-  color: var(--at-accent);
-  font-size: 11px;
-}
-.atrium-card--lead {
-  border-color: var(--at-border-accent);
-}
-.atrium-card__lead-head {
-  display: flex;
-  align-items: baseline;
-  gap: 14px;
-  flex-wrap: wrap;
-}
-.atrium-card__lead-head h2 {
-  margin: 0;
-  font-size: clamp(26px, 2.4vw, 34px);
-  line-height: 1.15;
-  letter-spacing: -.035em;
-  color: var(--at-text);
-}
-.atrium-card__lead-head span {
-  font-size: 13.5px;
-  color: var(--at-muted);
-}
-.atrium-card__desc {
-  margin: 10px 0 0;
-  font-size: 13.5px;
-  line-height: 1.72;
-  color: var(--at-muted);
-}
-.atrium-card__links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 18px;
-  margin-top: 14px;
-}
-.atrium-inline-link {
-  font-size: 12.5px;
-  color: var(--at-text);
-  border-bottom: 1px solid color-mix(in srgb, var(--at-text) 28%, transparent);
-  padding-bottom: 2px;
-  transition: color .2s ease, border-color .2s ease;
-}
-.atrium-inline-link--accent {
-  color: var(--at-accent);
-  border-color: color-mix(in srgb, var(--at-accent) 45%, transparent);
-}
-.atrium-inline-link:hover {
-  color: var(--at-accent);
-  border-color: var(--at-accent);
-}
-
-/* Middle 2-column Bento row */
-.atrium-bento__row {
-  display: grid;
-  grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr);
-  gap: 14px;
-}
-.atrium-bento__stack {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-}
-.atrium-work-list {
-  display: flex;
-  flex-direction: column;
-}
-.atrium-work-item {
-  display: grid;
-  grid-template-columns: 26px minmax(0, 1fr) auto;
-  align-items: center;
-  gap: 10px;
-  padding: 9px 6px;
-  border-top: 1px solid var(--at-border);
-  font-size: 13px;
-  color: var(--at-text);
-  border-radius: 6px;
-  transition: background-color .2s ease, color .2s ease, padding-left .28s var(--mx-expo, ease);
-}
-.atrium-work-item:first-child {
-  border-top: 0;
-}
-.atrium-work-item__num {
-  font: 500 10.5px/1 var(--font-mono);
-  color: var(--at-muted);
-}
-.atrium-work-item.is-featured .atrium-work-item__num {
-  color: var(--at-accent);
-}
-.atrium-work-item__arrow {
-  font-size: 12px;
-  color: var(--at-muted);
-  transition: transform .3s var(--mx-expo, ease), color .2s ease;
-}
-.atrium-work-item:hover {
-  background: var(--at-accent-soft);
-  padding-left: 10px;
-}
-.atrium-work-item:hover .atrium-work-item__arrow {
-  color: var(--at-accent);
-  transform: translate(2px, -2px);
-}
-
-/* Paper room easter egg card */
-.atrium-card--room {
-  cursor: pointer;
-  flex: 1;
-}
-.atrium-card--room:hover,
-.atrium-card--skills:hover {
-  background: var(--at-glass-hover);
-  border-color: var(--at-border-accent);
-  transform: translateY(-2px);
-}
-.atrium-room-tag {
-  padding: 2px 7px;
-  border-radius: 999px;
-  border: 1px solid var(--at-border-accent);
-  color: var(--at-accent);
-  font-size: 9.5px;
-}
-.atrium-card--room h3 {
-  margin: 0;
-  font-size: 17px;
-  line-height: 1.3;
-  color: var(--at-text);
-}
-.atrium-card--room p {
-  margin: 8px 0 12px;
-  font-size: 12.5px;
-  line-height: 1.65;
-  color: var(--at-muted);
-}
-.atrium-card__cta {
-  margin-top: auto;
-  font: 500 12px/1 var(--font-body);
-  color: var(--at-accent);
-}
-
-/* Capabilities chips card */
-.atrium-card--skills {
-  padding: 16px 20px;
-}
-.atrium-chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 7px;
-}
-.atrium-chip {
-  padding: 5px 10px;
-  border-radius: 999px;
-  background: color-mix(in srgb, var(--at-text) 6%, transparent);
-  border: 1px solid var(--at-border);
-  font-size: 11.5px;
-  color: var(--at-text);
-}
-
-/* Bottom scroll bar card */
-.atrium-card--footer {
-  padding: 0;
-}
-.atrium-scroll-btn {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px;
-  padding: 14px 20px;
-  font: 500 12.5px/1.3 var(--font-body);
-  color: var(--at-text);
-  transition: color .22s ease;
-}
-.atrium-scroll-btn:hover {
-  color: var(--at-accent);
 }
 
 /* Preserved 3D Paper Room Modal Dialog */
@@ -2055,63 +1722,38 @@ html[data-theme=dark] .atrium-enter-btn:hover {
   height: 100%;
 }
 
-/* Responsive Breakpoints */
+/* Responsive */
 @media (max-width: 1100px) {
   .atrium-shell {
     width: calc(100% - 64px);
   }
-  .atrium-bento-stage {
-    grid-template-columns: minmax(0, .65fr) minmax(0, 1.35fr);
-  }
 }
-
 @media (max-width: 900px) {
   .atrium-shell {
     width: calc(100% - 40px);
-    min-height: calc(100svh - var(--mast, 68px) - 56px);
-  }
-  .atrium-entrance {
-    max-width: 100%;
-    padding: 22px 20px 24px;
-  }
-  .atrium-bento-stage {
-    grid-template-columns: 1fr;
-    gap: 16px;
-    align-content: start;
-    padding-top: 8px;
-  }
-  .atrium-left-hud {
-    flex-direction: row;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 10px;
-    padding: 0;
+    min-height: calc(100svh - var(--mast, 68px) - 52px);
   }
   .atrium-orbit-hint {
     display: none;
   }
-  .atrium-bento__row {
-    grid-template-columns: 1fr;
+  .atrium-corner-hud {
+    justify-content: flex-end;
   }
 }
-
 @media (max-width: 640px) {
   .home-hero.dec-home.atrium-hero {
-    padding: calc(var(--mast, 63px) + 18px) 0 32px;
+    padding: calc(var(--mast, 63px) + 18px) 0 28px;
   }
-  .atrium-hero.is-entrance .atrium-vignette {
+  .atrium-vignette {
     background:
-      linear-gradient(to bottom, color-mix(in srgb, var(--warm) 56%, transparent) 0%, color-mix(in srgb, var(--warm) 68%, transparent) 55%, color-mix(in srgb, var(--warm) 84%, transparent) 84%, var(--warm) 100%);
+      linear-gradient(to bottom, color-mix(in srgb, var(--warm) 54%, transparent) 0%, color-mix(in srgb, var(--warm) 66%, transparent) 55%, color-mix(in srgb, var(--warm) 84%, transparent) 84%, var(--warm) 100%);
   }
-  html[data-theme=dark] .atrium-hero.is-entrance .atrium-vignette {
+  html[data-theme=dark] .atrium-vignette {
     background:
-      linear-gradient(to bottom, rgba(7, 8, 12, .52) 0%, rgba(7, 8, 12, .66) 55%, rgba(7, 8, 12, .84) 84%, var(--warm) 100%);
+      linear-gradient(to bottom, rgba(7, 8, 12, .52) 0%, rgba(7, 8, 12, .64) 55%, rgba(7, 8, 12, .84) 84%, var(--warm) 100%);
   }
   .atrium-hero .atrium-entrance h1 {
     font-size: clamp(34px, 10vw, 52px);
-  }
-  .atrium-card {
-    padding: 16px 16px;
   }
   .atrium-room-modal {
     width: calc(100vw - 16px);
@@ -2119,12 +1761,8 @@ html[data-theme=dark] .atrium-enter-btn:hover {
     border-radius: 16px;
   }
 }
-
 @media (prefers-reduced-motion: reduce) {
-  .atrium-entrance,
-  .atrium-bento-stage,
   .atrium-eq i {
-    transition: none;
     animation: none;
   }
 }
@@ -8355,9 +7993,8 @@ function fold(k,p,shape,intro){
  }
 }
 
-// Procedural 3D Celestial Sanctuary (Three.js) — dual-theme (Obsidian Dark / Warm Alabaster Light)
-// Features: astrolabe blueprint intro -> architectural growth -> shattered rose window + volumetric god rays
-//           -> smooth camera pan for stage 2 Bento + drag-to-orbit + clickable sanctuary core.
+// Monumental 3D Gothic Celestial Sanctuary (Three.js + Custom GLSL + Real Planar Mirror Reflection)
+// Built for authentic monochrome obsidian chiaroscuro (Dark) & warm museum-alabaster sunlight (Light).
 function mountAtriumScene(canvas, opts) {
   const T = window.THREE
   if (!T || !canvas) return null
@@ -8377,16 +8014,24 @@ function mountAtriumScene(canvas, opts) {
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75))
   renderer.toneMapping = T.ACESFilmicToneMapping
-  renderer.toneMappingExposure = 1.12
+  renderer.toneMappingExposure = 1.24
   renderer.outputColorSpace = T.SRGBColorSpace
 
   const scene = new T.Scene()
-  const fog = new T.FogExp2(0x0b0d12, 0.035)
+  const fog = new T.FogExp2(0x090b0f, 0.032)
   scene.fog = fog
-  scene.background = new T.Color(0x08090c)
+  scene.background = new T.Color(0x07080b)
 
-  const camera = new T.PerspectiveCamera(42, 16 / 9, 0.2, 85)
-  camera.position.set(0.15, 4.15, 13.4)
+  const camera = new T.PerspectiveCamera(40, 16 / 9, 0.25, 110)
+  camera.position.set(-1.1, 3.85, 14.8)
+
+  // Real half-res planar reflection render target for glossy wet-obsidian / travertine mirror floor
+  const reflectRT = new T.WebGLRenderTarget(512, 512, {
+    minFilter: T.LinearFilter,
+    magFilter: T.LinearFilter,
+    format: T.RGBAFormat,
+  })
+  const mirrorCam = new T.PerspectiveCamera(40, 16 / 9, 0.25, 110)
 
   const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x))
   const smooth = (a, b, x) => {
@@ -8399,253 +8044,483 @@ function mountAtriumScene(canvas, opts) {
     return x - Math.floor(x)
   }
 
-  // Dual theme definitions (interpolated smoothly on theme toggle)
+  // ---------- High-Resolution Procedural Textures (1024x1024 Gothic Rose Window & Astrolabe Floor) ----------
+  function buildRoseWindowTexture() {
+    const size = 1024
+    const cv = document.createElement('canvas')
+    cv.width = cv.height = size
+    const c = cv.getContext('2d')
+    const cx = size / 2, cy = size / 2, R = size * 0.455
+
+    // Radiant luminous glass backing (bright center -> soft silver-white stained glass outer panes)
+    const g = c.createRadialGradient(cx, cy, R * 0.04, cx, cy, R)
+    g.addColorStop(0, '#ffffff')
+    g.addColorStop(0.28, '#f5f8ff')
+    g.addColorStop(0.62, '#dce3f0')
+    g.addColorStop(0.88, '#a6b1c4')
+    g.addColorStop(1, '#586173')
+    c.beginPath()
+    c.arc(cx, cy, R, 0, Math.PI * 2)
+    c.fillStyle = g
+    c.fill()
+
+    // Subtle stained-glass diamond lead lattice inside the panes
+    c.save()
+    c.beginPath()
+    c.arc(cx, cy, R * 0.96, 0, Math.PI * 2)
+    c.clip()
+    c.strokeStyle = 'rgba(20,24,32,0.16)'
+    c.lineWidth = 2
+    for (let i = -size; i < size * 2; i += 24) {
+      c.beginPath(); c.moveTo(i, 0); c.lineTo(i + size, size); c.stroke()
+      c.beginPath(); c.moveTo(i + size, 0); c.lineTo(i, size); c.stroke()
+    }
+    c.restore()
+
+    // Crisp gothic obsidian stone & lead tracery
+    const ink = '#0e1015'
+    const mid = '#1c2029'
+    c.strokeStyle = ink
+    c.lineCap = 'round'
+    c.lineJoin = 'round'
+
+    // Concentric stone rings
+    const rings = [
+      [R, 26],
+      [R * 0.91, 10],
+      [R * 0.67, 13],
+      [R * 0.42, 10],
+      [R * 0.19, 9],
+      [R * 0.085, 6],
+    ]
+    for (const [rad, lw] of rings) {
+      c.beginPath(); c.arc(cx, cy, rad, 0, Math.PI * 2); c.lineWidth = lw; c.stroke()
+    }
+
+    // 12 primary gothic mullions + 24 secondary outer spokes + trefoil lancet arches + spandrel quatrefoils
+    for (let i = 0; i < 12; i++) {
+      const a = (i / 12) * Math.PI * 2
+      const aNext = ((i + 1) / 12) * Math.PI * 2
+      const aMid = (a + aNext) * 0.5
+
+      // Primary spoke
+      c.beginPath()
+      c.moveTo(cx + Math.cos(a) * R * 0.085, cy + Math.sin(a) * R * 0.085)
+      c.lineTo(cx + Math.cos(a) * R, cy + Math.sin(a) * R)
+      c.lineWidth = 10
+      c.strokeStyle = ink
+      c.stroke()
+
+      // Secondary outer Y-fork spoke
+      c.beginPath()
+      c.moveTo(cx + Math.cos(aMid) * R * 0.42, cy + Math.sin(aMid) * R * 0.42)
+      c.lineTo(cx + Math.cos(aMid) * R * 0.91, cy + Math.sin(aMid) * R * 0.91)
+      c.lineWidth = 6.5
+      c.strokeStyle = mid
+      c.stroke()
+
+      // Inner pointed petal arch (between R*0.19 and R*0.42)
+      c.save()
+      c.translate(cx, cy)
+      c.rotate(aMid)
+      c.beginPath()
+      c.moveTo(R * 0.19, -R * 0.05)
+      c.quadraticCurveTo(R * 0.34, -R * 0.095, R * 0.415, 0)
+      c.quadraticCurveTo(R * 0.34, R * 0.095, R * 0.19, R * 0.05)
+      c.lineWidth = 7
+      c.strokeStyle = ink
+      c.stroke()
+
+      // Mid-tier gothic trefoil arch (between R*0.42 and R*0.67)
+      c.beginPath()
+      c.moveTo(R * 0.42, -R * 0.11)
+      c.quadraticCurveTo(R * 0.58, -R * 0.145, R * 0.665, 0)
+      c.quadraticCurveTo(R * 0.58, R * 0.145, R * 0.42, R * 0.11)
+      c.lineWidth = 8.5
+      c.strokeStyle = ink
+      c.stroke()
+
+      // Outer twin pointed lancet cusps (between R*0.67 and R*0.91)
+      for (const sgn of [-1, 1]) {
+        const y0 = sgn * R * 0.09
+        c.beginPath()
+        c.moveTo(R * 0.67, y0 - sgn * R * 0.08)
+        c.quadraticCurveTo(R * 0.82, y0 - sgn * R * 0.095, R * 0.905, y0)
+        c.quadraticCurveTo(R * 0.82, y0 + sgn * R * 0.095, R * 0.67, y0 + sgn * R * 0.08)
+        c.lineWidth = 7
+        c.strokeStyle = ink
+        c.stroke()
+      }
+
+      // Luminous circular oculus / rosette in each outer spandrel
+      c.beginPath()
+      c.arc(R * 0.79, 0, R * 0.068, 0, Math.PI * 2)
+      c.lineWidth = 7
+      c.strokeStyle = ink
+      c.stroke()
+      // Tiny inner quatrefoil dots
+      for (let q = 0; q < 4; q++) {
+        const qa = (q / 4) * Math.PI * 2
+        c.beginPath()
+        c.arc(R * 0.79 + Math.cos(qa) * R * 0.025, Math.sin(qa) * R * 0.025, R * 0.017, 0, Math.PI * 2)
+        c.lineWidth = 2.5
+        c.stroke()
+      }
+      // Mid-tier small oculus
+      c.beginPath()
+      c.arc(R * 0.54, 0, R * 0.044, 0, Math.PI * 2)
+      c.lineWidth = 5.5
+      c.stroke()
+
+      c.restore()
+    }
+
+    // Outer scalloped gothic stone border
+    for (let i = 0; i < 24; i++) {
+      const a = (i / 24) * Math.PI * 2
+      c.beginPath()
+      c.arc(cx + Math.cos(a) * R * 0.955, cy + Math.sin(a) * R * 0.955, R * 0.036, 0, Math.PI * 2)
+      c.lineWidth = 6
+      c.strokeStyle = ink
+      c.stroke()
+    }
+
+    const tex = new T.CanvasTexture(cv)
+    tex.colorSpace = T.SRGBColorSpace
+    tex.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy())
+    return tex
+  }
+
+  function buildAstrolabeTexture() {
+    const size = 1024
+    const cv = document.createElement('canvas')
+    cv.width = cv.height = size
+    const c = cv.getContext('2d')
+    const cx = size / 2, cy = size / 2
+
+    c.clearRect(0, 0, size, size)
+    c.strokeStyle = '#ffffff'
+    c.fillStyle = '#ffffff'
+
+    // Precision concentric astrolabe rings
+    const rings = [
+      [135, 2.2, 0.75], [148, 1.0, 0.35],
+      [205, 2.5, 0.82], [222, 1.1, 0.42],
+      [285, 2.8, 0.90], [306, 1.2, 0.45],
+      [372, 2.6, 0.85], [394, 1.3, 0.40],
+      [455, 2.4, 0.72], [478, 1.0, 0.32],
+    ]
+    for (const [r, lw, op] of rings) {
+      c.globalAlpha = op
+      c.lineWidth = lw
+      c.beginPath(); c.arc(cx, cy, r, 0, Math.PI * 2); c.stroke()
+    }
+
+    // Fine compass degree ticks between twin tracks
+    const tickTracks = [[205, 222, 72], [285, 306, 120], [372, 394, 144], [455, 478, 180]]
+    for (const [r0, r1, count] of tickTracks) {
+      for (let i = 0; i < count; i++) {
+        const a = (i / count) * Math.PI * 2
+        const major = i % 6 === 0
+        c.globalAlpha = major ? 0.88 : 0.42
+        c.lineWidth = major ? 2.2 : 1.0
+        const inner = major ? r0 - 4 : r0
+        const outer = major ? r1 + 4 : r1
+        c.beginPath()
+        c.moveTo(cx + Math.cos(a) * inner, cy + Math.sin(a) * inner)
+        c.lineTo(cx + Math.cos(a) * outer, cy + Math.sin(a) * outer)
+        c.stroke()
+      }
+    }
+
+    // 24 radial celestial meridians + small cardinal diamond nodes
+    for (let i = 0; i < 24; i++) {
+      const a = (i / 24) * Math.PI * 2
+      const cardinal = i % 3 === 0
+      c.globalAlpha = cardinal ? 0.62 : 0.24
+      c.lineWidth = cardinal ? 1.8 : 0.9
+      c.beginPath()
+      c.moveTo(cx + Math.cos(a) * 135, cy + Math.sin(a) * 135)
+      c.lineTo(cx + Math.cos(a) * (cardinal ? 484 : 394), cy + Math.sin(a) * (cardinal ? 484 : 394))
+      c.stroke()
+      if (cardinal) {
+        c.globalAlpha = 0.85
+        const rx = cx + Math.cos(a) * 340, ry = cy + Math.sin(a) * 340
+        c.beginPath(); c.arc(rx, ry, 5, 0, Math.PI * 2); c.fill()
+      }
+    }
+
+    // Eccentric celestial orbit arcs
+    c.globalAlpha = 0.34
+    c.lineWidth = 1.4
+    c.beginPath(); c.arc(cx + 38, cy - 22, 310, 0, Math.PI * 2); c.stroke()
+    c.beginPath(); c.arc(cx - 28, cy + 32, 245, 0, Math.PI * 2); c.stroke()
+
+    const tex = new T.CanvasTexture(cv)
+    tex.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy())
+    return tex
+  }
+
+  function buildSoftGlowTexture(innerRgba, midRgba) {
+    const cv = document.createElement('canvas')
+    cv.width = cv.height = 128
+    const c = cv.getContext('2d')
+    const g = c.createRadialGradient(64, 64, 0, 64, 64, 64)
+    g.addColorStop(0, innerRgba)
+    g.addColorStop(0.28, midRgba)
+    g.addColorStop(1, 'rgba(0,0,0,0)')
+    c.fillStyle = g
+    c.fillRect(0, 0, 128, 128)
+    return new T.CanvasTexture(cv)
+  }
+
+  const roseTex = buildRoseWindowTexture()
+  const astroTex = buildAstrolabeTexture()
+  const bloomHaloTex = buildSoftGlowTexture('rgba(255,255,255,0.92)', 'rgba(220,230,248,0.34)')
+  const candleHaloTex = buildSoftGlowTexture('rgba(255,244,218,0.95)', 'rgba(228,188,128,0.34)')
+
+  // ---------- Dual Theme Palettes (True Monochrome Chiaroscuro Dark / Sunlit Museum Plaster Light) ----------
   const DARK = {
-    bg: new T.Color('#08090d'),
-    fog: new T.Color('#0b0d13'),
-    fogDensity: 0.036,
-    exposure: 1.18,
-    stone: new T.Color('#272b35'),
-    stoneEmissive: new T.Color('#0a0c12'),
-    arch: new T.Color('#20232c'),
-    floor: new T.Color('#0d0f15'),
-    floorRough: 0.17,
-    floorMetal: 0.62,
-    astrolabe: new T.Color('#d2b078'),
-    astrolabeOp: 0.36,
-    accent: new T.Color('#d9b474'),
-    core: new T.Color('#2c303d'),
-    coreEmissive: new T.Color('#6a502c'),
-    roseCore: new T.Color('#f7f8ff'),
-    roseOuter: new T.Color('#b6c2dc'),
-    roseFrame: new T.Color('#1c1f28'),
-    rayColor: new T.Color('#e6ecf8'),
-    rayTint: new T.Color('#e8caa0'),
-    rayOp: 0.24,
-    dustColor: new T.Color('#f4e2c2'),
-    dustOp: 0.82,
-    keyInt: 3.1,
-    keyCol: new T.Color('#eef3ff'),
-    rimInt: 1.35,
-    rimCol: new T.Color('#9fb2d4'),
-    candleInt: 2.4,
-    candleCol: new T.Color('#f4ba6a'),
-    hemiSky: new T.Color('#c8d4eb'),
-    hemiGnd: new T.Color('#12141b'),
-    hemiInt: 0.48,
-    poolCol: new T.Color('#d9e4ff'),
-    poolOp: 0.26,
+    bg: new T.Color('#07080b'),
+    fog: new T.Color('#0b0d12'),
+    fogDensity: 0.031,
+    exposure: 1.26,
+    stone: new T.Color('#1d2027'),
+    stoneRough: 0.42,
+    stoneMetal: 0.34,
+    arch: new T.Color('#171a21'),
+    dais: new T.Color('#222630'),
+    floorTint: new T.Color('#090b0f'),
+    reflectStrength: 0.74,
+    astroCol: new T.Color('#dfe6f5'),
+    astroOp: 0.78,
+    silverRing: new T.Color('#e2e7f2'),
+    coreCol: new T.Color('#2a2f3b'),
+    coreEmissive: new T.Color('#5a647a'),
+    roseTint: new T.Color('#ffffff'),
+    haloCol: new T.Color('#e8effc'),
+    haloOp: 0.62,
+    rayCol: new T.Color('#eef3ff'),
+    rayEdge: new T.Color('#bac6de'),
+    rayOp: 0.16,
+    dustCol: new T.Color('#eef2fa'),
+    dustOp: 0.85,
+    keyCol: new T.Color('#f4f7ff'),
+    keyInt: 4.2,
+    rimCol: new T.Color('#b6c5e0'),
+    rimInt: 2.1,
+    fillCol: new T.Color('#7c8aa4'),
+    fillInt: 0.9,
+    candleCol: new T.Color('#ffdca4'),
+    candleInt: 1.8,
+    hemiSky: new T.Color('#cfd9ec'),
+    hemiGnd: new T.Color('#0d0f15'),
+    hemiInt: 0.55,
   }
   const LIGHT = {
-    bg: new T.Color('#f2eee6'),
-    fog: new T.Color('#ece6da'),
-    fogDensity: 0.027,
+    bg: new T.Color('#f1ede5'),
+    fog: new T.Color('#ebe5da'),
+    fogDensity: 0.025,
     exposure: 1.04,
-    stone: new T.Color('#e4dcd0'),
-    stoneEmissive: new T.Color('#2c241b'),
-    arch: new T.Color('#d8cfc0'),
-    floor: new T.Color('#e8e1d4'),
-    floorRough: 0.28,
-    floorMetal: 0.14,
-    astrolabe: new T.Color('#9f623c'),
-    astrolabeOp: 0.34,
-    accent: new T.Color('#b96d38'),
-    core: new T.Color('#d7cbb8'),
-    coreEmissive: new T.Color('#7a4e26'),
-    roseCore: new T.Color('#fffdf6'),
-    roseOuter: new T.Color('#f3c987'),
-    roseFrame: new T.Color('#cfc3b0'),
-    rayColor: new T.Color('#f4be6a'),
-    rayTint: new T.Color('#ffe8bc'),
-    rayOp: 0.30,
-    dustColor: new T.Color('#b86832'),
-    dustOp: 0.56,
-    keyInt: 2.55,
-    keyCol: new T.Color('#fff3dc'),
-    rimInt: 1.1,
-    rimCol: new T.Color('#f3c794'),
-    candleInt: 1.45,
-    candleCol: new T.Color('#e89948'),
-    hemiSky: new T.Color('#fffaf0'),
-    hemiGnd: new T.Color('#cbbda9'),
-    hemiInt: 1.15,
-    poolCol: new T.Color('#f4c882'),
-    poolOp: 0.24,
+    stone: new T.Color('#e0d8cb'),
+    stoneRough: 0.66,
+    stoneMetal: 0.08,
+    arch: new T.Color('#d5cbbd'),
+    dais: new T.Color('#e8e1d5'),
+    floorTint: new T.Color('#dfd7c9'),
+    reflectStrength: 0.44,
+    astroCol: new T.Color('#8a5a3a'),
+    astroOp: 0.60,
+    silverRing: new T.Color('#a86e44'),
+    coreCol: new T.Color('#c8baa6'),
+    coreEmissive: new T.Color('#7a5332'),
+    roseTint: new T.Color('#fff9ee'),
+    haloCol: new T.Color('#ffe0a6'),
+    haloOp: 0.55,
+    rayCol: new T.Color('#f6cb82'),
+    rayEdge: new T.Color('#ffebc6'),
+    rayOp: 0.24,
+    dustCol: new T.Color('#b36b38'),
+    dustOp: 0.55,
+    keyCol: new T.Color('#fff5e4'),
+    keyInt: 3.1,
+    rimCol: new T.Color('#f0ca9b'),
+    rimInt: 1.35,
+    fillCol: new T.Color('#d4c5b2'),
+    fillInt: 0.75,
+    candleCol: new T.Color('#eba152'),
+    candleInt: 1.25,
+    hemiSky: new T.Color('#fffcf5'),
+    hemiGnd: new T.Color('#c7b9a6'),
+    hemiInt: 1.05,
   }
 
   let isDark = document.documentElement.dataset.theme === 'dark'
-  let themeMix = isDark ? 1 : 0 // 1 = dark, 0 = light
+  let themeMix = isDark ? 1 : 0
 
-  // Lighting
-  const hemi = new T.HemisphereLight(0xc8d4eb, 0x12141b, 0.5)
+  // Dramatic Chiaroscuro Cathedral Lighting (raking highlights on flutes & step edges!)
+  const hemi = new T.HemisphereLight(0xcfd9ec, 0x0d0f15, 0.55)
   scene.add(hemi)
 
-  const keyLight = new T.DirectionalLight(0xeef3ff, 3.0)
-  keyLight.position.set(3.2, 9.5, -10.5)
+  // Main rose-window skylight streaming from upper-center-back
+  const keyLight = new T.DirectionalLight(0xf4f7ff, 4.2)
+  keyLight.position.set(1.8, 11.5, -10.0)
   scene.add(keyLight)
 
-  const rimLight = new T.DirectionalLight(0x9fb2d4, 1.3)
-  rimLight.position.set(-9.5, 5.5, 6.0)
+  // Left-side raking silver rim light to carve vertical column flutes cleanly
+  const rimLight = new T.DirectionalLight(0xb6c5e0, 2.1)
+  rimLight.position.set(-12.0, 6.5, 5.0)
   scene.add(rimLight)
 
-  const candleLight = new T.PointLight(0xf4ba6a, 2.2, 16, 1.6)
-  candleLight.position.set(0, 2.2, 0.6)
+  // Right-side cool fill light
+  const fillLight = new T.DirectionalLight(0x7c8aa4, 0.9)
+  fillLight.position.set(10.0, 4.0, 7.0)
+  scene.add(fillLight)
+
+  // Subtle altar top skylight + warm candle bounce
+  const altarSpot = new T.PointLight(0xeef3ff, 3.2, 18, 1.5)
+  altarSpot.position.set(0.3, 6.2, -1.5)
+  scene.add(altarSpot)
+
+  const candleLight = new T.PointLight(0xffdca4, 1.8, 14, 1.7)
+  candleLight.position.set(0, 1.6, 1.2)
   scene.add(candleLight)
 
-  // Shared materials
+  // Shared PBR Monochrome Materials (polished dark marble/stone — NO plastic yellow rings!)
   const stoneMat = new T.MeshStandardMaterial({
-    color: 0x272b35,
-    roughness: 0.78,
-    metalness: 0.14,
-    emissive: 0x0a0c12,
-    emissiveIntensity: 0.16,
+    color: 0x1d2027,
+    roughness: 0.42,
+    metalness: 0.34,
   })
   const archMat = new T.MeshStandardMaterial({
-    color: 0x20232c,
-    roughness: 0.82,
-    metalness: 0.12,
-    emissive: 0x090b10,
-    emissiveIntensity: 0.14,
+    color: 0x171a21,
+    roughness: 0.52,
+    metalness: 0.28,
   })
-  const floorMat = new T.MeshStandardMaterial({
-    color: 0x0d0f15,
-    roughness: 0.18,
-    metalness: 0.6,
+  const daisMat = new T.MeshStandardMaterial({
+    color: 0x222630,
+    roughness: 0.32,
+    metalness: 0.42,
   })
-  const accentMat = new T.MeshStandardMaterial({
-    color: 0xd9b474,
-    roughness: 0.28,
-    metalness: 0.78,
-    emissive: 0x7c5c2a,
-    emissiveIntensity: 0.45,
+  const silverRingMat = new T.MeshStandardMaterial({
+    color: 0xe2e7f2,
+    roughness: 0.16,
+    metalness: 0.92,
+    emissive: 0x8d97ab,
+    emissiveIntensity: 0.42,
   })
   const coreMat = new T.MeshStandardMaterial({
-    color: 0x191c24,
-    roughness: 0.18,
-    metalness: 0.85,
-    emissive: 0x3e3222,
-    emissiveIntensity: 0.35,
+    color: 0x2a2f3b,
+    roughness: 0.12,
+    metalness: 0.94,
+    emissive: 0x5a647a,
+    emissiveIntensity: 0.38,
   })
-  const roseFrameMat = new T.MeshStandardMaterial({
-    color: 0x1c1f28,
-    roughness: 0.65,
-    metalness: 0.25,
+  const ironMat = new T.MeshStandardMaterial({
+    color: 0x12141a,
+    roughness: 0.38,
+    metalness: 0.72,
   })
 
   const sanctuary = new T.Group()
   scene.add(sanctuary)
 
-  // 1. Glossy floor + reflective rose-window light pool
-  const floor = new T.Mesh(new T.CircleGeometry(36, 72), floorMat)
-  floor.rotation.x = -Math.PI / 2
-  floor.position.y = 0
-  sanctuary.add(floor)
-
-  const poolUniforms = {
-    uColor: { value: new T.Color('#d9e4ff') },
-    uOpacity: { value: 0.0 },
-    uTime: { value: 0 },
+  // ---------- 1. Real Planar Mirror Floor + Etched 1024px Astrolabe Rings ----------
+  const floorUniforms = {
+    tReflect: { value: reflectRT.texture },
+    tAstro: { value: astroTex },
+    uFloorTint: { value: new T.Color('#090b0f') },
+    uAstroCol: { value: new T.Color('#d2dae8') },
+    uAstroOp: { value: 0 },
+    uReflect: { value: 0.56 },
+    uAstroScale: { value: 1.0 },
+    uAngle: { value: 0 },
     uPulse: { value: 0 },
   }
-  const poolMat = new T.ShaderMaterial({
-    transparent: true,
-    depthWrite: false,
-    uniforms: poolUniforms,
+  const floorMat = new T.ShaderMaterial({
+    uniforms: floorUniforms,
     vertexShader: `
-      varying vec2 vUv;
+      varying vec4 vClip;
+      varying vec2 vWorldXZ;
+      varying float vDist;
       void main() {
-        vUv = uv;
-        gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+        vec4 wp = modelMatrix * vec4(position, 1.0);
+        vWorldXZ = wp.xz;
+        vDist = length(wp.xz);
+        vClip = projectionMatrix * viewMatrix * wp;
+        gl_Position = vClip;
       }
     `,
     fragmentShader: `
-      varying vec2 vUv;
-      uniform vec3 uColor;
-      uniform float uOpacity, uTime, uPulse;
+      uniform sampler2D tReflect, tAstro;
+      uniform vec3 uFloorTint, uAstroCol;
+      uniform float uAstroOp, uReflect, uAstroScale, uAngle, uPulse;
+      varying vec4 vClip;
+      varying vec2 vWorldXZ;
+      varying float vDist;
       void main() {
-        vec2 p = vUv * 2.0 - 1.0;
-        float r = length(p * vec2(1.0, 0.72));
-        float angle = atan(p.y, p.x);
-        float petals = 0.5 + 0.5 * cos(angle * 12.0);
-        float ring1 = smoothstep(0.06, 0.0, abs(r - 0.36));
-        float ring2 = smoothstep(0.08, 0.0, abs(r - 0.62)) * (0.55 + 0.45 * petals);
-        float glow = exp(-r * r * 3.1) * (0.72 + 0.28 * petals);
-        float shimmer = 0.92 + 0.08 * sin(uTime * 1.3 + r * 6.0);
-        float alpha = (glow * 0.75 + ring1 * 0.28 + ring2 * 0.22) * uOpacity * shimmer * (1.0 + uPulse * 0.55);
-        gl_FragColor = vec4(uColor, clamp(alpha, 0.0, 0.85));
+        vec2 ndc = (vClip.xy / vClip.w) * 0.5 + 0.5;
+        vec2 ruv = vec2(ndc.x, 1.0 - ndc.y);
+
+        // Soft 5-tap vertical gloss blur for realistic polished wet-stone reflection
+        vec3 refl = texture2D(tReflect, ruv).rgb * 0.34;
+        refl += texture2D(tReflect, ruv + vec2(0.0, 0.005)).rgb * 0.20;
+        refl += texture2D(tReflect, ruv - vec2(0.0, 0.005)).rgb * 0.20;
+        refl += texture2D(tReflect, ruv + vec2(0.003, 0.011)).rgb * 0.13;
+        refl += texture2D(tReflect, ruv - vec2(0.003, 0.011)).rgb * 0.13;
+
+        float distFade = exp(-vDist * vDist * 0.0045);
+        vec3 col = mix(uFloorTint, refl, uReflect * distFade);
+
+        // Rotated crisp etched astrolabe pattern sweeping across the visible foreground mirror floor
+        float cs = cos(uAngle), sn = sin(uAngle);
+        vec2 p = vec2(vWorldXZ.x * cs - vWorldXZ.y * sn, vWorldXZ.x * sn + vWorldXZ.y * cs);
+        vec2 auv = p / (26.5 * uAstroScale) + 0.5;
+        float astro = 0.0;
+        if (auv.x > 0.0 && auv.x < 1.0 && auv.y > 0.0 && auv.y < 1.0) {
+          astro = texture2D(tAstro, auv).a;
+        }
+        float astroFade = smoothstep(21.0, 6.2, vDist);
+        col = mix(col, uAstroCol, astro * uAstroOp * astroFade * (1.0 + uPulse * 0.45));
+
+        // Distance fade seamlessly into fog/background color
+        col = mix(uFloorTint, col, smoothstep(32.0, 9.0, vDist));
+        gl_FragColor = vec4(col, 1.0);
       }
     `,
   })
-  const pool = new T.Mesh(new T.PlaneGeometry(14, 18), poolMat)
-  pool.rotation.x = -Math.PI / 2
-  pool.position.set(0.4, 0.015, 1.2)
-  sanctuary.add(pool)
+  const floor = new T.Mesh(new T.PlaneGeometry(70, 70), floorMat)
+  floor.rotation.x = -Math.PI / 2
+  floor.position.y = 0
+  scene.add(floor)
 
-  // 2. Celestial Astrolabe Blueprint Floor Lines (single LineSegments draw call)
-  const astroPts = []
-  const ringRadii = [2.65, 3.65, 4.75, 5.95, 7.3, 8.9, 10.7, 13.0]
-  ringRadii.forEach((rad, ri) => {
-    const segs = ri < 3 ? 72 : 96
-    for (let i = 0; i < segs; i++) {
-      const a0 = (i / segs) * Math.PI * 2
-      const a1 = ((i + 1) / segs) * Math.PI * 2
-      astroPts.push(Math.cos(a0) * rad, 0.02, Math.sin(a0) * rad)
-      astroPts.push(Math.cos(a1) * rad, 0.02, Math.sin(a1) * rad)
-    }
-  })
-  // 24 radial meridian lines
-  for (let i = 0; i < 24; i++) {
-    const a = (i / 24) * Math.PI * 2
-    const r0 = i % 2 === 0 ? 2.65 : 4.75
-    const r1 = i % 3 === 0 ? 13.0 : 8.9
-    astroPts.push(Math.cos(a) * r0, 0.02, Math.sin(a) * r0)
-    astroPts.push(Math.cos(a) * r1, 0.02, Math.sin(a) * r1)
-  }
-  // Fine degree ticks on rings 4.75 and 8.9
-  for (const [r, count, len] of [[4.75, 72, 0.16], [8.9, 120, 0.22]]) {
-    for (let i = 0; i < count; i++) {
-      const a = (i / count) * Math.PI * 2
-      const l = i % 6 === 0 ? len * 1.9 : len
-      astroPts.push(Math.cos(a) * (r - l * 0.5), 0.022, Math.sin(a) * (r - l * 0.5))
-      astroPts.push(Math.cos(a) * (r + l * 0.5), 0.022, Math.sin(a) * (r + l * 0.5))
-    }
-  }
-  const astroGeo = new T.BufferGeometry()
-  astroGeo.setAttribute('position', new T.Float32BufferAttribute(astroPts, 3))
-  const astroMat = new T.LineBasicMaterial({
-    color: 0xd2b078,
-    transparent: true,
-    opacity: 0,
-  })
-  const astrolabe = new T.LineSegments(astroGeo, astroMat)
-  sanctuary.add(astrolabe)
-
-  // 3. 5-Stepped Concentric Central Dais (staggered growth)
+  // ---------- 2. Wide 7-Step Monumental Circular Altar Dais ----------
   const daisSteps = []
-  for (let i = 0; i < 5; i++) {
-    const r = 4.35 - i * 0.42
-    const h = 0.21
-    const mesh = new T.Mesh(new T.CylinderGeometry(r - 0.04, r, h, 48), stoneMat)
-    const targetY = 0.105 + i * h
+  for (let i = 0; i < 7; i++) {
+    const r = 5.45 - i * 0.44
+    const h = 0.165
+    const mesh = new T.Mesh(new T.CylinderGeometry(r - 0.025, r, h, 72), daisMat)
+    const targetY = h * 0.5 + i * h
     mesh.position.y = targetY
     sanctuary.add(mesh)
-    daisSteps.push({ mesh, targetY, delay: 0.45 + i * 0.12 })
+    daisSteps.push({ mesh, targetY, delay: 0.35 + i * 0.08 })
   }
-  const daisTrim = new T.Mesh(new T.TorusGeometry(2.62, 0.022, 12, 64), accentMat)
-  daisTrim.rotation.x = Math.PI / 2
-  daisTrim.position.y = 1.07
-  sanctuary.add(daisTrim)
+  // Hair-thin luminous silver rim hugging the top altar step
+  const altarRim = new T.Mesh(new T.TorusGeometry(2.78, 0.012, 10, 84), silverRingMat)
+  altarRim.rotation.x = Math.PI / 2
+  altarRim.position.y = 7 * 0.165 + 0.01
+  sanctuary.add(altarRim)
 
-  // 4. Fluted Classical / Gothic Columns + Pointed Arches
-  function makeFlutedShaftGeo(radius, height) {
-    const geo = new T.CylinderGeometry(radius * 0.91, radius, height, 28, 1)
+  // ---------- 3. Monumental Fluted Gothic Clustered Columns + Pointed Vault Arches ----------
+  function makeGothicFlutedShaft(radius, height) {
+    const geo = new T.CylinderGeometry(radius * 0.93, radius, height, 40, 1)
     const pos = geo.attributes.position
     for (let i = 0; i < pos.count; i++) {
       const x = pos.getX(i), z = pos.getZ(i)
       const r = Math.hypot(x, z)
       if (r > 0.01) {
         const ang = Math.atan2(z, x)
-        const flute = 1 - 0.055 * Math.pow(Math.abs(Math.sin(ang * 7)), 1.6)
+        const flute = 1 - 0.075 * Math.pow(Math.abs(Math.sin(ang * 10)), 1.5)
         pos.setX(i, x * flute)
         pos.setZ(i, z * flute)
       }
@@ -8654,162 +8529,217 @@ function mountAtriumScene(canvas, opts) {
     return geo
   }
 
-  const colShaftGeo = makeFlutedShaftGeo(0.36, 7.6)
-  const colBaseGeo = new T.CylinderGeometry(0.47, 0.56, 0.52, 16)
-  const colPlinthGeo = new T.BoxGeometry(1.18, 0.28, 1.18)
-  const colCapGeo = new T.CylinderGeometry(0.56, 0.36, 0.46, 16)
-  const colRingGeo = new T.TorusGeometry(0.41, 0.045, 10, 24)
+  const shaftGeo = makeGothicFlutedShaft(0.42, 11.2)
+  const plinthGeo = new T.BoxGeometry(1.36, 0.36, 1.36)
+  const baseGeo = new T.CylinderGeometry(0.48, 0.64, 0.62, 24)
+  const capGeo = new T.CylinderGeometry(0.68, 0.42, 0.58, 24)
+  const astragalGeo = new T.TorusGeometry(0.46, 0.045, 10, 28)
 
   const columns = []
-  function addColumn(x, z, scaleH, delay) {
+  function addColumn(x, z, scaleR, scaleH, delay) {
     const g = new T.Group()
     g.position.set(x, 0, z)
-    const plinth = new T.Mesh(colPlinthGeo, stoneMat)
-    plinth.position.y = 0.14
-    const base = new T.Mesh(colBaseGeo, stoneMat)
-    base.position.y = 0.52
-    const shaft = new T.Mesh(colShaftGeo, stoneMat)
-    shaft.scale.y = scaleH
-    shaft.position.y = 0.78 + 3.8 * scaleH
-    const cap = new T.Mesh(colCapGeo, stoneMat)
-    cap.position.y = 0.78 + 7.6 * scaleH + 0.22
-    const ring = new T.Mesh(colRingGeo, accentMat)
-    ring.rotation.x = Math.PI / 2
-    ring.position.y = 0.78 + 7.6 * scaleH - 0.04
-    g.add(plinth, base, shaft, cap, ring)
+    const plinth = new T.Mesh(plinthGeo, stoneMat)
+    plinth.scale.set(scaleR, 1, scaleR)
+    plinth.position.y = 0.18
+    const base = new T.Mesh(baseGeo, stoneMat)
+    base.scale.set(scaleR, 1, scaleR)
+    base.position.y = 0.64
+    const shaft = new T.Mesh(shaftGeo, stoneMat)
+    shaft.scale.set(scaleR, scaleH, scaleR)
+    shaft.position.y = 0.92 + 5.6 * scaleH
+    const topH = 0.92 + 11.2 * scaleH
+    const cap = new T.Mesh(capGeo, stoneMat)
+    cap.scale.set(scaleR, 1, scaleR)
+    cap.position.y = topH + 0.26
+    const astragal = new T.Mesh(astragalGeo, stoneMat)
+    astragal.scale.setScalar(scaleR)
+    astragal.rotation.x = Math.PI / 2
+    astragal.position.y = topH - 0.05
+    g.add(plinth, base, shaft, cap, astragal)
     sanctuary.add(g)
-    columns.push({ group: g, delay, topY: 0.78 + 7.6 * scaleH + 0.3 })
-    return { x, z, topY: 0.78 + 7.6 * scaleH + 0.3 }
+    columns.push({ group: g, delay })
+    return { x, z, topY: topH + 0.35 }
   }
 
-  // True semicircular apse colonnade (10 columns wrapping behind & sides ONLY — never blocking camera)
+  // Semicircular Sanctuary Apse Colonnade — wide open central choir bay framing the Rose Window unobstructed
   const apseCols = []
-  const colCount = 10
-  for (let i = 0; i < colCount; i++) {
-    const frac = i / (colCount - 1)
-    const ang = -Math.PI * 0.56 + frac * Math.PI * 1.12 // rear semicircle (-101° .. +101°)
-    const rad = 7.95
+  const apseAngles = [-0.58, -0.47, -0.36, -0.25, -0.14, 0.31, 0.42, 0.53, 0.63].map(v => v * Math.PI)
+  apseAngles.forEach((ang, i) => {
+    const f = i / (apseAngles.length - 1)
+    const rad = 8.45
     const x = Math.sin(ang) * rad
-    const z = -Math.cos(ang) * rad - 0.8
-    apseCols.push(addColumn(x, z, 1.0, 0.75 + Math.abs(frac - 0.5) * 0.85))
-  }
-  // 2 outer wide framing columns (kept far left/right so they never cross the Bento or camera center)
-  addColumn(-8.6, 3.2, 1.15, 1.25)
-  addColumn(9.4, 3.2, 1.15, 1.35)
+    const z = -Math.cos(ang) * rad - 0.9
+    apseCols.push(addColumn(x, z, 0.94, 0.98, 0.55 + Math.abs(f - 0.5) * 0.85))
+  })
 
-  // Pointed Gothic Arches connecting adjacent apse columns
+  // Outer Deep Cathedral Background Colonnade (also frames open choir bay behind rose window)
+  const bgCols = []
+  const bgAngles = [-0.54, -0.42, -0.30, -0.18, 0.33, 0.44, 0.55].map(v => v * Math.PI)
+  bgAngles.forEach((ang, i) => {
+    const f = i / (bgAngles.length - 1)
+    const rad = 14.5
+    bgCols.push(addColumn(Math.sin(ang) * rad, -Math.cos(ang) * rad - 2.0, 1.12, 1.24, 0.85 + Math.abs(f - 0.5) * 0.8))
+  })
+
+  // Tall Foreground Framing Pillars on far outer edges (clear of center & Bento)
+  addColumn(-9.6, 3.6, 1.28, 1.28, 1.05)
+  addColumn(10.8, 3.6, 1.28, 1.28, 1.15)
+
+  // Pointed Gothic Ribbed Vault Arches + Overhead Cross-Ribs
   const arches = []
-  for (let i = 0; i < apseCols.length - 1; i++) {
-    const a = apseCols[i], b = apseCols[i + 1]
+  function addPointedArch(a, b, peakBoost, radius, delay) {
     const mx = (a.x + b.x) * 0.5
     const mz = (a.z + b.z) * 0.5
-    const peakY = a.topY + 2.05
-    const leftCurve = new T.QuadraticBezierCurve3(
+    const peakY = Math.min(a.topY, b.topY) + peakBoost
+    const c1 = new T.QuadraticBezierCurve3(
       new T.Vector3(a.x, a.topY, a.z),
-      new T.Vector3(a.x * 0.72 + mx * 0.28, a.topY + 1.55, a.z * 0.72 + mz * 0.28),
+      new T.Vector3(a.x * 0.74 + mx * 0.26, a.topY + peakBoost * 0.78, a.z * 0.74 + mz * 0.26),
       new T.Vector3(mx, peakY, mz)
     )
-    const rightCurve = new T.QuadraticBezierCurve3(
+    const c2 = new T.QuadraticBezierCurve3(
       new T.Vector3(b.x, b.topY, b.z),
-      new T.Vector3(b.x * 0.72 + mx * 0.28, b.topY + 1.55, b.z * 0.72 + mz * 0.28),
+      new T.Vector3(b.x * 0.74 + mx * 0.26, b.topY + peakBoost * 0.78, b.z * 0.74 + mz * 0.26),
       new T.Vector3(mx, peakY, mz)
     )
     const g = new T.Group()
     g.add(
-      new T.Mesh(new T.TubeGeometry(leftCurve, 14, 0.17, 8, false), archMat),
-      new T.Mesh(new T.TubeGeometry(rightCurve, 14, 0.17, 8, false), archMat)
+      new T.Mesh(new T.TubeGeometry(c1, 16, radius, 8, false), archMat),
+      new T.Mesh(new T.TubeGeometry(c2, 16, radius, 8, false), archMat)
     )
     sanctuary.add(g)
-    arches.push({ group: g, delay: 1.35 + i * 0.08 })
+    arches.push({ group: g, delay })
   }
 
-  // 5. Perimeter Glowing Candle Pedestals
+  for (let i = 0; i < apseCols.length - 1; i++) {
+    addPointedArch(apseCols[i], apseCols[i + 1], 2.35, 0.16, 1.15 + i * 0.06)
+  }
+  for (let i = 0; i < bgCols.length - 1; i++) {
+    addPointedArch(bgCols[i], bgCols[i + 1], 3.2, 0.22, 1.35 + i * 0.06)
+  }
+  // Dramatic overhead gothic vault ribs sweeping across the high ceiling
+  for (let i = 1; i < apseCols.length - 1; i += 2) {
+    const a = apseCols[i]
+    const curve = new T.QuadraticBezierCurve3(
+      new T.Vector3(a.x, a.topY, a.z),
+      new T.Vector3(a.x * 0.45, a.topY + 4.4, a.z * 0.45),
+      new T.Vector3(0, a.topY + 5.6, -1.2)
+    )
+    const m = new T.Mesh(new T.TubeGeometry(curve, 18, 0.12, 8, false), archMat)
+    sanctuary.add(m)
+    arches.push({ group: m, delay: 1.5 + i * 0.05 })
+  }
+
+  // ---------- 4. 14 Delicate Slender Gothic Candelabras ----------
   const candles = []
-  const candleStemGeo = new T.CylinderGeometry(0.06, 0.11, 1.05, 10)
-  const flameGeo = new T.ConeGeometry(0.065, 0.24, 8)
-  const flameMat = new T.MeshBasicMaterial({ color: 0xffe4a8 })
-  const haloCanvas = document.createElement('canvas')
-  haloCanvas.width = haloCanvas.height = 64
-  const hctx = haloCanvas.getContext('2d')
-  const hgrad = hctx.createRadialGradient(32, 32, 0, 32, 32, 32)
-  hgrad.addColorStop(0, 'rgba(255,236,190,0.95)')
-  hgrad.addColorStop(0.35, 'rgba(232,182,102,0.45)')
-  hgrad.addColorStop(1, 'rgba(232,182,102,0)')
-  hctx.fillStyle = hgrad
-  hctx.fillRect(0, 0, 64, 64)
-  const haloTex = new T.CanvasTexture(haloCanvas)
-  const haloMat = new T.SpriteMaterial({
-    map: haloTex,
+  const candStemGeo = new T.CylinderGeometry(0.022, 0.036, 1.55, 8)
+  const candBaseGeo = new T.CylinderGeometry(0.09, 0.16, 0.16, 12)
+  const candCupGeo = new T.CylinderGeometry(0.07, 0.025, 0.10, 10)
+  const flameGeo = new T.ConeGeometry(0.028, 0.14, 8)
+  const flameMat = new T.MeshBasicMaterial({ color: 0xfff5db })
+  const candleHaloMat = new T.SpriteMaterial({
+    map: candleHaloTex,
     transparent: true,
-    opacity: 0.75,
+    opacity: 0.72,
     blending: T.AdditiveBlending,
     depthWrite: false,
   })
 
-  for (let i = 0; i < 10; i++) {
-    const a = (i / 10) * Math.PI * 2 + 0.22
-    const r = 4.9
+  for (let i = 0; i < 14; i++) {
+    const a = (i / 14) * Math.PI * 2 + 0.15
+    const r = 6.15
     const g = new T.Group()
     g.position.set(Math.cos(a) * r, 0, Math.sin(a) * r)
-    const stem = new T.Mesh(candleStemGeo, stoneMat)
-    stem.position.y = 0.52
-    const flame = new T.Mesh(flameGeo, flameMat)
-    flame.position.y = 1.18
-    const halo = new T.Sprite(haloMat)
-    halo.position.y = 1.2
-    halo.scale.set(0.65, 0.65, 1)
-    g.add(stem, flame, halo)
+    const bMesh = new T.Mesh(candBaseGeo, ironMat); bMesh.position.y = 0.08
+    const sMesh = new T.Mesh(candStemGeo, ironMat); sMesh.position.y = 0.85
+    const cMesh = new T.Mesh(candCupGeo, ironMat); cMesh.position.y = 1.65
+    const fMesh = new T.Mesh(flameGeo, flameMat); fMesh.position.y = 1.78
+    const hSprite = new T.Sprite(candleHaloMat); hSprite.position.y = 1.80; hSprite.scale.set(0.42, 0.42, 1)
+    g.add(bMesh, sMesh, cMesh, fMesh, hSprite)
     sanctuary.add(g)
-    candles.push({ group: g, flame, halo, seed: i * 1.7 + 0.4, delay: 1.5 + i * 0.06 })
+    candles.push({ group: g, flame: fMesh, halo: hSprite, seed: i * 1.9 + 0.3, delay: 1.25 + i * 0.04 })
   }
 
-  // 6. Central Sculpted Monolith + Two Counter-Rotating Armillary Rings (clickable!)
+  // ---------- 5. Sculptural Twisted Dark-Chrome Flame Spire + Hair-Thin Orbital Rings ----------
   const coreGroup = new T.Group()
-  coreGroup.position.set(0, 2.38, 0)
+  coreGroup.position.set(0, 2.75, 0)
   sanctuary.add(coreGroup)
 
-  const monoGeo = new T.OctahedronGeometry(0.62, 1)
-  const mPos = monoGeo.attributes.position
-  for (let i = 0; i < mPos.count; i++) {
-    const x = mPos.getX(i), y = mPos.getY(i), z = mPos.getZ(i)
-    const twist = y * 0.85
-    const nx = x * Math.cos(twist) - z * Math.sin(twist)
-    const nz = x * Math.sin(twist) + z * Math.cos(twist)
-    mPos.setXYZ(i, nx * 0.56, y * 1.95, nz * 0.56)
+  // Slender twisted crystal/flame spire built via LatheGeometry + organic twist
+  const lathePts = []
+  for (let i = 0; i <= 24; i++) {
+    const u = i / 24
+    const y = (u - 0.5) * 2.55
+    const r = Math.sin(u * Math.PI) * (0.28 + 0.11 * Math.sin(u * Math.PI * 2))
+    lathePts.push(new T.Vector2(Math.max(0.005, r), y))
   }
-  monoGeo.computeVertexNormals()
-  const monolith = new T.Mesh(monoGeo, coreMat)
+  const spireGeo = new T.LatheGeometry(lathePts, 6)
+  const spPos = spireGeo.attributes.position
+  for (let i = 0; i < spPos.count; i++) {
+    const x = spPos.getX(i), y = spPos.getY(i), z = spPos.getZ(i)
+    const tw = y * 1.15
+    const nx = x * Math.cos(tw) - z * Math.sin(tw)
+    const nz = x * Math.sin(tw) + z * Math.cos(tw)
+    spPos.setXYZ(i, nx * 0.82, y, nz * 1.15)
+  }
+  spireGeo.computeVertexNormals()
+  const monolith = new T.Mesh(spireGeo, coreMat)
   coreGroup.add(monolith)
 
-  const armRing1 = new T.Mesh(new T.TorusGeometry(1.18, 0.022, 12, 64), accentMat)
-  armRing1.rotation.set(0.45, 0.2, 0.6)
-  const armRing2 = new T.Mesh(new T.TorusGeometry(1.42, 0.016, 12, 64), accentMat)
-  armRing2.rotation.set(-0.55, 0.8, -0.35)
+  // Hair-thin luminous silver orbital armillary rings
+  const armRing1 = new T.Mesh(new T.TorusGeometry(1.58, 0.011, 10, 84), silverRingMat)
+  armRing1.rotation.set(0.46, 0.2, 0.62)
+  const armRing2 = new T.Mesh(new T.TorusGeometry(1.88, 0.009, 10, 84), silverRingMat)
+  armRing2.rotation.set(-0.52, 0.85, -0.32)
   coreGroup.add(armRing1, armRing2)
 
-  // Invisible hit sphere for easy click interaction on central core
+  // Soft core halo
+  const coreHaloMat = new T.SpriteMaterial({
+    map: bloomHaloTex,
+    color: 0xe6eefc,
+    transparent: true,
+    opacity: 0.28,
+    blending: T.AdditiveBlending,
+    depthWrite: false,
+  })
+  const coreHalo = new T.Sprite(coreHaloMat)
+  coreHalo.scale.set(2.8, 3.6, 1)
+  coreGroup.add(coreHalo)
+
   const coreHit = new T.Mesh(
-    new T.SphereGeometry(1.55, 12, 12),
+    new T.SphereGeometry(1.9, 12, 12),
     new T.MeshBasicMaterial({ visible: false })
   )
   coreGroup.add(coreHit)
 
-  // 7. Luminous 12-Petal Gothic Rose Window + Pre-Fractured Shatter Shards (framed cleanly below floating header)
+  // ---------- 6. High-Detail 1024px Gothic Rose Window + Bloom Glow + 36 Irregular Shatter Shards ----------
   const roseGroup = new T.Group()
-  roseGroup.position.set(1.35, 6.25, -8.55)
-  roseGroup.scale.setScalar(0.88)
-  roseGroup.rotation.set(0.06, -0.14, 0)
+  roseGroup.position.set(1.25, 6.2, -9.1)
+  roseGroup.rotation.set(0.05, -0.10, 0)
   sanctuary.add(roseGroup)
 
+  // Optical Bloom Halo behind rose window
+  const roseHaloMat = new T.SpriteMaterial({
+    map: bloomHaloTex,
+    color: 0xe8effc,
+    transparent: true,
+    opacity: 0,
+    blending: T.AdditiveBlending,
+    depthWrite: false,
+  })
+  const roseHalo = new T.Sprite(roseHaloMat)
+  roseHalo.scale.set(11.8, 11.8, 1)
+  roseHalo.position.z = -0.3
+  roseGroup.add(roseHalo)
+
   const roseUniforms = {
-    uCore: { value: new T.Color('#f7f8ff') },
-    uOuter: { value: new T.Color('#b6c2dc') },
+    tRose: { value: roseTex },
+    uTint: { value: new T.Color('#ffffff') },
     uReveal: { value: 0 },
     uShatter: { value: 0 },
-    uTime: { value: 0 },
     uPulse: { value: 0 },
   }
-  const roseGlassMat = new T.ShaderMaterial({
+  const roseMat = new T.ShaderMaterial({
     transparent: true,
     depthWrite: false,
     side: T.DoubleSide,
@@ -8823,82 +8753,87 @@ function mountAtriumScene(canvas, opts) {
     `,
     fragmentShader: `
       varying vec2 vUv;
-      uniform vec3 uCore, uOuter;
-      uniform float uReveal, uShatter, uTime, uPulse;
+      uniform sampler2D tRose;
+      uniform vec3 uTint;
+      uniform float uReveal, uShatter, uPulse;
       void main() {
         vec2 p = vUv * 2.0 - 1.0;
         float r = length(p);
-        if (r > 1.0) discard;
+        if (r > 0.96) discard;
         float a = atan(p.y, p.x);
 
-        // Fracture cutout in upper-right quadrant (angle 0.08 .. 1.32 rad) as shatter progresses
-        float inBreak = smoothstep(0.06, 0.14, a) * (1.0 - smoothstep(1.24, 1.36, a)) * smoothstep(0.32, 0.44, r);
-        float cut = inBreak * smoothstep(0.05, 0.55, uShatter);
+        // Jagged irregular fracture breach in upper-right quadrant (matches reference shatter silhouette!)
+        float jagged = 0.055 * sin(a * 17.0) + 0.035 * cos(r * 24.0);
+        float inAngle = smoothstep(0.02, 0.06, a + jagged) * (1.0 - smoothstep(1.22, 1.28, a - jagged));
+        float inRad = smoothstep(0.24, 0.30, r + jagged * 0.8);
+        float breach = inAngle * inRad * smoothstep(0.04, 0.42, uShatter);
 
-        // Gothic 12-petal rose tracery pattern
-        float spokes = smoothstep(0.032, 0.012, abs(sin(a * 6.0)) * r);
-        float petals = smoothstep(0.045, 0.015, abs(r - (0.62 + 0.14 * abs(cos(a * 6.0)))));
-        float innerRing = smoothstep(0.025, 0.008, abs(r - 0.28));
-        float midRing = smoothstep(0.024, 0.008, abs(r - 0.54));
-        float outerRing = smoothstep(0.038, 0.012, abs(r - 0.94));
-        float tracery = clamp(spokes + petals + innerRing + midRing + outerRing, 0.0, 1.0);
+        vec4 tex = texture2D(tRose, vUv);
+        // High-contrast bloom intensity on luminous stained glass panes while keeping filigree razor-black
+        float lum = dot(tex.rgb, vec3(0.299, 0.587, 0.114));
+        vec3 col = tex.rgb * uTint * (1.15 + lum * 0.55 + uPulse * 0.35);
 
-        float radialGlow = mix(1.0, 0.42, smoothstep(0.08, 0.96, r));
-        float pulse = 1.0 + 0.05 * sin(uTime * 1.4) + uPulse * 0.35;
-        vec3 col = mix(uOuter, uCore, radialGlow) * pulse;
-        // Dark crisp tracery ribs over luminous glass
-        col = mix(col, col * 0.26, tracery * 0.78);
-
-        float alpha = (1.0 - cut * 0.88) * smoothstep(1.0, 0.92, r) * uReveal;
-        gl_FragColor = vec4(col, clamp(alpha, 0.0, 1.0));
+        float alpha = tex.a * (1.0 - breach * 0.94) * uReveal;
+        if (alpha < 0.02) discard;
+        gl_FragColor = vec4(col, alpha);
       }
     `,
   })
-  const roseDisc = new T.Mesh(new T.PlaneGeometry(6.3, 6.3), roseGlassMat)
-  roseGroup.add(roseDisc)
+  const roseMesh = new T.Mesh(new T.PlaneGeometry(6.4, 6.4), roseMat)
+  roseGroup.add(roseMesh)
 
-  // Intact gothic stone rim (arc omitting upper-right breach when shattered)
-  const intactArc = new T.Mesh(new T.TorusGeometry(3.05, 0.14, 12, 64, Math.PI * 1.62), roseFrameMat)
-  intactArc.rotation.z = 1.32
-  roseGroup.add(intactArc)
-
-  // Pre-fractured 3D shards drifting out of the upper-right rose quadrant
+  // Sharp irregular triangular/polygonal gothic shatter shards (NO boxy cubes!)
   const shards = []
-  const shardGeo1 = new T.BoxGeometry(0.44, 0.32, 0.14)
-  const shardGeo2 = new T.TetrahedronGeometry(0.28, 0)
-  for (let i = 0; i < 20; i++) {
-    const a = 0.08 + sr(i * 3.1) * 1.24
-    const rad = 1.15 + sr(i * 5.7) * 1.95
-    const sx = Math.cos(a) * rad
-    const sy = Math.sin(a) * rad
+  function makeShardGeo(seed) {
+    const sh = new T.Shape()
+    const pts = 4 + Math.floor(sr(seed * 3.1) * 2)
+    for (let i = 0; i < pts; i++) {
+      const a = (i / pts) * Math.PI * 2 + (sr(seed * 5.3 + i) - 0.5) * 0.55
+      const rad = 0.14 + sr(seed * 7.7 + i * 2) * 0.28
+      const px = Math.cos(a) * rad, py = Math.sin(a) * rad
+      if (i === 0) sh.moveTo(px, py)
+      else sh.lineTo(px, py)
+    }
+    sh.closePath()
+    return new T.ExtrudeGeometry(sh, { depth: 0.055, bevelEnabled: false })
+  }
+
+  const glassShardMat = new T.MeshStandardMaterial({
+    color: 0xdce4f4,
+    roughness: 0.15,
+    metalness: 0.35,
+    emissive: 0x8a95ad,
+    emissiveIntensity: 0.5,
+  })
+  for (let i = 0; i < 34; i++) {
+    const a = 0.04 + sr(i * 4.1) * 1.24
+    const rad = 0.95 + sr(i * 6.3) * 2.05
+    const ox = Math.cos(a) * rad
+    const oy = Math.sin(a) * rad
     const isGlass = i % 3 === 0
-    const mat = isGlass
-      ? new T.MeshBasicMaterial({ color: 0xeff2fa, transparent: true, opacity: 0.78 })
-      : roseFrameMat
-    const mesh = new T.Mesh(i % 2 === 0 ? shardGeo1 : shardGeo2, mat)
-    const sc = 0.55 + sr(i * 9.3) * 1.1
-    mesh.scale.set(sc, sc * (0.7 + sr(i * 4.2) * 0.6), sc * 0.7)
-    mesh.position.set(sx, sy, 0.08)
+    const mesh = new T.Mesh(makeShardGeo(i + 1), isGlass ? glassShardMat : stoneMat)
+    const sc = 0.45 + sr(i * 9.1) * 1.05
+    mesh.scale.set(sc, sc, sc)
+    mesh.position.set(ox, oy, 0.08)
     roseGroup.add(mesh)
     shards.push({
       mesh,
-      isGlass,
-      ox: sx,
-      oy: sy,
-      vx: Math.cos(a) * (1.2 + sr(i * 7.1) * 2.6) + 0.65,
-      vy: Math.sin(a) * (0.9 + sr(i * 11.3) * 2.1) + 0.35,
-      vz: 0.4 + sr(i * 13.7) * 2.8,
-      rx: (sr(i * 2.3) - 0.5) * 2.2,
-      ry: (sr(i * 6.9) - 0.5) * 2.2,
-      rz: (sr(i * 8.1) - 0.5) * 2.2,
-      seed: i * 1.9,
+      ox,
+      oy,
+      vx: Math.cos(a) * (1.1 + sr(i * 8.3) * 3.2) + 0.7,
+      vy: Math.sin(a) * (0.8 + sr(i * 11.1) * 2.4) + 0.4,
+      vz: 0.35 + sr(i * 13.9) * 3.4,
+      rx: (sr(i * 2.7) - 0.5) * 3.2,
+      ry: (sr(i * 5.9) - 0.5) * 3.2,
+      rz: (sr(i * 7.3) - 0.5) * 3.2,
+      seed: i * 1.61,
     })
   }
 
-  // 8. Volumetric God Rays (custom soft Fresnel + vertical fade + dust shimmer shader)
+  // ---------- 7. 12 Crisp Feathered Volumetric God Ray Shafts (Aligned with Rose Window!) ----------
   const rayUniforms = {
-    uColor: { value: new T.Color('#e6ecf8') },
-    uTint: { value: new T.Color('#e8caa0') },
+    uColor: { value: new T.Color('#eef3ff') },
+    uEdge: { value: new T.Color('#bac6de') },
     uOpacity: { value: 0 },
     uTime: { value: 0 },
     uPulse: { value: 0 },
@@ -8907,7 +8842,7 @@ function mountAtriumScene(canvas, opts) {
     transparent: true,
     depthWrite: false,
     side: T.DoubleSide,
-    blending: T.NormalBlending,
+    blending: T.AdditiveBlending,
     uniforms: rayUniforms,
     vertexShader: `
       varying vec2 vUv;
@@ -8918,52 +8853,55 @@ function mountAtriumScene(canvas, opts) {
     `,
     fragmentShader: `
       varying vec2 vUv;
-      uniform vec3 uColor, uTint;
+      uniform vec3 uColor, uEdge;
       uniform float uOpacity, uTime, uPulse;
       void main() {
         float across = abs(vUv.x - 0.5) * 2.0;
-        float core = exp(-across * across * 3.8);
-        float topFade = smoothstep(1.0, 0.76, vUv.y);
-        float botFade = smoothstep(0.0, 0.34, vUv.y);
-        float streak = 0.78 + 0.22 * sin(vUv.x * 26.0 + uTime * 0.45) * sin(vUv.x * 13.0 - uTime * 0.25);
-        vec3 col = mix(uTint, uColor, smoothstep(0.15, 0.85, vUv.y));
-        float alpha = core * topFade * botFade * streak * uOpacity * (1.0 + uPulse * 0.4);
-        gl_FragColor = vec4(col, clamp(alpha, 0.0, 0.65));
+        // Sharp luminous inner streaks + soft feathery outer falloff
+        float core = exp(-across * across * 5.2);
+        float fineStreaks = 0.55
+          + 0.25 * sin(vUv.x * 38.0 + uTime * 0.25)
+          + 0.20 * cos(vUv.x * 84.0 - uTime * 0.18);
+        float topFade = smoothstep(1.0, 0.80, vUv.y);
+        float botFade = smoothstep(0.0, 0.36, vUv.y);
+        vec3 col = mix(uEdge, uColor, core);
+        float alpha = core * fineStreaks * topFade * botFade * uOpacity * (1.0 + uPulse * 0.45);
+        gl_FragColor = vec4(col, clamp(alpha, 0.0, 0.55));
       }
     `,
   })
 
   const rayGroup = new T.Group()
   sanctuary.add(rayGroup)
-  const raySpecs = [
-    { x: 0.4, y: 4.3, z: -4.2, w: 4.6, h: 12.2, rz: -0.34, rx: 0.32, ry: -0.18 },
-    { x: 1.5, y: 4.5, z: -4.5, w: 3.4, h: 11.8, rz: -0.22, rx: 0.28, ry: 0.14 },
-    { x: -0.7, y: 3.9, z: -3.7, w: 3.8, h: 12.6, rz: -0.45, rx: 0.36, ry: -0.05 },
-    { x: 2.4, y: 4.9, z: -5.1, w: 2.8, h: 11.2, rz: -0.12, rx: 0.24, ry: 0.26 },
-    { x: 0.9, y: 4.2, z: -3.2, w: 5.4, h: 12.4, rz: -0.30, rx: 0.35, ry: 0.04 },
-  ]
-  raySpecs.forEach(s => {
-    const m = new T.Mesh(new T.PlaneGeometry(s.w, s.h), rayMat)
-    m.position.set(s.x, s.y, s.z)
-    m.rotation.set(s.rx, s.ry, s.rz)
+  for (let i = 0; i < 12; i++) {
+    const f = i / 11 - 0.5 // -0.5 .. +0.5
+    const w = 1.65 + sr(i * 3.7) * 2.4
+    const h = 13.5 + sr(i * 5.1) * 2.2
+    const m = new T.Mesh(new T.PlaneGeometry(w, h), rayMat)
+    m.position.set(
+      0.55 + f * 4.4,
+      3.9 + Math.abs(f) * 0.7,
+      -4.6 + (i % 3 - 1) * 1.15
+    )
+    m.rotation.set(0.30 + (i % 2) * 0.06, f * 0.42, -0.26 - f * 0.32)
     rayGroup.add(m)
-  })
+  }
 
-  // 9. Atmospheric Floating Dust Motes
-  const dustCount = 220
+  // ---------- 8. 300 Crisp Pinpoint Atmospheric Dust Motes ----------
+  const dustCount = 300
   const dustPos = new Float32Array(dustCount * 3)
   const dustSeed = new Float32Array(dustCount)
   for (let i = 0; i < dustCount; i++) {
-    dustPos[i * 3] = (sr(i * 1.3) - 0.5) * 16
-    dustPos[i * 3 + 1] = 0.4 + sr(i * 2.7) * 9.5
-    dustPos[i * 3 + 2] = -7.5 + sr(i * 4.1) * 14.5
+    dustPos[i * 3] = (sr(i * 1.3) - 0.5) * 18
+    dustPos[i * 3 + 1] = 0.3 + sr(i * 2.7) * 11.0
+    dustPos[i * 3 + 2] = -8.5 + sr(i * 4.1) * 16.0
     dustSeed[i] = sr(i * 7.9) * Math.PI * 2
   }
   const dustGeo = new T.BufferGeometry()
   dustGeo.setAttribute('position', new T.BufferAttribute(dustPos, 3))
   dustGeo.setAttribute('aSeed', new T.BufferAttribute(dustSeed, 1))
   const dustUniforms = {
-    uColor: { value: new T.Color('#f4e2c2') },
+    uColor: { value: new T.Color('#eef2fa') },
     uOpacity: { value: 0 },
     uTime: { value: 0 },
     uRatio: { value: renderer.getPixelRatio() },
@@ -8971,6 +8909,7 @@ function mountAtriumScene(canvas, opts) {
   const dustMat = new T.ShaderMaterial({
     transparent: true,
     depthWrite: false,
+    blending: T.AdditiveBlending,
     uniforms: dustUniforms,
     vertexShader: `
       attribute float aSeed;
@@ -8978,13 +8917,13 @@ function mountAtriumScene(canvas, opts) {
       varying float vTwinkle;
       void main() {
         vec3 p = position;
-        p.y = mod(p.y + uTime * 0.14 + aSeed, 10.0) + 0.3;
-        p.x += sin(uTime * 0.35 + aSeed * 2.0) * 0.28;
-        p.z += cos(uTime * 0.28 + aSeed * 1.7) * 0.24;
+        p.y = mod(p.y + uTime * 0.13 + aSeed, 11.0) + 0.3;
+        p.x += sin(uTime * 0.32 + aSeed * 2.0) * 0.25;
+        p.z += cos(uTime * 0.25 + aSeed * 1.7) * 0.22;
         vec4 mv = modelViewMatrix * vec4(p, 1.0);
         gl_Position = projectionMatrix * mv;
-        gl_PointSize = clamp((18.0 + 14.0 * sin(aSeed * 3.0)) * uRatio / -mv.z, 1.4, 5.2);
-        vTwinkle = 0.45 + 0.55 * sin(uTime * 1.6 + aSeed * 5.0);
+        gl_PointSize = clamp((15.0 + 13.0 * sin(aSeed * 3.0)) * uRatio / -mv.z, 1.2, 4.4);
+        vTwinkle = 0.35 + 0.65 * sin(uTime * 1.8 + aSeed * 5.0);
       }
     `,
     fragmentShader: `
@@ -8994,16 +8933,15 @@ function mountAtriumScene(canvas, opts) {
       void main() {
         float d = length(gl_PointCoord - 0.5) * 2.0;
         if (d > 1.0) discard;
-        float soft = exp(-d * d * 3.6);
+        float soft = exp(-d * d * 4.4);
         gl_FragColor = vec4(uColor, soft * vTwinkle * uOpacity);
       }
     `,
   })
-  const dust = new T.Points(dustGeo, dustMat)
-  sanctuary.add(dust)
+  sanctuary.add(new T.Points(dustGeo, dustMat))
 
-  // State & interaction
-  let stage = opts?.initialStage || 0 // 0 = entrance full vista, 1 = panned left for Bento
+  // ---------- State, Camera Choreography & Interaction ----------
+  let stage = opts?.initialStage || 0
   let stageMix = stage
   let elapsed = reduced ? 6.0 : 0
   let pulse = 0
@@ -9018,11 +8956,10 @@ function mountAtriumScene(canvas, opts) {
 
   const raycaster = new T.Raycaster()
   const ndc = new T.Vector2()
-  const curPos = new T.Vector3(0.15, 4.15, 13.4)
-  const curLook = new T.Vector3(0.35, 3.25, -1.6)
+  const curPos = new T.Vector3(-1.1, 3.85, 14.8)
+  const curLook = new T.Vector3(-1.0, 3.45, -1.6)
   const goalPos = new T.Vector3()
   const goalLook = new T.Vector3()
-  const tmpColor = new T.Color()
 
   function applyTheme(m) {
     const L = LIGHT, D = DARK
@@ -9032,37 +8969,38 @@ function mountAtriumScene(canvas, opts) {
     renderer.toneMappingExposure = L.exposure + (D.exposure - L.exposure) * m
 
     stoneMat.color.copy(L.stone).lerp(D.stone, m)
-    stoneMat.emissive.copy(L.stoneEmissive).lerp(D.stoneEmissive, m)
+    stoneMat.roughness = L.stoneRough + (D.stoneRough - L.stoneRough) * m
+    stoneMat.metalness = L.stoneMetal + (D.stoneMetal - L.stoneMetal) * m
     archMat.color.copy(L.arch).lerp(D.arch, m)
-    floorMat.color.copy(L.floor).lerp(D.floor, m)
-    floorMat.roughness = L.floorRough + (D.floorRough - L.floorRough) * m
-    floorMat.metalness = L.floorMetal + (D.floorMetal - L.floorMetal) * m
+    daisMat.color.copy(L.dais).lerp(D.dais, m)
 
-    astroMat.color.copy(L.astrolabe).lerp(D.astrolabe, m)
-    accentMat.color.copy(L.accent).lerp(D.accent, m)
-    coreMat.color.copy(L.core).lerp(D.core, m)
+    silverRingMat.color.copy(L.silverRing).lerp(D.silverRing, m)
+    coreMat.color.copy(L.coreCol).lerp(D.coreCol, m)
     coreMat.emissive.copy(L.coreEmissive).lerp(D.coreEmissive, m)
-    roseFrameMat.color.copy(L.roseFrame).lerp(D.roseFrame, m)
 
-    roseUniforms.uCore.value.copy(L.roseCore).lerp(D.roseCore, m)
-    roseUniforms.uOuter.value.copy(L.roseOuter).lerp(D.roseOuter, m)
-    rayUniforms.uColor.value.copy(L.rayColor).lerp(D.rayColor, m)
-    rayUniforms.uTint.value.copy(L.rayTint).lerp(D.rayTint, m)
-    dustUniforms.uColor.value.copy(L.dustColor).lerp(D.dustColor, m)
-    poolUniforms.uColor.value.copy(L.poolCol).lerp(D.poolCol, m)
+    floorUniforms.uFloorTint.value.copy(L.floorTint).lerp(D.floorTint, m)
+    floorUniforms.uAstroCol.value.copy(L.astroCol).lerp(D.astroCol, m)
+    floorUniforms.uReflect.value = L.reflectStrength + (D.reflectStrength - L.reflectStrength) * m
+
+    roseUniforms.uTint.value.copy(L.roseTint).lerp(D.roseTint, m)
+    roseHaloMat.color.copy(L.haloCol).lerp(D.haloCol, m)
+    rayUniforms.uColor.value.copy(L.rayCol).lerp(D.rayCol, m)
+    rayUniforms.uEdge.value.copy(L.rayEdge).lerp(D.rayEdge, m)
+    rayMat.blending = m > 0.5 ? T.AdditiveBlending : T.NormalBlending
+    dustUniforms.uColor.value.copy(L.dustCol).lerp(D.dustCol, m)
+    dustMat.blending = m > 0.5 ? T.AdditiveBlending : T.NormalBlending
 
     keyLight.color.copy(L.keyCol).lerp(D.keyCol, m)
     keyLight.intensity = L.keyInt + (D.keyInt - L.keyInt) * m
     rimLight.color.copy(L.rimCol).lerp(D.rimCol, m)
     rimLight.intensity = L.rimInt + (D.rimInt - L.rimInt) * m
+    fillLight.color.copy(L.fillCol).lerp(D.fillCol, m)
+    fillLight.intensity = L.fillInt + (D.fillInt - L.fillInt) * m
     candleLight.color.copy(L.candleCol).lerp(D.candleCol, m)
     candleLight.intensity = L.candleInt + (D.candleInt - L.candleInt) * m
     hemi.color.copy(L.hemiSky).lerp(D.hemiSky, m)
     hemi.groundColor.copy(L.hemiGnd).lerp(D.hemiGnd, m)
     hemi.intensity = L.hemiInt + (D.hemiInt - L.hemiInt) * m
-
-    tmpColor.copy(L.roseCore).lerp(D.roseCore, m)
-    for (const s of shards) if (s.isGlass) s.mesh.material.color.copy(tmpColor)
   }
 
   applyTheme(themeMix)
@@ -9083,7 +9021,7 @@ function mountAtriumScene(canvas, opts) {
       if (Math.abs(dx) > 5 || Math.abs(dy) > 5) drag.moved = true
       if (drag.moved) {
         targetOrbitX = clamp(drag.ox - (dx / r.width) * 1.15, -0.52, 0.52)
-        targetOrbitY = clamp(drag.oy + (dy / r.height) * 0.45, -0.18, 0.24)
+        targetOrbitY = clamp(drag.oy + (dy / r.height) * 0.42, -0.14, 0.24)
       }
     }
   }
@@ -9118,9 +9056,11 @@ function mountAtriumScene(canvas, opts) {
     height = Math.max(1, host.clientHeight)
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75))
     renderer.setSize(width, height, false)
-    camera.aspect = width / height
-    camera.fov = width < 760 ? 52 : 42
+    const fov = width < 760 ? 50 : 40
+    camera.aspect = mirrorCam.aspect = width / height
+    camera.fov = mirrorCam.fov = fov
     camera.updateProjectionMatrix()
+    mirrorCam.updateProjectionMatrix()
     dustUniforms.uRatio.value = renderer.getPixelRatio()
   }
   const ro = new ResizeObserver(resize)
@@ -9144,138 +9084,140 @@ function mountAtriumScene(canvas, opts) {
     last = now
     elapsed += reduced ? 0 : dt
 
-    // Smooth theme interpolation
     const targetTheme = isDark ? 1 : 0
     if (Math.abs(themeMix - targetTheme) > 0.001) {
       themeMix += (targetTheme - themeMix) * (1 - Math.exp(-dt * 6.5))
       applyTheme(themeMix)
     }
 
-    // Smooth stage transition (0 = centered entrance, 1 = panned left for Bento)
     stageMix += (stage - stageMix) * (1 - Math.exp(-dt * 3.8))
+    pulse = Math.max(0, pulse - dt * 1.35)
 
-    // Pulse decay
-    pulse = Math.max(0, pulse - dt * 1.4)
-
-    // Blueprint & architectural growth timelines
     const t = elapsed
-    const astroIn = smooth(0.05, 1.25, t)
-    const targetAstroOp = LIGHT.astrolabeOp + (DARK.astrolabeOp - LIGHT.astrolabeOp) * themeMix
-    astroMat.opacity = astroIn * targetAstroOp
-    astrolabe.scale.setScalar(0.86 + 0.14 * easeOut(astroIn))
-    astrolabe.rotation.y = reduced ? 0 : t * 0.015
 
-    // Dais rise
+    // Blueprint astrolabe floor reveal
+    const astroIn = smooth(0.05, 1.2, t)
+    const targetAstroOp = LIGHT.astroOp + (DARK.astroOp - LIGHT.astroOp) * themeMix
+    floorUniforms.uAstroOp.value = astroIn * targetAstroOp
+    floorUniforms.uAstroScale.value = 0.86 + 0.14 * easeOut(astroIn)
+    floorUniforms.uAngle.value = reduced ? 0 : t * 0.012
+    floorUniforms.uPulse.value = pulse
+
+    // 7-step dais growth
     for (const s of daisSteps) {
       const k = easeOut(smooth(s.delay, s.delay + 0.85, t))
-      s.mesh.scale.set(0.65 + 0.35 * k, Math.max(0.001, k), 0.65 + 0.35 * k)
+      s.mesh.scale.set(0.68 + 0.32 * k, Math.max(0.001, k), 0.68 + 0.32 * k)
       s.mesh.position.y = s.targetY * k
     }
-    daisTrim.scale.setScalar(easeOut(smooth(1.0, 1.9, t)))
+    altarRim.scale.setScalar(easeOut(smooth(0.95, 1.85, t)))
 
-    // Columns extrude upward
+    // Fluted columns & arches rise
     for (const c of columns) {
       const k = easeOut(smooth(c.delay, c.delay + 1.15, t))
       c.group.scale.set(1, Math.max(0.001, k), 1)
     }
-    // Arches materialize
     for (const a of arches) {
       const k = easeOut(smooth(a.delay, a.delay + 0.9, t))
       a.group.scale.setScalar(Math.max(0.001, k))
     }
-    // Candles grow & gently flicker
+
+    // Slender candelabras flicker
     for (const c of candles) {
       const k = easeOut(smooth(c.delay, c.delay + 0.65, t))
       c.group.scale.setScalar(Math.max(0.001, k))
-      const flick = 0.9 + 0.14 * Math.sin(t * 5.2 + c.seed) + 0.06 * Math.sin(t * 11.7 + c.seed * 2)
+      const flick = 0.92 + 0.12 * Math.sin(t * 5.6 + c.seed) + 0.06 * Math.sin(t * 12.1 + c.seed)
       c.flame.scale.set(1, flick, 1)
-      const hs = 0.62 * flick * (1 + pulse * 0.35)
+      const hs = 0.42 * flick * (1 + pulse * 0.4)
       c.halo.scale.set(hs, hs, 1)
     }
 
-    // Central monolith + orbital armillary rings
-    const coreIn = easeOut(smooth(1.6, 2.7, t))
+    // Sculptural spire & hair-thin orbital rings
+    const coreIn = easeOut(smooth(1.45, 2.55, t))
     coreGroup.scale.setScalar(Math.max(0.001, coreIn))
-    coreGroup.position.y = 2.38 + (reduced ? 0 : Math.sin(t * 1.1) * 0.12)
-    monolith.rotation.y = reduced ? 0.3 : t * 0.34 + pulse * 0.4
-    armRing1.rotation.z = reduced ? 0.6 : 0.6 + t * (0.42 + pulse * 1.8)
-    armRing1.rotation.x = 0.48 + Math.sin(t * 0.6) * 0.15
-    armRing2.rotation.y = reduced ? 0.8 : 0.8 - t * (0.31 + pulse * 1.4)
-    armRing2.rotation.x = -0.55 + Math.cos(t * 0.5) * 0.14
-    coreMat.emissiveIntensity = 0.34 + pulse * 0.95
+    coreGroup.position.y = 2.75 + (reduced ? 0 : Math.sin(t * 1.05) * 0.1)
+    monolith.rotation.y = reduced ? 0.35 : t * 0.36 + pulse * 0.5
+    armRing1.rotation.z = reduced ? 0.62 : 0.62 + t * (0.38 + pulse * 1.8)
+    armRing1.rotation.x = 0.46 + Math.sin(t * 0.55) * 0.12
+    armRing2.rotation.y = reduced ? 0.85 : 0.85 - t * (0.28 + pulse * 1.4)
+    coreHaloMat.opacity = (0.26 + pulse * 0.45) * coreIn
 
-    // Rose window reveal + upper-right shatter drift (starts ~3.3s)
-    const roseIn = smooth(1.85, 3.1, t)
-    const shatter = easeOut(smooth(3.25, 5.65, t))
+    // Rose window bloom + jagged upper-right shatter
+    const roseIn = smooth(1.65, 2.95, t)
+    const shatter = easeOut(smooth(3.1, 5.5, t))
     roseUniforms.uReveal.value = roseIn
     roseUniforms.uShatter.value = shatter
-    roseUniforms.uTime.value = t
     roseUniforms.uPulse.value = pulse
-    intactArc.scale.setScalar(Math.max(0.001, roseIn))
+    const targetHaloOp = LIGHT.haloOp + (DARK.haloOp - LIGHT.haloOp) * themeMix
+    roseHaloMat.opacity = roseIn * targetHaloOp * (1 + pulse * 0.3)
 
     for (const s of shards) {
-      const floatAmt = reduced ? 0 : Math.sin(t * 0.72 + s.seed) * 0.14 * shatter
+      const drift = reduced ? 0 : Math.sin(t * 0.68 + s.seed) * 0.14 * shatter
       s.mesh.position.set(
-        s.ox + s.vx * shatter + floatAmt * 0.5,
-        s.oy + s.vy * shatter + floatAmt,
+        s.ox + s.vx * shatter + drift * 0.45,
+        s.oy + s.vy * shatter + drift,
         0.08 + s.vz * shatter
       )
       s.mesh.rotation.set(
-        s.rx * shatter + (reduced ? 0 : Math.sin(t * 0.4 + s.seed) * 0.12 * shatter),
+        s.rx * shatter + (reduced ? 0 : Math.sin(t * 0.38 + s.seed) * 0.12 * shatter),
         s.ry * shatter,
         s.rz * shatter
       )
-      s.mesh.visible = roseIn > 0.05
+      s.mesh.visible = roseIn > 0.05 && shatter > 0.01
     }
 
-    // Volumetric god rays + floor reflection pool + dust motes
-    const rayIn = smooth(2.05, 3.5, t)
+    // Volumetric god rays & dust motes
+    const rayIn = smooth(1.9, 3.35, t)
     const targetRayOp = LIGHT.rayOp + (DARK.rayOp - LIGHT.rayOp) * themeMix
     rayUniforms.uOpacity.value = rayIn * targetRayOp
     rayUniforms.uTime.value = t
     rayUniforms.uPulse.value = pulse
 
-    const targetPoolOp = LIGHT.poolOp + (DARK.poolOp - LIGHT.poolOp) * themeMix
-    poolUniforms.uOpacity.value = rayIn * targetPoolOp
-    poolUniforms.uTime.value = t
-    poolUniforms.uPulse.value = pulse
-
     const targetDustOp = LIGHT.dustOp + (DARK.dustOp - LIGHT.dustOp) * themeMix
-    dustUniforms.uOpacity.value = smooth(1.6, 3.2, t) * targetDustOp
+    dustUniforms.uOpacity.value = smooth(1.4, 3.0, t) * targetDustOp
     dustUniforms.uTime.value = t
 
-    // Camera choreography: Entrance (centered) <-> Bento (panned right so sanctuary sits on left ~46%)
-    orbitX += (targetOrbitX - orbitX) * (1 - Math.exp(-dt * 5.2))
-    orbitY += (targetOrbitY - orbitY) * (1 - Math.exp(-dt * 5.2))
+    // Camera choreography: Stage 0 centered-right vista -> Stage 1 panned cleanly left
+    orbitX += (targetOrbitX - orbitX) * (1 - Math.exp(-dt * 5.0))
+    orbitY += (targetOrbitY - orbitY) * (1 - Math.exp(-dt * 5.0))
 
     const isWide = width >= 960
     const pan = isWide ? stageMix : 0
-    const breatheX = reduced ? 0 : Math.sin(t * 0.32) * 0.16
-    const breatheY = reduced ? 0 : Math.cos(t * 0.27) * 0.09
+    const breatheX = reduced ? 0 : Math.sin(t * 0.3) * 0.15
+    const breatheY = reduced ? 0 : Math.cos(t * 0.25) * 0.08
 
-    const baseAz = orbitX + hoverX * 0.065
-    const baseEl = orbitY + hoverY * 0.035
+    const baseAz = orbitX + hoverX * 0.06
+    const baseEl = orbitY + hoverY * 0.032
 
-    const radius = 13.4 - pan * 0.6
-    // Stage 0 frames sanctuary slightly right of open hero typography; Stage 1 pans it dramatically to left ~46%
-    const centerOffsetX = isWide ? (-1.45 + pan * 4.55) : 0
-    const lookX = 0.25 + centerOffsetX
-    const lookY = 3.25 - pan * 0.15
+    const radius = 16.3 - pan * 0.75
+    const centerOffsetX = isWide ? (-1.35 + pan * 4.55) : 0
+    const lookX = 0.2 + centerOffsetX
+    const lookY = 3.25 - pan * 0.12
     const lookZ = -1.6
 
     goalPos.set(
       lookX + Math.sin(baseAz) * radius + breatheX,
-      4.15 - pan * 0.25 + baseEl * 3.8 + breatheY,
+      4.45 - pan * 0.2 + baseEl * 3.4 + breatheY,
       lookZ + Math.cos(baseAz) * radius
     )
     goalLook.set(lookX, lookY, lookZ)
 
-    const camEase = 1 - Math.exp(-dt * 4.5)
+    const camEase = 1 - Math.exp(-dt * 4.4)
     curPos.lerp(goalPos, camEase)
     curLook.lerp(goalLook, camEase)
     camera.position.copy(curPos)
     camera.lookAt(curLook)
 
+    // Pass 1: Render mirrored sanctuary into reflectRT for authentic glossy floor reflections
+    mirrorCam.position.set(curPos.x, -curPos.y, curPos.z)
+    mirrorCam.up.set(0, -1, 0)
+    mirrorCam.lookAt(curLook.x, -curLook.y, curLook.z)
+    floor.visible = false
+    renderer.setRenderTarget(reflectRT)
+    renderer.render(scene, mirrorCam)
+    renderer.setRenderTarget(null)
+    floor.visible = true
+
+    // Pass 2: Final main camera render
     renderer.render(scene, camera)
     raf = requestAnimationFrame(tick)
   }
@@ -9316,6 +9258,11 @@ function mountAtriumScene(canvas, opts) {
       canvas.removeEventListener('pointerup', onPointerUp)
       canvas.removeEventListener('pointercancel', onPointerUp)
       canvas.removeEventListener('pointerleave', onPointerLeave)
+      reflectRT.dispose()
+      roseTex.dispose()
+      astroTex.dispose()
+      bloomHaloTex.dispose()
+      candleHaloTex.dispose()
       scene.traverse(obj => {
         if (obj.geometry) obj.geometry.dispose()
         if (obj.material) {
@@ -9323,16 +9270,13 @@ function mountAtriumScene(canvas, opts) {
           else obj.material.dispose()
         }
       })
-      haloTex.dispose()
       renderer.dispose()
     },
   }
 }
 
-// Two-stage Portfolio Atrium Hero:
-// Stage 0 (entrance): Full-screen 3D Celestial Sanctuary + original Xiaoyi Chen hero typography
-// Stage 1 (bento): Camera smoothly pans left + frosted-glass Portfolio Bento on the right
-// Preserves the interactive 3D Paper Room (XyRoom) inside a clean glass modal easter egg.
+// Full-screen 3D Celestial Sanctuary Background behind Xiaoyi Chen's authentic original Hero layout.
+// Preserves original typography, LetterMorph, interactive bio keywords, and XyRoom modal easter egg.
 function AtriumHome({language}) {
   const h = b.createElement
   const zh = language === 'zh'
@@ -9342,12 +9286,10 @@ function AtriumHome({language}) {
   const canvasRef = b.useRef(null)
   const sceneRef = b.useRef(null)
   const modalRef = b.useRef(null)
-  const [stage, setStage] = b.useState(0) // 0 = full 3D entrance, 1 = panned left + Bento
   const [roomOpen, setRoomOpen] = b.useState(false)
   const [pulseTip, setPulseTip] = b.useState(false)
   const pulseTimer = b.useRef(0)
 
-  // Mount Three.js sanctuary once
   b.useEffect(() => {
     const ctrl = mountAtriumScene(canvasRef.current, {
       initialStage: 0,
@@ -9365,31 +9307,10 @@ function AtriumHome({language}) {
     }
   }, [])
 
-  // Sync camera stage & site theme with Three.js engine
-  b.useEffect(() => {
-    sceneRef.current?.setStage(stage)
-  }, [stage])
-
   b.useEffect(() => {
     sceneRef.current?.setTheme(theme)
   }, [theme])
 
-  // Press Enter on Stage 0 to pan into Stage 1 Bento (ignoring dialogs/inputs/links)
-  b.useEffect(() => {
-    if (stage !== 0 || roomOpen) return
-    const onKey = e => {
-      if (e.key !== 'Enter' || e.defaultPrevented || e.metaKey || e.ctrlKey || e.altKey) return
-      if (document.querySelector('dialog[open]')) return
-      const tag = e.target?.tagName
-      if (tag === 'A' || tag === 'BUTTON' || tag === 'INPUT' || tag === 'TEXTAREA') return
-      e.preventDefault()
-      setStage(1)
-    }
-    window.addEventListener('keydown', onKey)
-    return () => window.removeEventListener('keydown', onKey)
-  }, [stage, roomOpen])
-
-  // Manage native <dialog> for the preserved Paper Studio modal
   b.useEffect(() => {
     const dlg = modalRef.current
     if (!dlg) return
@@ -9401,18 +9322,13 @@ function AtriumHome({language}) {
     }
   }, [roomOpen])
 
-  const disciplines = zh
-    ? ['品牌识别', '包装系统', '商业插画', 'AI 合成']
-    : ['Brand Identity', 'Packaging', 'Illustration', 'AI Visuals']
-
   return h(
     'section',
     {
-      className: 'home-hero dec-home atrium-hero' + (stage === 1 ? ' is-bento' : ' is-entrance'),
+      className: 'home-hero dec-home atrium-hero',
       'aria-labelledby': 'home-title',
-      'data-atrium-stage': String(stage),
     },
-    // Full-bleed live 3D Celestial Sanctuary canvas
+    // Full-bleed live 3D Gothic Celestial Sanctuary canvas
     h(
       'div',
       {className: 'atrium-canvas-wrap'},
@@ -9424,23 +9340,18 @@ function AtriumHome({language}) {
       h('div', {className: 'atrium-vignette', 'aria-hidden': true})
     ),
 
-    // Inner layout grid aligned with site --max container
+    // Authentic original Hero layout floating openly over the 3D sanctuary
     h(
       'div',
       {className: 'atrium-shell'},
-
-      // Stage 0: Full-screen entrance overlay (keeps Xiaoyi's authentic original typography & LetterMorph)
       h(
         'div',
-        {
-          className: 'dec-intro atrium-entrance',
-          'aria-hidden': stage === 1 ? true : undefined,
-        },
+        {className: 'dec-intro atrium-entrance'},
         h(
           'p',
           {className: 'hero-introduction atrium-eyebrow'},
           h('i', {className: 'atrium-dot', 'aria-hidden': true}),
-          tr('品牌视觉设计师', 'Brand visual designer'),
+          tr('品牌视觉设计师', 'Brand designer'),
           h('span', null, '2025 — 2026')
         ),
         h(
@@ -9475,211 +9386,46 @@ function AtriumHome({language}) {
           'div',
           {className: 'home-hero__actions atrium-actions'},
           h(
-            'button',
-            {
-              type: 'button',
-              className: 'atrium-enter-btn',
-              onClick: () => setStage(1),
-            },
-            h('span', null, tr('进入作品展厅', 'Enter the atrium')),
-            h('span', {className: 'atrium-enter-arrow', 'aria-hidden': true}, '→')
-          ),
-          h(
             'a',
-            {className: 'atrium-ghost-link', href: '#selected-work'},
+            {className: 'pill-link pill-link--solid atrium-primary-pill', href: '#selected-work'},
             tr('浏览精选项目', 'Selected work'),
             h('span', {'aria-hidden': true}, '↓')
+          ),
+          h(
+            Lt,
+            {className: 'text-link atrium-secondary-link', to: '/profile'},
+            tr('关于我', 'About me'),
+            ' ↗'
           )
-        ),
-        h(
-          'p',
-          {className: 'atrium-micro-hint'},
-          tr('点击进入或按 ENTER 键 · 拖拽画面可旋转 3D 空间', 'Click to enter or press Return · Drag canvas to orbit')
         )
       ),
 
-      // Stage 1: Left live-3D HUD + Right frosted-glass Portfolio Bento (faithful to Xiaoyi's content)
+      // Subtle corner HUD over the 3D canvas (drag hint + Paper Room easter egg trigger)
       h(
         'div',
-        {
-          className: 'atrium-bento-stage',
-          'aria-hidden': stage === 0 ? true : undefined,
-        },
-        // Left ambient HUD over the panned 3D sanctuary
+        {className: 'atrium-corner-hud'},
         h(
-          'div',
-          {className: 'atrium-left-hud'},
-          h(
-            'div',
-            {className: 'atrium-status-badge'},
-            h('i', {className: 'atrium-dot', 'aria-hidden': true}),
-            h('span', null, tr('陈晓奕 · 品牌视觉设计工作室', 'XIAOYI CHEN · VISUAL ATELIER'))
-          ),
-          h(
-            'div',
-            {className: 'atrium-bottom-hud'},
-            h(
-              'p',
-              {className: 'atrium-orbit-hint'},
-              pulseTip
-                ? tr('光核共鸣 · 圣殿已点亮', 'Core resonated · Sanctuary lit')
-                : tr('拖拽旋转 3D 视角 · 点击中央光核互动', 'Drag to orbit · Click sanctuary core')
-            ),
-            h(
-              'div',
-              {className: 'atrium-hud-pills'},
-              h(
-                'button',
-                {
-                  type: 'button',
-                  className: 'atrium-hud-btn',
-                  onClick: () => {
-                    sceneRef.current?.resetOrbit()
-                    setStage(0)
-                  },
-                },
-                h('span', {'aria-hidden': true}, '←'),
-                h('span', null, tr('返回全景', 'Full vista'))
-              ),
-              h(
-                'button',
-                {
-                  type: 'button',
-                  className: 'atrium-hud-btn atrium-hud-btn--accent',
-                  onClick: () => setRoomOpen(true),
-                },
-                h('span', {className: 'atrium-eq', 'aria-hidden': true}, h('i'), h('i'), h('i')),
-                h('span', null, tr('晓奕的小房间', "Xiaoyi's room")),
-                h('span', {'aria-hidden': true}, '↗')
-              )
-            )
-          )
+          'span',
+          {className: 'atrium-orbit-hint'},
+          pulseTip
+            ? tr('光核共鸣 · 圣殿已点亮', 'Core resonated · Sanctuary lit')
+            : tr('拖拽画面旋转 3D 视角 · 点击中央光核互动', 'Drag to orbit · Click sanctuary core')
         ),
-
-        // Right frosted-glass Portfolio Bento panel
         h(
-          'div',
-          {className: 'atrium-bento'},
-          // Card 1: Designer Identity & Quick Contact
-          h(
-            'div',
-            {className: 'atrium-card atrium-card--lead'},
-            h(
-              'div',
-              {className: 'atrium-card__top'},
-              h('span', {className: 'atrium-card__label'}, tr('作品集总览 · 2025 — 2026', 'PORTFOLIO OVERVIEW · 2025 — 2026')),
-              h('span', {className: 'atrium-card__badge'}, tr('5 个完整案例', '05 Cases'))
-            ),
-            h(
-              'div',
-              {className: 'atrium-card__lead-head'},
-              h('h2', null, tr('陈晓奕', 'Xiaoyi Chen')),
-              h('span', null, tr('品牌视觉设计师', 'Brand Visual Designer'))
-            ),
-            h(
-              'p',
-              {className: 'atrium-card__desc'},
-              tr(
-                '专注于宠物与消费品牌的视觉识别、系列包装、角色插画及线上线下落地应用。',
-                'Brand identity, packaging families, character illustration, and production delivery across digital and retail.'
-              )
-            ),
-            h(
-              'div',
-              {className: 'atrium-card__links'},
-              h(Lt, {className: 'atrium-inline-link', to: '/profile'}, tr('关于我', 'About me'), ' ↗'),
-              h('a', {className: 'atrium-inline-link atrium-inline-link--accent', href: '#/contact'}, tr('打开纸感名片', 'Contact card'), ' ↗')
-            )
-          ),
-
-          // Middle 2-column Bento row
-          h(
-            'div',
-            {className: 'atrium-bento__row'},
-            // Card 2: Selected Projects Index (01-05)
-            h(
-              'div',
-              {className: 'atrium-card atrium-card--works'},
-              h(
-                'div',
-                {className: 'atrium-card__top'},
-                h('span', {className: 'atrium-card__label'}, tr('精选项目索引', 'SELECTED WORKS')),
-                h(Lt, {className: 'atrium-card__more', to: '/works'}, tr('全部 ↗', 'All ↗'))
-              ),
-              h(
-                'div',
-                {className: 'atrium-work-list'},
-                zc.map((proj, idx) =>
-                  h(
-                    Lt,
-                    {
-                      key: proj.id,
-                      to: '/works/' + proj.id,
-                      className: 'atrium-work-item' + (idx === 0 ? ' is-featured' : ''),
-                    },
-                    h('span', {className: 'atrium-work-item__num'}, proj.number),
-                    h('span', {className: 'atrium-work-item__name'}, zh && proj.id === 'tsailan-dim-sum' ? '蔡澜点心' : proj.title),
-                    h('span', {className: 'atrium-work-item__arrow', 'aria-hidden': true}, '↗')
-                  )
-                )
-              )
-            ),
-
-            // Right stacked column: Paper Room Easter Egg + Capabilities
-            h(
-              'div',
-              {className: 'atrium-bento__stack'},
-              h(
-                'button',
-                {
-                  type: 'button',
-                  className: 'atrium-card atrium-card--room',
-                  onClick: () => setRoomOpen(true),
-                },
-                h(
-                  'div',
-                  {className: 'atrium-card__top'},
-                  h('span', {className: 'atrium-card__label'}, tr('互动彩蛋 · 3D 纸艺', 'INTERACTIVE STUDIO')),
-                  h('span', {className: 'atrium-room-tag'}, tr('可旋转', '3D'))
-                ),
-                h('h3', null, tr('晓奕的小房间', "Xiaoyi's Paper Room")),
-                h('p', null, tr('点开可交互的昼夜插画小屋：开关台灯、逗橘猫、切换工作与打游戏。', 'Open the interactive day-night studio: toggle the lamp, pet the cat, switch moods.')),
-                h('span', {className: 'atrium-card__cta'}, tr('打开纸艺小屋 ↗', 'Open paper room ↗'))
-              ),
-              h(
-                'a',
-                {className: 'atrium-card atrium-card--skills', href: '#approach'},
-                h(
-                  'div',
-                  {className: 'atrium-card__top'},
-                  h('span', {className: 'atrium-card__label'}, tr('设计方法 · 从草图到货架', 'APPROACH')),
-                  h('span', {'aria-hidden': true}, '↓')
-                ),
-                h(
-                  'div',
-                  {className: 'atrium-chips'},
-                  disciplines.map(d => h('span', {key: d, className: 'atrium-chip'}, d))
-                )
-              )
-            )
-          ),
-
-          // Bottom action strip into the rest of the portfolio
-          h(
-            'div',
-            {className: 'atrium-card atrium-card--footer'},
-            h(
-              'a',
-              {className: 'atrium-scroll-btn', href: '#selected-work'},
-              h('span', null, tr('继续下滑 · 进入 3D 印刷作品展墙', 'Scroll down · Enter 3D print showcase')),
-              h('span', {'aria-hidden': true}, '↓')
-            )
-          )
+          'button',
+          {
+            type: 'button',
+            className: 'atrium-hud-btn',
+            onClick: () => setRoomOpen(true),
+          },
+          h('span', {className: 'atrium-eq', 'aria-hidden': true}, h('i'), h('i'), h('i')),
+          h('span', null, tr('晓奕的小房间', "Xiaoyi's room")),
+          h('span', {'aria-hidden': true}, '↗')
         )
       )
     ),
 
-    // Preserved 3D Paper Room modal dialog (only mounts XyRoom when opened to save GPU)
+    // Preserved interactive 3D Paper Room modal dialog
     h(
       'dialog',
       {
