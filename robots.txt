@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://m4a1xy-web.github.io/-/sitemap.xml
