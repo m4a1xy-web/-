@@ -1702,7 +1702,17 @@ html[data-theme=dark] .mx-bed-item .mx-bloom__svg {
 
 /* P1 Smooth cross-fade for ambient blooms & soft feather on PrintBloom backdrop so flowers never get hard-sliced */
 .mx-home-blooms {
+  --bloom-scale: 1;
   transition: opacity .38s var(--mx-expo, ease);
+}
+.mx-home-blooms .mx-bloom {
+  width: calc(var(--sz) * var(--bloom-scale, 1));
+}
+/* On tighter desktop widths (<=1580px), gently step down bloom size so side gutters stay uncluttered */
+@media (max-width: 1580px) and (min-width: 641px) {
+  .mx-home-blooms {
+    --bloom-scale: .76;
+  }
 }
 .pb-stage::before {
   -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 10%, #000 88%, transparent 100%);
@@ -8840,16 +8850,16 @@ void main() {
       layer.setAttribute('aria-hidden','true')
       // 10 朵形态、瓣数（4/5/6/7）、大小、倾角、景深各异的花朵，分布在主页左右外缘
       var specs=[
-        {x:'98%',y:'14vh',sz:'clamp(110px,12.5vw,210px)',bl:'6px',rot:-24,tilt:.72,pal:1,n:6,sd:'12s',sdelay:'-2s',pr:.46,ed:80,g:false},
-        {x:'0.8%',y:'26vh',sz:'clamp(88px,9.5vw,160px)',bl:'8.5px',rot:19,tilt:.68,pal:2,n:4,sd:'14s',sdelay:'-5s',pr:.32,ed:180,g:false},
-        {x:'96.5%',y:'54vh',sz:'clamp(82px,8.2vw,144px)',bl:'2.4px',rot:34,tilt:.88,pal:0,n:5,sd:'11s',sdelay:'-7s',pr:.58,ed:260,g:true},
-        {x:'-0.5%',y:'74vh',sz:'clamp(112px,11.5vw,196px)',bl:'11px',rot:-31,tilt:.62,pal:3,n:7,sd:'15s',sdelay:'-4s',pr:.28,ed:340,g:false},
-        {x:'99%',y:'116vh',sz:'clamp(118px,13vw,220px)',bl:'10px',rot:-14,tilt:.65,pal:5,n:4,sd:'16s',sdelay:'-9s',pr:.38,ed:420,g:false},
-        {x:'0.5%',y:'152vh',sz:'clamp(86px,8.8vw,148px)',bl:'3px',rot:28,tilt:.86,pal:0,n:6,sd:'11s',sdelay:'-11s',pr:.54,ed:480,g:true},
-        {x:'98%',y:'196vh',sz:'clamp(98px,10.5vw,180px)',bl:'5.5px',rot:-38,tilt:.76,pal:4,n:5,sd:'13s',sdelay:'-3s',pr:.44,ed:520,g:false},
-        {x:'-0.2%',y:'236vh',sz:'clamp(104px,11vw,188px)',bl:'8.5px',rot:41,tilt:.66,pal:2,n:7,sd:'15s',sdelay:'-8s',pr:.36,ed:560,g:false},
-        {x:'98.5%',y:'282vh',sz:'clamp(88px,9vw,156px)',bl:'2.6px',rot:-19,tilt:.90,pal:3,n:6,sd:'12s',sdelay:'-6s',pr:.52,ed:600,g:true},
-        {x:'0.4%',y:'325vh',sz:'clamp(98px,10.5vw,180px)',bl:'7px',rot:12,tilt:.74,pal:5,n:5,sd:'14s',sdelay:'-10s',pr:.40,ed:640,g:false}
+        {x:'95.5%',y:'14vh',sz:'clamp(140px,16.5vw,340px)',bl:'6px',rot:-24,tilt:.72,pal:1,n:6,sd:'12s',sdelay:'-2s',pr:.46,ed:80,g:false},
+        {x:'3.2%',y:'25vh',sz:'clamp(112px,13vw,270px)',bl:'8.5px',rot:19,tilt:.68,pal:2,n:4,sd:'14s',sdelay:'-5s',pr:.32,ed:180,g:false},
+        {x:'93.8%',y:'55vh',sz:'clamp(102px,11.2vw,230px)',bl:'2.4px',rot:34,tilt:.88,pal:0,n:5,sd:'11s',sdelay:'-7s',pr:.58,ed:260,g:true},
+        {x:'2.4%',y:'77vh',sz:'clamp(145px,17vw,360px)',bl:'11px',rot:-31,tilt:.62,pal:3,n:7,sd:'15s',sdelay:'-4s',pr:.28,ed:340,g:false},
+        {x:'96.5%',y:'116vh',sz:'clamp(150px,17.5vw,370px)',bl:'10px',rot:-14,tilt:.65,pal:5,n:4,sd:'16s',sdelay:'-9s',pr:.38,ed:420,g:false},
+        {x:'3.6%',y:'152vh',sz:'clamp(106px,11.6vw,240px)',bl:'3px',rot:28,tilt:.86,pal:0,n:6,sd:'11s',sdelay:'-11s',pr:.54,ed:480,g:true},
+        {x:'95.2%',y:'196vh',sz:'clamp(124px,14vw,290px)',bl:'5.5px',rot:-38,tilt:.76,pal:4,n:5,sd:'13s',sdelay:'-3s',pr:.44,ed:520,g:false},
+        {x:'2.8%',y:'236vh',sz:'clamp(132px,15vw,310px)',bl:'8.5px',rot:41,tilt:.66,pal:2,n:7,sd:'15s',sdelay:'-8s',pr:.36,ed:560,g:false},
+        {x:'95.8%',y:'282vh',sz:'clamp(108px,12vw,248px)',bl:'2.6px',rot:-19,tilt:.90,pal:3,n:6,sd:'12s',sdelay:'-6s',pr:.52,ed:600,g:true},
+        {x:'3.4%',y:'325vh',sz:'clamp(124px,14vw,290px)',bl:'7px',rot:12,tilt:.74,pal:5,n:5,sd:'14s',sdelay:'-10s',pr:.40,ed:640,g:false}
       ]
       specs.forEach(function(s,i){
         var el=document.createElement('div')
