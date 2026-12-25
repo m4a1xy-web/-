@@ -1433,6 +1433,701 @@ html:has(.pb-run){overflow-x:clip}
 .pb-run.is-ready #print-show{top:calc(100% - 134svh);scroll-margin-top:0}
 
 
+</style><style id="mx-atrium">/* Full-screen 3D Celestial Sanctuary Hero + Two-Stage Camera Pan + Dual-Theme Glassmorphic Bento */
+
+/* Hide ambient floating blooms & sun scene while full-screen 3D Atrium Hero is on screen */
+html.atrium-in-view .mx-home-blooms,
+html.atrium-in-view .mx-sun-scene {
+  opacity: 0 !important;
+  transition: opacity .45s ease;
+}
+
+.home-hero.dec-home.atrium-hero {
+  position: relative;
+  display: block;
+  width: 100vw;
+  left: 50%;
+  margin-left: -50vw;
+  min-height: 100svh;
+  margin-top: calc(-1 * var(--mast, 76px));
+  padding: calc(var(--mast, 76px) + 28px) 0 44px;
+  overflow: clip;
+  isolation: isolate;
+  --at-accent: #b96d38;
+  --at-accent-soft: rgba(185, 109, 56, .16);
+  --at-glass: rgba(248, 245, 238, .66);
+  --at-glass-hover: rgba(252, 250, 245, .82);
+  --at-border: rgba(32, 33, 30, .11);
+  --at-border-accent: rgba(168, 65, 35, .32);
+  --at-shadow: 0 18px 46px -22px rgba(40, 28, 16, .22), inset 0 1px 0 rgba(255, 255, 255, .62);
+  --at-text: #1f201d;
+  --at-muted: #59564f;
+}
+
+html[data-theme=dark] .home-hero.dec-home.atrium-hero {
+  --at-accent: #d8b272;
+  --at-accent-soft: rgba(216, 178, 114, .18);
+  --at-glass: rgba(15, 17, 23, .58);
+  --at-glass-hover: rgba(22, 25, 34, .74);
+  --at-border: rgba(255, 255, 255, .11);
+  --at-border-accent: rgba(216, 178, 114, .34);
+  --at-shadow: 0 24px 60px -22px rgba(0, 0, 0, .68), inset 0 1px 0 rgba(255, 255, 255, .08);
+  --at-text: #f3f2ee;
+  --at-muted: #b4b5ae;
+}
+
+/* Full-bleed 3D canvas + subtle bottom blend into var(--warm) */
+.atrium-canvas-wrap {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+.atrium-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+  touch-action: pan-y;
+}
+.atrium-canvas:active {
+  cursor: grabbing;
+}
+.atrium-vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(96deg, color-mix(in srgb, var(--warm) 74%, transparent) 0%, color-mix(in srgb, var(--warm) 42%, transparent) 34%, transparent 62%),
+    linear-gradient(to bottom, color-mix(in srgb, var(--warm) 28%, transparent) 0%, transparent 16%, transparent 80%, var(--warm) 100%);
+  transition: opacity .65s ease;
+}
+html[data-theme=dark] .atrium-vignette {
+  background:
+    linear-gradient(96deg, rgba(7, 8, 12, .74) 0%, rgba(7, 8, 12, .42) 34%, transparent 64%),
+    linear-gradient(to bottom, rgba(7, 8, 12, .36) 0%, transparent 18%, transparent 82%, var(--warm) 100%);
+}
+.atrium-hero.is-bento .atrium-vignette {
+  background:
+    linear-gradient(276deg, color-mix(in srgb, var(--warm) 48%, transparent) 0%, transparent 56%),
+    linear-gradient(to bottom, color-mix(in srgb, var(--warm) 24%, transparent) 0%, transparent 16%, transparent 80%, var(--warm) 100%);
+}
+html[data-theme=dark] .atrium-hero.is-bento .atrium-vignette {
+  background:
+    linear-gradient(276deg, rgba(7, 8, 12, .56) 0%, transparent 58%),
+    linear-gradient(to bottom, rgba(7, 8, 12, .34) 0%, transparent 18%, transparent 82%, var(--warm) 100%);
+}
+
+/* Inner aligned stage */
+.atrium-shell {
+  position: relative;
+  z-index: 2;
+  width: min(calc(100% - 96px), var(--max, 1440px));
+  min-height: calc(100svh - var(--mast, 76px) - 72px);
+  margin: 0 auto;
+  display: grid;
+  align-items: center;
+  pointer-events: none;
+}
+
+/* Both Stage 0 & Stage 1 share the same grid cell and smoothly cross-transition */
+.atrium-entrance,
+.atrium-bento-stage {
+  grid-area: 1 / 1;
+  transition: opacity .65s var(--mx-expo, cubic-bezier(.16, 1, .3, 1)), transform .78s var(--mx-expo, cubic-bezier(.16, 1, .3, 1));
+}
+
+/* ---------- Stage 0: Full-Screen 3D Entrance (Open Original Xiaoyi Typography, zero clunky box) ---------- */
+.atrium-entrance {
+  max-width: 560px;
+  padding: 12px 0;
+  background: none;
+  border: 0;
+  box-shadow: none;
+  color: var(--at-text);
+  pointer-events: auto;
+}
+.atrium-hero.is-bento .atrium-entrance {
+  opacity: 0;
+  transform: translate3d(-36px, 0, 0) scale(.97);
+  pointer-events: none;
+}
+
+.atrium-eyebrow {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 20px !important;
+  color: var(--at-muted);
+  font: 500 12px/1.4 var(--font-mono);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+.atrium-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--at-accent);
+  box-shadow: 0 0 12px var(--at-accent);
+  flex: none;
+}
+
+.atrium-hero .atrium-entrance h1 {
+  color: var(--at-text);
+  font-size: clamp(44px, 5.2vw, 76px);
+  line-height: 1.14;
+  letter-spacing: -.045em;
+  margin: 0;
+}
+.atrium-hero .atrium-entrance .home-hero__statement {
+  margin-top: 20px;
+  max-width: 34em;
+  color: var(--at-muted);
+  font-size: 15px;
+  line-height: 1.82;
+}
+.atrium-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 20px;
+  margin-top: 28px;
+}
+.atrium-enter-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+  padding: 0 24px;
+  border-radius: 999px;
+  border: 1px solid var(--at-border-accent);
+  background: color-mix(in srgb, var(--at-text) 92%, transparent);
+  color: var(--warm);
+  font: 500 13.5px/1 var(--font-body);
+  letter-spacing: .04em;
+  cursor: pointer;
+  transition: transform .38s var(--mx-expo, ease), background-color .25s ease, box-shadow .32s ease;
+}
+html[data-theme=dark] .atrium-enter-btn {
+  background: rgba(216, 178, 114, .16);
+  color: #f6efe2;
+  border-color: rgba(216, 178, 114, .48);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+.atrium-enter-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 26px -10px var(--at-accent);
+}
+html[data-theme=dark] .atrium-enter-btn:hover {
+  background: rgba(216, 178, 114, .26);
+}
+.atrium-enter-arrow {
+  display: inline-block;
+  transition: transform .38s var(--mx-expo, ease);
+}
+.atrium-enter-btn:hover .atrium-enter-arrow {
+  transform: translateX(4px);
+}
+.atrium-ghost-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 2px;
+  font-size: 13.5px;
+  color: var(--at-muted);
+  border-bottom: 1px solid color-mix(in srgb, var(--at-muted) 35%, transparent);
+  transition: color .22s ease, border-color .22s ease;
+}
+.atrium-ghost-link:hover {
+  color: var(--at-text);
+  border-color: var(--at-accent);
+}
+.atrium-micro-hint {
+  margin: 18px 0 0;
+  font: 10.5px/1.5 var(--font-mono);
+  letter-spacing: .08em;
+  color: var(--at-muted);
+  opacity: .72;
+}
+
+/* ---------- Stage 1: Left HUD + Right Frosted-Glass Portfolio Bento ---------- */
+.atrium-bento-stage {
+  display: grid;
+  grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr);
+  gap: clamp(24px, 3.6vw, 56px);
+  align-items: stretch;
+  min-height: calc(100svh - var(--mast, 76px) - 88px);
+  opacity: 0;
+  transform: translate3d(38px, 0, 0);
+  pointer-events: none;
+}
+.atrium-hero.is-bento .atrium-bento-stage {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+.atrium-left-hud {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 6px 0;
+  pointer-events: none;
+}
+.atrium-status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  align-self: flex-start;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: var(--at-glass);
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+  border: 1px solid var(--at-border);
+  font: 500 10.5px/1 var(--font-mono);
+  letter-spacing: .12em;
+  color: var(--at-muted);
+  pointer-events: auto;
+}
+.atrium-bottom-hud {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: flex-start;
+}
+.atrium-orbit-hint {
+  margin: 0;
+  font: 10.5px/1.4 var(--font-mono);
+  letter-spacing: .09em;
+  color: var(--at-muted);
+  opacity: .84;
+}
+.atrium-hud-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  pointer-events: auto;
+}
+.atrium-hud-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 38px;
+  padding: 0 15px;
+  border-radius: 999px;
+  background: var(--at-glass);
+  -webkit-backdrop-filter: blur(20px) saturate(1.25);
+  backdrop-filter: blur(20px) saturate(1.25);
+  border: 1px solid var(--at-border);
+  color: var(--at-text);
+  font: 500 12px/1 var(--font-body);
+  cursor: pointer;
+  box-shadow: var(--at-shadow);
+  transition: background-color .22s ease, border-color .22s ease, transform .3s var(--mx-expo, ease);
+}
+.atrium-hud-btn:hover {
+  background: var(--at-glass-hover);
+  border-color: var(--at-border-accent);
+  transform: translateY(-1px);
+}
+.atrium-hud-btn--accent {
+  border-color: var(--at-border-accent);
+}
+.atrium-eq {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 11px;
+}
+.atrium-eq i {
+  display: block;
+  width: 2px;
+  height: 5px;
+  border-radius: 2px;
+  background: var(--at-accent);
+  animation: atriumEq 1.2s ease-in-out infinite alternate;
+}
+.atrium-eq i:nth-child(2) { height: 10px; animation-delay: .22s }
+.atrium-eq i:nth-child(3) { height: 7px; animation-delay: .46s }
+@keyframes atriumEq {
+  0% { transform: scaleY(.45) }
+  100% { transform: scaleY(1) }
+}
+
+/* Right Bento Column */
+.atrium-bento {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 14px;
+  pointer-events: auto;
+}
+.atrium-hero.is-entrance .atrium-bento,
+.atrium-hero.is-entrance .atrium-hud-pills,
+.atrium-hero.is-entrance .atrium-status-badge {
+  pointer-events: none;
+}
+
+.atrium-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 20px 22px;
+  border-radius: 18px;
+  corner-shape: squircle;
+  background: var(--at-glass);
+  -webkit-backdrop-filter: blur(22px) saturate(1.25);
+  backdrop-filter: blur(22px) saturate(1.25);
+  border: 1px solid var(--at-border);
+  box-shadow: var(--at-shadow);
+  color: var(--at-text);
+  text-align: left;
+  transition: background-color .26s ease, border-color .26s ease, transform .4s var(--mx-expo, ease);
+}
+.atrium-card__top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+  font: 500 10.5px/1.3 var(--font-mono);
+  letter-spacing: .1em;
+  color: var(--at-muted);
+}
+.atrium-card__badge {
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--at-accent-soft);
+  color: var(--at-accent);
+  font-size: 10px;
+}
+.atrium-card__more {
+  color: var(--at-accent);
+  font-size: 11px;
+}
+.atrium-card--lead {
+  border-color: var(--at-border-accent);
+}
+.atrium-card__lead-head {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.atrium-card__lead-head h2 {
+  margin: 0;
+  font-size: clamp(26px, 2.4vw, 34px);
+  line-height: 1.15;
+  letter-spacing: -.035em;
+  color: var(--at-text);
+}
+.atrium-card__lead-head span {
+  font-size: 13.5px;
+  color: var(--at-muted);
+}
+.atrium-card__desc {
+  margin: 10px 0 0;
+  font-size: 13.5px;
+  line-height: 1.72;
+  color: var(--at-muted);
+}
+.atrium-card__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  margin-top: 14px;
+}
+.atrium-inline-link {
+  font-size: 12.5px;
+  color: var(--at-text);
+  border-bottom: 1px solid color-mix(in srgb, var(--at-text) 28%, transparent);
+  padding-bottom: 2px;
+  transition: color .2s ease, border-color .2s ease;
+}
+.atrium-inline-link--accent {
+  color: var(--at-accent);
+  border-color: color-mix(in srgb, var(--at-accent) 45%, transparent);
+}
+.atrium-inline-link:hover {
+  color: var(--at-accent);
+  border-color: var(--at-accent);
+}
+
+/* Middle 2-column Bento row */
+.atrium-bento__row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr);
+  gap: 14px;
+}
+.atrium-bento__stack {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.atrium-work-list {
+  display: flex;
+  flex-direction: column;
+}
+.atrium-work-item {
+  display: grid;
+  grid-template-columns: 26px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 6px;
+  border-top: 1px solid var(--at-border);
+  font-size: 13px;
+  color: var(--at-text);
+  border-radius: 6px;
+  transition: background-color .2s ease, color .2s ease, padding-left .28s var(--mx-expo, ease);
+}
+.atrium-work-item:first-child {
+  border-top: 0;
+}
+.atrium-work-item__num {
+  font: 500 10.5px/1 var(--font-mono);
+  color: var(--at-muted);
+}
+.atrium-work-item.is-featured .atrium-work-item__num {
+  color: var(--at-accent);
+}
+.atrium-work-item__arrow {
+  font-size: 12px;
+  color: var(--at-muted);
+  transition: transform .3s var(--mx-expo, ease), color .2s ease;
+}
+.atrium-work-item:hover {
+  background: var(--at-accent-soft);
+  padding-left: 10px;
+}
+.atrium-work-item:hover .atrium-work-item__arrow {
+  color: var(--at-accent);
+  transform: translate(2px, -2px);
+}
+
+/* Paper room easter egg card */
+.atrium-card--room {
+  cursor: pointer;
+  flex: 1;
+}
+.atrium-card--room:hover,
+.atrium-card--skills:hover {
+  background: var(--at-glass-hover);
+  border-color: var(--at-border-accent);
+  transform: translateY(-2px);
+}
+.atrium-room-tag {
+  padding: 2px 7px;
+  border-radius: 999px;
+  border: 1px solid var(--at-border-accent);
+  color: var(--at-accent);
+  font-size: 9.5px;
+}
+.atrium-card--room h3 {
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.3;
+  color: var(--at-text);
+}
+.atrium-card--room p {
+  margin: 8px 0 12px;
+  font-size: 12.5px;
+  line-height: 1.65;
+  color: var(--at-muted);
+}
+.atrium-card__cta {
+  margin-top: auto;
+  font: 500 12px/1 var(--font-body);
+  color: var(--at-accent);
+}
+
+/* Capabilities chips card */
+.atrium-card--skills {
+  padding: 16px 20px;
+}
+.atrium-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+.atrium-chip {
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--at-text) 6%, transparent);
+  border: 1px solid var(--at-border);
+  font-size: 11.5px;
+  color: var(--at-text);
+}
+
+/* Bottom scroll bar card */
+.atrium-card--footer {
+  padding: 0;
+}
+.atrium-scroll-btn {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 20px;
+  font: 500 12.5px/1.3 var(--font-body);
+  color: var(--at-text);
+  transition: color .22s ease;
+}
+.atrium-scroll-btn:hover {
+  color: var(--at-accent);
+}
+
+/* Preserved 3D Paper Room Modal Dialog */
+.atrium-room-modal {
+  position: fixed;
+  inset: 0;
+  width: min(920px, calc(100vw - 32px));
+  max-width: none;
+  max-height: calc(100dvh - 32px);
+  margin: auto;
+  padding: 0;
+  border: 1px solid var(--at-border);
+  border-radius: 22px;
+  corner-shape: squircle;
+  background: var(--warm);
+  color: var(--ink);
+  box-shadow: 0 32px 90px -24px rgba(0, 0, 0, .55);
+  overflow: hidden;
+}
+.atrium-room-modal::backdrop {
+  background: rgba(8, 10, 14, .68);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+.atrium-room-modal__shell {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  height: min(740px, calc(100dvh - 36px));
+}
+.atrium-room-modal__bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--line);
+  background: var(--paper);
+}
+.atrium-room-modal__bar > div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.atrium-room-modal__bar strong {
+  font-size: 15px;
+  font-weight: 600;
+}
+.atrium-room-modal__bar span {
+  font-size: 12px;
+  color: var(--muted);
+}
+.atrium-room-modal__close {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--ink);
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  transition: background-color .2s ease;
+}
+.atrium-room-modal__close:hover {
+  background: color-mix(in srgb, var(--ink) 8%, transparent);
+}
+.atrium-room-modal__body {
+  display: grid;
+  place-items: center;
+  min-height: 0;
+  padding: 12px 20px 18px;
+  overflow: hidden;
+}
+.atrium-room-modal__body .xy-space {
+  width: 100%;
+  max-width: 760px;
+  height: 100%;
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 1100px) {
+  .atrium-shell {
+    width: calc(100% - 64px);
+  }
+  .atrium-bento-stage {
+    grid-template-columns: minmax(0, .65fr) minmax(0, 1.35fr);
+  }
+}
+
+@media (max-width: 900px) {
+  .atrium-shell {
+    width: calc(100% - 40px);
+    min-height: calc(100svh - var(--mast, 68px) - 56px);
+  }
+  .atrium-entrance {
+    max-width: 100%;
+    padding: 22px 20px 24px;
+  }
+  .atrium-bento-stage {
+    grid-template-columns: 1fr;
+    gap: 16px;
+    align-content: start;
+    padding-top: 8px;
+  }
+  .atrium-left-hud {
+    flex-direction: row;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 0;
+  }
+  .atrium-orbit-hint {
+    display: none;
+  }
+  .atrium-bento__row {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .home-hero.dec-home.atrium-hero {
+    padding: calc(var(--mast, 63px) + 18px) 0 32px;
+  }
+  .atrium-hero.is-entrance .atrium-vignette {
+    background:
+      linear-gradient(to bottom, color-mix(in srgb, var(--warm) 56%, transparent) 0%, color-mix(in srgb, var(--warm) 68%, transparent) 55%, color-mix(in srgb, var(--warm) 84%, transparent) 84%, var(--warm) 100%);
+  }
+  html[data-theme=dark] .atrium-hero.is-entrance .atrium-vignette {
+    background:
+      linear-gradient(to bottom, rgba(7, 8, 12, .52) 0%, rgba(7, 8, 12, .66) 55%, rgba(7, 8, 12, .84) 84%, var(--warm) 100%);
+  }
+  .atrium-hero .atrium-entrance h1 {
+    font-size: clamp(34px, 10vw, 52px);
+  }
+  .atrium-card {
+    padding: 16px 16px;
+  }
+  .atrium-room-modal {
+    width: calc(100vw - 16px);
+    max-height: calc(100dvh - 16px);
+    border-radius: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .atrium-entrance,
+  .atrium-bento-stage,
+  .atrium-eq i {
+    transition: none;
+    animation: none;
+  }
+}
 </style><style>/* Hold the four flower buds until the last fold rises. */
 .mx-home-blooms{--studio-lag:1980ms}
 .xy-room canvas[data-part]{cursor:pointer}
@@ -7660,7 +8355,1376 @@ function fold(k,p,shape,intro){
  }
 }
 
-function OT(){const{language:n}=Ma(),t=n==="zh";return V.jsxs("div",{className:"page home-page",children:[V.jsx(DecHome,{language:n}),V.jsx(PrintBloom,{language:n}),V.jsxs("section",{id:"project-grid",className:"home-section work-section","aria-labelledby":"selected-work-title",children:[V.jsxs("div",{className:"home-section__heading","data-reveal":!0,children:[V.jsxs("h2",{id:"selected-work-title",children:[t?"精选作品":"Selected work",V.jsx("sup",{children:"04"})]}),V.jsx(Lt,{className:"text-link",to:"/works",children:t?"全部项目":"All projects"})]}),V.jsxs("div",{className:"featured-grid",children:[zc.slice(0,4).map((a,r)=>V.jsx(sT,{project:a,language:n,index:r},a.id)),V.jsxs("div",{className:"further-work further-work--editorial","data-reveal":!0,children:[V.jsxs("div",{className:"further-work__copy",children:[V.jsx("p",{className:"section-kicker",children:t?"05 / 更多设计探索":"05 / Further explorations"}),V.jsx("h3",{children:t?V.jsxs(V.Fragment,{children:["AI 图像与",V.jsx("br",{}),"商业应用探索"]}):V.jsxs(V.Fragment,{children:["From commercial work",V.jsx("br",{}),"to personal expression."]})}),V.jsx("p",{className:"further-work__desc",children:t?"实物拍摄前，以猫粮包装原稿为起点，用 AI 辅助合成多角度产品图与自然场景海报。":"Before physical photography, turning flat packaging artwork into product shots and campaign scenes."})]}),zc.slice(4).map(a=>V.jsxs(Lt,{className:"further-work__showcase",to:`/works/${a.id}`,"aria-label":`${a.number} ${a.title} — ${a.subtitle[n]}`,children:[V.jsxs("div",{className:"further-work__triptych",children:[V.jsx("figure",{children:V.jsx("img",{src:"./assets/5d05b32f0248.webp",alt:t?"树林里的日常 · AI 场景海报":"An everyday moment in the trees",loading:"lazy",decoding:"async"})}),V.jsx("figure",{children:V.jsx("img",{src:"./assets/c96b41e624b1.webp",alt:t?"雨后，开饭吧 · AI 场景海报":"A meal after the rain",loading:"lazy",decoding:"async"})}),V.jsx("figure",{children:V.jsx("img",{src:"./assets/3556a9116a1f.webp",alt:t?"晨露与陪伴 · AI 场景海报":"Morning dew and company",loading:"lazy",decoding:"async"})})]}),V.jsxs("div",{className:"further-work__caption",children:[V.jsxs("span",{children:[a.number," · ",a.title]}),V.jsxs("span",{children:[a.subtitle[n]," ↗"]})]})]},a.id+"-show"))]})]})]}),V.jsxs("section",{id:"approach",className:"home-section approach-section","aria-labelledby":"approach-title",children:[V.jsxs("div",{className:"approach-layout",children:[V.jsxs("div",{className:"approach-intro","data-reveal":!0,children:[V.jsx("h2",{id:"approach-title",children:t?V.jsxs(V.Fragment,{children:["从草图",V.jsx("br",{}),"到货架"]}):V.jsxs(V.Fragment,{children:["Designed beyond",V.jsx("br",{}),"the screen."]})}),V.jsx("p",{children:t?"同一款产品，在手机上只有一张缩略图，拿到手里却能翻看六个面。设计时，我会先想清楚每个位置最该让人看到什么。":"A visual system earns its place when it works on a package, in a campaign and in someone's hands."})]}),V.jsx("div",{className:"approach-services",children:TT.map((a,r)=>V.jsxs("article",{"data-reveal":!0,children:[V.jsxs("span",{className:"service-number",children:["0",r+1]}),V.jsx("h3",{children:a[n]}),V.jsx("p",{children:t?a.textZh:a.textEn})]},a.en))})]})]}),V.jsxs("section",{id:"about",className:"home-section about-section","aria-labelledby":"about-title",children:[V.jsxs("div",{className:"about-layout",children:[V.jsxs("div",{className:"about-image","data-reveal":!0,children:[V.jsx("span",{style:{display:"block",overflow:"hidden",borderRadius:4},children:V.jsx("img",{src:decMedia.story[3].src,alt:t?"Seven 和橘猫轻轻碰鼻子":"Seven touching noses with a ginger cat",loading:"lazy",style:{display:"block",objectPosition:"center bottom",transformOrigin:"center bottom",transform:"scale(1.124)"}})}),V.jsx("p",{children:t?"PhytoPaw  /  《Seven 和 14 只猫》":"PhytoPaw  /  Seven and her 14 cats"})]}),V.jsxs("div",{className:"about-copy","data-reveal":!0,children:[V.jsx("p",{className:"designer-role",children:t?"品牌视觉设计师":"Brand designer"}),V.jsxs("h2",{id:"about-title",children:["Xiaoyi Chen",V.jsx("span",{children:"陈晓奕"})]}),V.jsx("p",{children:t?"我主导过宠物护理品牌的视觉与包装设计，也参与过餐饮品牌的门店推广。":"Working across brand identity, packaging and commercial communication. Building brands from the first idea, and finding new expression within established systems."}),V.jsx("p",{children:t?"从手机上的主图到货架边的价签，我关心的是顾客第一眼读到什么。":"Finding the balance between clear thinking and a human point of view."}),V.jsx(Lt,{className:"text-link",to:"/profile",children:t?"更多关于我":"More about me"})]})]})]}),V.jsxs("section",{id:"visual-archive",className:"home-section visual-archive-section","aria-labelledby":"archive-title",children:[V.jsxs("div",{className:"home-section__heading","data-reveal":!0,children:[V.jsx("h2",{id:"archive-title",children:t?"视觉片段":"A closer look"}),V.jsx(Lt,{className:"text-link",to:"/archive",children:t?"浏览视觉档案":"Explore the archive"})]}),V.jsx(IT,{items:(window.__mxReel||(window.__mxReel=(()=>{const p=(id,src,brand,proj,zh,en,focus=.5)=>({id,src,thumbnail:src,brand,project:`/works/${proj}`,title:{zh,en},alt:{zh:`${typeof brand==="string"?brand:brand.zh} · ${zh}`,en:`${typeof brand==="string"?brand:brand.en} · ${en}`},focus});return[ja("wipes","PhytoPaw","phytopaw","让护理融入日常","Care in everyday moments",.53),p("christmas",decMedia.cover.src,"PhytoPaw","phytopaw","一盒备齐 · 圣诞礼盒","All in one Christmas box",.5),ja("doudou-scene","Doudou","doudou","产品走进真实生活","Made for everyday life",.63),ja("novohope","NOVOHOPE","novohope","一套系统，七种色彩","One system, seven colors",.5),p("tsailan-scene",qe.scene.src,{zh:"蔡澜点心",en:"Chua Lam Dim Sum"},"tsailan-dim-sum","春日上新 · 餐桌视觉","Spring launch · table scene",.48),p("story",decMedia.story[0].src,"PhytoPaw","phytopaw","Seven 和 14 只猫 · 品牌故事","Seven and her 14 cats",.5),ja("outdoor","PhytoPaw","phytopaw","植物护理，户外场景","Botanical care, outdoors",.52),p("novohope-poster",Ze.novohope.outputs[2],"NOVOHOPE","novohope","功能营养品牌视觉海报","Brand campaign poster",.5),p("tsailan-breakfast",qe.breakfast.src,{zh:"蔡澜点心",en:"Chua Lam Dim Sum"},"tsailan-dim-sum","把早茶摆上桌","Breakfast, served",.5),ja("gift","PhytoPaw","phytopaw","植物纹样与护理礼盒","A gift that carries the brand",.48),p("booth",$e.booth,"PhytoPaw","phytopaw","从包装到展会现场","From pack to exhibition booth",.5),ja("hero-system","PhytoPaw","phytopaw","宠物护理系列包装","A shared language for the product family",.52)]})())), language:n,barWidth:97,gap:19,radius:17,lift:1.31,influence:265,openAspect:1.4000000000000001,elasticity:.4,blur:.41000000000000003,dim:.38,interval:4.5})]}),V.jsxs("section",{id:"contact",className:"home-section home-contact","aria-labelledby":"contact-title",children:[V.jsxs("div",{"data-reveal":!0,children:[V.jsx("h2",{id:"contact-title",children:t?"谢谢你看完我的作品。":"Thanks for taking a look."}),V.jsxs("div",{className:"home-contact__bottom",children:[V.jsx("p",{children:t?"如果你正在招聘品牌视觉设计师，欢迎联系我。":"If you’re hiring a brand designer, I’d love to hear from you."}),V.jsx(Lt,{className:"pill-link pill-link--solid",to:"/contact",children:t?"聊聊":"Let’s talk"})]})]})]}),V.jsx(bT,{language:n})]})}const UT=[{en:"Visual System Thinking",zh:"品牌识别",enText:"Build reusable identity, color, type, and graphic rules instead of isolated assets.",zhText:"先确定标志、字体和主色，再用几款不同的包装检验它们能否放在一起。"},{en:"Commercial Scene Awareness",zh:"信息取舍",enText:"Adjust information density and visual priority for stores, e-commerce, social, and internal use.",zhText:"门店海报要经得起远看，手机缩略图要看得清产品。画面里最先出现什么，取决于顾客在哪里看。"},{en:"Packaging & Production Execution",zh:"包装与制作执行",enText:"Carry packaging from hierarchy and mockup through sampling, finishes, suppliers, and production files.",zhText:"从盒面排版到样机和打样，和供应商确认纸张、工艺及印刷文件。"},{en:"AI-assisted Visual Workflow",zh:"AI 辅助合成",enText:"Use AI for controlled exploration and asset production while preserving brand consistency.",zhText:"以定稿的包装为参照，用 AI 尝试场景和光线，再逐一核对标志、图案和文字。"},{en:"Narrative & Emotional Aesthetics",zh:"插画叙事",enText:"Keep visual decisions accurate and useful without losing observation, emotion, and warmth.",zhText:"从一个动作或一件日常物品开始，让同一组人物和颜色贯穿几幅画。"}];function yT(){const{language:n}=Ma();return V.jsxs("div",{className:"page ed-page ed-profile-page",children:[V.jsxs("section",{className:"ed-intro ed-profile-intro",children:[V.jsxs("div",{className:"ed-intro__top",children:[V.jsxs("p",{className:"eyebrow",children:["03 / ",DA.profile.eyebrow[n]]}),V.jsx("span",{className:"ed-metadata",children:"Xiaoyi Chen"})]}),n==="zh"?V.jsxs("h1",{className:"ed-statement ed-profile-title",children:[V.jsxs("span",{className:"ed-profile-title__line",children:[V.jsx("span",{className:"ed-profile-title__phrase",children:"从第一张"}),V.jsx("span",{className:"ed-profile-title__phrase",children:"草图，"})]}),V.jsxs("span",{className:"ed-profile-title__line",children:[V.jsx("span",{className:"ed-profile-title__phrase",children:"到货架上的"}),V.jsx("span",{className:"ed-profile-title__phrase",children:"包装。"})]})]}):V.jsx("h1",{className:"ed-statement",children:DA.profile.title[n]}),V.jsxs("div",{className:"ed-profile-bio",children:[V.jsx("p",{className:"ed-metadata",children:DA.home.role[n]}),V.jsx("p",{children:DA.profile.intro[n]})]})]}),V.jsxs("section",{className:"ed-profile-method",children:[V.jsxs("div",{className:"ed-section-label",children:[V.jsx("p",{className:"section-kicker",children:n==="zh"?"设计方法":"A way of working"}),V.jsx("p",{children:n==="zh"?"我如何完成一个项目":"From visual direction to the real world."})]}),V.jsx("div",{className:"ed-profile-modules",children:UT.map((t,a)=>V.jsxs("article",{className:"ed-profile-module",children:[V.jsx("span",{children:String(a+1).padStart(2,"0")}),V.jsx("h2",{children:t[n]}),V.jsx("p",{children:n==="zh"?t.zhText:t.enText})]},t.en))})]}),V.jsxs("section",{className:"ed-profile-philosophy",children:[V.jsx("p",{className:"section-kicker",children:n==="zh"?"看设计的距离":"Work, life & inspiration"}),V.jsxs("div",{children:[V.jsx("p",{children:DA.profile.philosophy[n]}),V.jsx(Lt,{className:"text-link",to:"/works",children:DA.home.viewWorks[n]})]})]})]})}function qx({label:n,tone:t="gray",className:a="",src:r,width:i,height:q}){return V.jsxs("div",{className:`placeholder-image tone-${t} ${r?"image-filled":""} ${a}`,"aria-label":n,children:[r?V.jsx("img",{src:r,width:i,height:q,alt:n,loading:"lazy"}):null,V.jsx("div",{className:"placeholder-grid"}),V.jsx("span",{children:n})]})}const be={scale:1,density:.39,depth:.86,softness:1,shadowStrength:1,lightColor:"#00857d",shadowColor:"#00857d",backgroundColor:"transparent",windowAngle:16,windowSize:.52,intensity:.76,bloom:.6,wind:.6,windSpeed:1,clouds:.28,grain:.18,seed:1,paused:!1};function JT(){const n=b.useRef(null),{theme:t}=Ma();return b.useEffect(()=>{const a=n.current,r=a?.parentElement,i=a?.getContext("2d");if(!a||!r||!i)return;const q=window.matchMedia("(prefers-reduced-motion: reduce)"),u=t==="dark",j=u?"#79afa4":be.shadowColor,o=u?"#65b6a3":be.lightColor;let P=0,x=0,k=1,l=null,I=[],v=0,H=0,S=0,s=0,X=!0,y=!1;const z=()=>{if(!l||!P||!x)return;const w=i;w.setTransform(k,0,0,k,0,0),w.clearRect(0,0,P,x);const $=v*be.windSpeed,iA=1-be.clouds*(.35+Math.sin($*.23)*.2);w.globalAlpha=iA,w.drawImage(l,0,0,P,x),I.forEach((rA,VA)=>{const O=.3+VA*.35,E=(Math.sin($*.85+VA*1.3)+Math.sin($*1.6+VA)*.25)*be.wind,cA=P*1.02,nA=-x*.12;w.save(),w.globalAlpha=iA,w.translate(cA,nA),w.rotate(E*(.022+O*.012)),w.translate(-cA+E*8,-nA+Math.sin($*.7+VA)*3),w.drawImage(rA,0,0,P,x),w.restore()}),w.globalAlpha=1},K=()=>!q.matches&&!0&&X&&!document.hidden&&!y,M=w=>{s=0,K()&&(H&&(v+=Math.min(w-H,100)/1e3),H=w,w-S>=1e3/30&&(z(),S=w),s=requestAnimationFrame(M))},m=()=>{y||(r.dataset.motion=q.matches||be.paused?"static":document.hidden?"hidden":X?"running":"offscreen",K()?s||(s=requestAnimationFrame(M)):(cancelAnimationFrame(s),s=0,H=0,S=0))},L=()=>{if(y||(P=r.clientWidth,x=r.clientHeight,!P||!x))return;k=Math.min(window.devicePixelRatio||1,1.5),a.width=Math.round(P*k),a.height=Math.round(x*k),l=document.createElement("canvas"),l.width=a.width,l.height=a.height;const w=l.getContext("2d");if(!w)return;w.setTransform(k,0,0,k,0,0);let $=be.seed;const iA=()=>($=$*16807%2147483647,($-1)/2147483646),rA=Math.min(P/1400,1)*.5+.5,VA=be.windowAngle*Math.PI/180,O=Math.max(P*.45,x)*be.windowSize,E=w.createRadialGradient(P*.88,x*.18,0,P*.88,x*.18,O*1.8);E.addColorStop(0,`${o}${u?"30":"0b"}`),E.addColorStop(1,`${o}00`),w.globalAlpha=be.intensity*(1+be.bloom*.2),w.fillStyle=E,w.fillRect(0,0,P,x),w.globalAlpha=1,I=[];for(let J=0;J<3;J++){const U=document.createElement("canvas");U.width=a.width,U.height=a.height;const G=U.getContext("2d");if(!G)continue;G.setTransform(k,0,0,k,0,0),G.save();const D=.3+J*.35;G.filter=`blur(${(3+be.depth*D*11)*be.softness*rA}px)`,G.globalAlpha=be.shadowStrength*(.14+J*.035)*(u?1.2:1),G.fillStyle=j,G.strokeStyle=j;for(let tA=0;tA<3;tA++){const oA=P*(1.01+iA()*.06),RA=x*(-.24+iA()*.23),lA=P*(.43+iA()*.36),xA=x*(.4+iA()*.9),OA=P*(.87+iA()*.13),NA=x*(.13+iA()*.28);G.lineWidth=(1.3+iA()*2)*rA,G.beginPath(),G.moveTo(oA,RA),G.quadraticCurveTo(OA,NA,lA,xA),G.stroke();for(let wA=1;wA<16;wA++){if(iA()>be.density)continue;const SA=wA/16,eA=(1-SA)**2*oA+2*(1-SA)*SA*OA+SA*SA*lA,UA=(1-SA)**2*RA+2*(1-SA)*SA*NA+SA*SA*xA,it=2*(1-SA)*(OA-oA)+2*SA*(lA-OA),ft=2*(1-SA)*(NA-RA)+2*SA*(xA-NA),C=wA%2?1:-1,rt=Math.atan2(ft,it)+C*(1.1+iA()*.5),hA=(23+iA()*33)*rA*be.scale,lt=hA*.42;G.save(),G.translate(eA+Math.cos(rt)*lt+Math.cos(VA)*D*9,UA+Math.sin(rt)*lt),G.rotate(rt-Math.PI/2),G.beginPath(),G.moveTo(0,-hA*.55),G.bezierCurveTo(hA*.42,-hA*.28,hA*.38,hA*.3,0,hA*.55),G.bezierCurveTo(-hA*.38,hA*.3,-hA*.42,-hA*.28,0,-hA*.55),G.fill(),G.restore()}}G.restore(),I.push(U)}const cA=document.createElement("canvas");cA.width=cA.height=64;const nA=cA.getContext("2d");if(nA){const J=nA.createImageData(64,64);for(let U=0;U<J.data.length;U+=4){const G=Math.floor(iA()*255);J.data[U]=J.data[U+1]=J.data[U+2]=G,J.data[U+3]=70}nA.putImageData(J,0,0);for(const U of I){const G=U.getContext("2d"),D=G?.createPattern(cA,"repeat");G&&D&&(G.save(),G.globalCompositeOperation="source-atop",G.globalAlpha=be.grain,G.fillStyle=D,G.fillRect(0,0,P,x),G.restore())}}z(),m()},F=new ResizeObserver(L);F.observe(r);const Z=new IntersectionObserver(([w])=>{X=w.isIntersecting,m()});return Z.observe(r),document.addEventListener("visibilitychange",m),q.addEventListener("change",m),L(),()=>{y=!0,cancelAnimationFrame(s),F.disconnect(),Z.disconnect(),document.removeEventListener("visibilitychange",m),q.removeEventListener("change",m),I=[],l=null,i.setTransform(1,0,0,1,0,0),i.clearRect(0,0,a.width,a.height)}},[t]),V.jsx("div",{className:"phytopaw-dappled","aria-hidden":"true",style:{backgroundColor:be.backgroundColor},children:V.jsx("canvas",{ref:n})})}function zT({item:n,brand:t,language:a,onClose:r}){const i=b.useRef(null),q=b.useRef(null),[u,j]=b.useState(n.index),[o,P]=b.useState(!1),x=b.useId(),k=a==="zh",l=n.collection.images,I=v=>j(H=>(H+v+l.length)%l.length);return b.useEffect(()=>{const v=i.current,H=document.activeElement,S=document.documentElement.style.overflow;return document.documentElement.style.overflow="hidden",v?.showModal(),()=>{v?.close(),document.documentElement.style.overflow=S,H?.isConnected&&H.focus({preventScroll:!0})}},[]),b.useEffect(()=>{q.current?.scrollTo({top:0,left:0,behavior:"instant"})},[u,o]),Jc.createPortal(V.jsx("dialog",{className:"artwork-viewer"+(n.edition?" dec-viewer":"")+(l.length===1?" single-art":""),ref:i,"aria-labelledby":x,onCancel:v=>{v.preventDefault(),r()},onClick:v=>{v.target===v.currentTarget&&r()},onKeyDown:v=>{n.longform||(v.key==="ArrowRight"&&(v.preventDefault(),I(1)),v.key==="ArrowLeft"&&(v.preventDefault(),I(-1)))},children:V.jsxs("div",{className:"artwork-viewer__shell",children:[V.jsxs("header",{className:"artwork-viewer__header",children:[V.jsxs("h2",{id:x,children:[t," ",V.jsxs("span",{children:["/ ",n.collection.label[a]]})]}),V.jsxs("div",{className:"artwork-viewer__actions",children:[V.jsx("button",{type:"button",onClick:()=>P(v=>!v),"aria-pressed":o,children:o?k?"适应窗口":"Fit to view":k?"原尺寸":"Actual size"}),V.jsxs("button",{type:"button",onClick:r,autoFocus:!0,children:[k?"关闭":"Close"," ",V.jsx("span",{"aria-hidden":"true",children:"×"})]})]})]}),V.jsx("div",{className:`artwork-viewer__scroll${n.longform?" is-longform":""}${o?" is-actual-size":""}`,ref:q,tabIndex:0,...(n.edition&&!o&&l.length>1?decSwipe(I):{}),"aria-label":k?"作品阅读区":"Artwork reading area",children:V.jsx("div",{className:"artwork-viewer__images",children:(n.longform?l:[l[u]]).map((v,H)=>V.jsx("img",{src:v.src,width:v.width,height:v.height,alt:v.alt?.[a]||[t,n.collection.label[a],n.longform?H+1:u+1].join(" / "),loading:H===0?"eager":"lazy",decoding:"async"},v.src))})}),!n.longform&&l.length>1&&V.jsxs("footer",{className:"artwork-viewer__footer",children:[V.jsx("button",{type:"button",onClick:()=>I(-1),children:k?"上一张":"Previous"}),V.jsxs("span",{role:"status",children:[String(u+1).padStart(2,"0")," / ",String(l.length).padStart(2,"0")]}),V.jsx("button",{type:"button",onClick:()=>I(1),children:k?"下一张":"Next"})]})]})}),document.body)}function ux({id:n,brand:t,language:a,title:r,description:i,channels:q,highlights:u}){const[j]=v0(),o=j.get("view"),P=q.find(O=>O.layout==="longform"),x=!!(P&&q.some(O=>O.id==="tmall")),k=x?q.filter(O=>O!==P):q,l=x&&o==="detail"?"tmall":o,I=Math.max(0,k.findIndex(O=>O.id===l)),v=j.get("product")??(x&&o==="detail"?"eye-drops":null),H=Math.max(0,k[I].collections.findIndex(O=>O.id===v)),[S,s]=b.useState(I),[X,y]=b.useState(H),[z,K]=b.useState(0),[M,m]=b.useState(null),L=k[S]??k[0],F=L.collections[X]??L.collections[0],Z=F.images[z]??F.images[0],w=a==="zh",$=b.useId(),iA=(u??[]).flatMap(O=>{const E=L.collections.find(cA=>cA.id===O.collectionId);return E?[{highlight:O,fullPage:E}]:[]}),rA=L.id==="tmall"?P?.collections.find(O=>O.id===(F.detailId??F.id)):void 0,VA=rA?u?.find(O=>O.collectionId===rA.id):void 0;return b.useEffect(()=>{s(I),y(H),K(0)},[I,H]),V.jsxs("section",{className:"commerce-showcase",id:n,"aria-labelledby":`${n}-title`,children:[V.jsxs("header",{className:"commerce-showcase__intro",children:[n==="phytopaw-commerce"&&V.jsx("p",{className:"dec-label",children:w?"04  /  电商设计":"04  /  E-commerce"}),V.jsx("h2",{id:`${n}-title`,children:r[a]}),V.jsx("p",{children:i[a]})]}),V.jsx("div",{className:"commerce-showcase__channels",role:"group","aria-label":w?"展示类型":"Presentation type",children:k.map((O,E)=>V.jsx("button",{type:"button","aria-pressed":S===E,onClick:()=>{s(E),y(0),K(0)},children:x&&O.id==="tmall"?w?"天猫主图＋详情":"Tmall images & details":O.label[a]},O.id))}),L.layout==="longform"?V.jsxs(V.Fragment,{children:[V.jsx("p",{className:"commerce-showcase__note",children:iA.length?w?"配方、操作、信息与场景，精选不同详情页中的设计段落。":"Formula, instructions, information, and context: selected moments from different product pages.":L.description[a]}),iA.length?V.jsx("div",{className:"detail-editorial","aria-label":w?"详情页设计选段":"Selected detail page modules",children:iA.map(({highlight:O,fullPage:E})=>V.jsxs("article",{className:`detail-editorial__piece detail-editorial__piece--${O.id}`,children:[V.jsx("button",{className:"detail-editorial__image",type:"button",onClick:()=>m({collection:{id:O.id,label:O.title,images:[{src:O.src,thumbnail:O.src,width:O.width,height:O.height}]},index:0,longform:!0}),"aria-label":`${w?"放大设计选段":"Enlarge design excerpt"} / ${O.title[a]}`,children:V.jsx("img",{src:O.src,width:O.width,height:O.height,alt:`${t} ${O.title[a]}`,loading:"lazy",decoding:"async"})}),V.jsxs("div",{className:"detail-editorial__caption",children:[V.jsx("h3",{children:O.title[a]}),V.jsx("p",{children:O.note[a]}),V.jsxs("button",{type:"button",onClick:()=>m({collection:E,index:0,longform:!0}),children:[w?"阅读完整详情":"Read full detail"," ",V.jsx("span",{"aria-hidden":"true",children:"↗"})]})]})]},O.id))}):V.jsx("div",{className:"commerce-longforms",children:L.collections.map(O=>V.jsxs("article",{children:[V.jsx("button",{className:"commerce-longforms__preview",type:"button",onClick:()=>m({collection:O,index:0,longform:!0}),"aria-label":`${w?"阅读完整详情":"Read full detail"} / ${O.label[a]}`,children:V.jsx("img",{src:O.images[0].thumbnail,alt:`${O.label[a]} ${w?"详情页预览":"detail preview"}`,loading:"lazy",decoding:"async"})}),V.jsxs("div",{className:"commerce-longforms__caption",children:[V.jsx("h3",{children:O.label[a]}),V.jsxs("button",{type:"button",onClick:()=>m({collection:O,index:0,longform:!0}),children:[w?"阅读完整详情":"Read full detail"," ",V.jsx("span",{"aria-hidden":"true",children:"↗"})]})]})]},O.id))})]}):V.jsxs(V.Fragment,{children:[V.jsxs("div",{className:"commerce-showcase__toolbar",children:[V.jsxs("label",{htmlFor:$,children:[w?"产品系列":"Product series",V.jsx("select",{id:$,value:X,onChange:O=>{y(Number(O.target.value)),K(0)},children:L.collections.map((O,E)=>V.jsx("option",{value:E,children:O.label[a]},O.id))})]}),!rA&&V.jsx("p",{children:L.description[a]})]}),V.jsxs("div",{className:"commerce-gallery",children:[V.jsxs("figure",{className:"commerce-gallery__feature",children:[V.jsx("button",{type:"button",onClick:()=>m({collection:F,index:z,longform:!1}),"aria-label":`${w?"放大":"Enlarge"} ${F.label[a]} / ${z+1}`,children:V.jsx("img",{src:Z.src,width:Z.width,height:Z.height,alt:`${t} ${F.label[a]} / ${z+1}`,loading:"eager",decoding:"sync"},Z.src)}),V.jsxs("figcaption",{children:[V.jsxs("span",{role:"status",children:[F.label[a]," · ",String(z+1).padStart(2,"0")," / ",String(F.images.length).padStart(2,"0")]}),V.jsxs("button",{type:"button",onClick:()=>m({collection:F,index:z,longform:!1}),children:[w?"查看大图":"Enlarge"," ",V.jsx("span",{"aria-hidden":"true",children:"↗"})]})]})]}),V.jsx("div",{className:"commerce-gallery__sequence",role:"group","aria-label":w?"整组设计":"Complete image set",children:F.images.map((O,E)=>V.jsxs("button",{type:"button","aria-pressed":z===E,"aria-label":`${w?"显示第":"Show image "}${E+1}${w?"张":""}`,onClick:()=>K(E),children:[V.jsx("img",{src:O.thumbnail,alt:"",width:240,height:240,loading:"lazy",decoding:"async"}),V.jsx("span",{"aria-hidden":"true",children:String(E+1).padStart(2,"0")})]},O.src))})]}),rA&&V.jsxs("article",{className:`commerce-paired-detail${VA?` commerce-paired-detail--${VA.id}`:""}`,"data-product":F.id,"aria-label":`${F.label[a]} ${w?"对应详情":"matching detail page"}`,children:[V.jsxs("header",{className:"commerce-paired-detail__copy",children:[V.jsxs("p",{className:"commerce-paired-detail__product",children:[F.label[a]," / ",w?"天猫详情页":"Tmall detail page"]}),V.jsx("h3",{children:VA?.title[a]??rA.label[a]}),V.jsx("p",{children:VA?.note[a]??P?.description[a]}),V.jsxs("button",{type:"button",onClick:()=>m({collection:rA,index:0,longform:!0}),children:[w?"阅读完整详情":"Read full detail"," ",V.jsx("span",{"aria-hidden":"true",children:"↗"})]})]}),V.jsx("button",{className:"detail-editorial__image commerce-paired-detail__image",type:"button",onClick:()=>m({collection:VA?{id:VA.id,label:VA.title,images:[{src:VA.src,thumbnail:VA.src,width:VA.width,height:VA.height}]}:rA,index:0,longform:!0}),"aria-label":`${w?"放大对应详情选段":"Enlarge matching detail excerpt"} / ${VA?.title[a]??rA.label[a]}`,children:V.jsx("img",{src:VA?.src??rA.images[0].thumbnail,width:VA?.width??rA.images[0].width,height:VA?.height??rA.images[0].height,alt:`${t} ${VA?.title[a]??rA.label[a]}`,loading:"eager",decoding:"sync"})})]})]}),M&&V.jsx(zT,{item:M,brand:t,language:a,onClose:()=>m(null)})]})}const Vp=[{id:"home",label:{zh:"官网首页",en:"Homepage"},url:"https://www.phytopaw.pet/",desktop:{src:"./assets/4d0f475a2c7a.webp",width:1264,height:4264},mobile:{src:"./assets/1d6b82e47d4d.webp",width:375,height:4566}},{id:"product",label:{zh:"产品内页",en:"Product page"},url:"https://www.phytopaw.pet/oral-care/advanced-oral-heal-gel",desktop:{src:"./assets/dadc62b60c01.webp",width:1264,height:6280},mobile:{src:"./assets/aa2161f80db9.webp",width:375,height:4635}}];function mT({children:n,finish:t="titanium",rotateX:a=4,rotateY:r=-12}){const i=b.useRef(null),q={"--device-x":`${a}deg`,"--device-y":`${r}deg`};function u(){i.current?.style.setProperty("--device-pointer-x","0deg"),i.current?.style.setProperty("--device-pointer-y","0deg")}function j(o){if(o.pointerType!=="mouse"||window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;if(o.target.closest(".device__screen")){u();return}const P=o.currentTarget.getBoundingClientRect(),x=Math.max(-1,Math.min(1,(o.clientX-P.left)/P.width*2-1)),k=Math.max(-1,Math.min(1,(o.clientY-P.top)/P.height*2-1));o.currentTarget.style.setProperty("--device-pointer-x",`${-k*3}deg`),o.currentTarget.style.setProperty("--device-pointer-y",`${x*4}deg`)}return V.jsxs("div",{className:`device device--${t}`,ref:i,style:q,"data-ui":!0,onPointerMove:j,onPointerLeave:u,children:[V.jsx("div",{className:"device__float",children:V.jsxs("div",{className:"device__body",children:[V.jsx("div",{className:"device__rear","aria-hidden":"true"}),V.jsxs("div",{className:"device__frame",children:[V.jsx("span",{className:"device__button device__button--action","aria-hidden":"true"}),V.jsx("span",{className:"device__button device__button--volume-up","aria-hidden":"true"}),V.jsx("span",{className:"device__button device__button--volume-down","aria-hidden":"true"}),V.jsx("span",{className:"device__button device__button--power","aria-hidden":"true"}),V.jsxs("div",{className:"device__glass",children:[V.jsxs("div",{className:"device__status","aria-hidden":"true",children:[V.jsx("span",{children:"9:41"}),V.jsxs("div",{className:"device__status-icons",children:[V.jsx("svg",{viewBox:"0 0 18 14",children:V.jsx("path",{d:"M1 13V9h3v4zm4.5 0V6h3v7zm4.5 0V3h3v10zm4.5 0V0h3v13z"})}),V.jsxs("svg",{viewBox:"0 0 18 14",fill:"none",children:[V.jsx("path",{d:"M1 4.5a12 12 0 0 1 16 0M4 7.5a7.5 7.5 0 0 1 10 0M7 10.5a3 3 0 0 1 4 0"}),V.jsx("circle",{cx:"9",cy:"13",r:"1"})]}),V.jsx("span",{className:"device__battery"})]})]}),V.jsx("span",{className:"device__island","aria-hidden":"true",children:V.jsx("i",{})}),V.jsx("div",{className:"device__screen",children:n}),V.jsx("div",{className:"device__home","aria-hidden":"true",children:V.jsx("span",{})}),V.jsx("div",{className:"device__reflection","aria-hidden":"true"})]})]})]})}),V.jsx("span",{className:"device__shadow","aria-hidden":"true"})]})}function jx({asset:n,label:t,language:a,eager:r=!1}){const[i,q]=b.useState("loading");return V.jsxs("div",{className:`website-screenshot website-screenshot--${i}`,"aria-busy":i==="loading",children:[i!=="error"&&V.jsx("img",{src:n.src,width:n.width,height:n.height,alt:t,loading:r?"eager":"lazy",decoding:"async",onLoad:()=>q("ready"),onError:()=>q("error")}),i!=="ready"&&V.jsx("p",{className:"website-screenshot__message",role:"status",children:i==="loading"?a==="zh"?"正在载入完整页面…":"Loading the full page…":a==="zh"?"截图暂时无法载入，请通过官网链接查看。":"This screenshot could not load. Use the live website link to view the page."})]})}function XT({page:n,device:t,language:a,onClose:r}){const i=b.useRef(null),q=b.useRef(null),u=b.useId(),[j,o]=b.useState(!1),P=a==="zh",x=n[t],k=t==="desktop"?P?"桌面":"Desktop":P?"手机":"Mobile";return b.useEffect(()=>{const l=i.current,I=document.activeElement,v=document.documentElement.style.overflow;return document.documentElement.style.overflow="hidden",l?.showModal(),()=>{l?.close(),document.documentElement.style.overflow=v,I?.isConnected&&I.focus({preventScroll:!0})}},[]),b.useEffect(()=>{q.current?.scrollTo({top:0,left:0,behavior:"instant"})},[j]),Jc.createPortal(V.jsx("dialog",{className:"website-long-image",ref:i,"aria-labelledby":u,onCancel:l=>{l.preventDefault(),r()},onClick:l=>{l.target===l.currentTarget&&r()},children:V.jsxs("div",{className:"website-long-image__shell",children:[V.jsxs("header",{className:"website-long-image__header",children:[V.jsxs("h2",{id:u,children:["PhytoPaw ",V.jsxs("span",{children:["/ ",n.label[a]," / ",k]})]}),V.jsxs("div",{className:"website-long-image__actions",children:[V.jsx("button",{type:"button","aria-pressed":j,onClick:()=>o(l=>!l),children:j?P?"适应宽度":"Fit width":P?"原尺寸":"Actual size"}),V.jsxs("button",{type:"button",onClick:r,autoFocus:!0,children:[P?"关闭":"Close"," ",V.jsx("span",{"aria-hidden":"true",children:"×"})]})]})]}),V.jsx("div",{className:`website-long-image__scroll${j?" is-actual-size":""}`,ref:q,tabIndex:0,"aria-label":P?"完整官网页面阅读区":"Full website page reading area",children:V.jsx("div",{className:"website-long-image__content",style:{width:j?x.width:t==="mobile"?Math.min(x.width,430):1440},children:V.jsx(jx,{asset:x,label:`PhytoPaw ${n.label[a]} / ${k}`,language:a,eager:!0})})}),V.jsxs("footer",{className:"website-long-image__footer",children:[V.jsx("span",{children:P?"完整页面截图":"Full page screenshot"}),V.jsxs("a",{href:n.url,target:"_blank",rel:"noopener noreferrer",children:[P?"访问此页面":"Visit this page"," ",V.jsx("span",{"aria-hidden":"true",children:"↗"})]})]})]})}),document.body)}function NT({language:n}){const[t,a]=b.useState(0),[r,i]=b.useState(()=>window.matchMedia("(max-width: 640px)").matches?"mobile":"desktop"),[q,u]=b.useState(!1),j=b.useRef(null),o=b.useId(),P=n==="zh",x=Vp[t]??Vp[0],k=x[r],l=r==="desktop"?P?"桌面":"Desktop":P?"手机":"Mobile";b.useEffect(()=>{j.current?.scrollTo({top:0,left:0,behavior:"instant"})},[t,r]);const I=V.jsx("div",{className:"website-preview__viewport",ref:j,tabIndex:0,role:"region","data-cursor":"native","aria-label":`${P?"可滚动官网预览":"Scrollable website preview"} / ${x.label[n]} / ${l}`,"aria-describedby":o,children:V.jsx(jx,{asset:k,label:`PhytoPaw ${x.label[n]} / ${l}`,language:n},`${x.id}-${r}`)});return V.jsxs("div",{className:"website-preview",children:[V.jsxs("div",{className:"website-preview__controls",children:[V.jsx("div",{className:"website-preview__pages",role:"group","aria-label":P?"官网页面":"Website page",children:Vp.map((v,H)=>V.jsx("button",{type:"button","aria-pressed":H===t,onClick:()=>a(H),children:v.label[n]},v.id))}),V.jsxs("div",{className:"website-preview__devices",role:"group","aria-label":P?"预览设备":"Preview device",children:[V.jsx("button",{type:"button","aria-pressed":r==="desktop",onClick:()=>i("desktop"),children:P?"桌面":"Desktop"}),V.jsx("button",{type:"button","aria-pressed":r==="mobile",onClick:()=>i("mobile"),children:P?"手机":"Mobile"})]})]}),V.jsxs("div",{className:`website-preview__browser website-preview__browser--${r}`,children:[V.jsxs("div",{className:"website-preview__bar",children:[V.jsxs("a",{href:x.url,target:"_blank",rel:"noopener noreferrer",children:[new URL(x.url).hostname," ",V.jsx("span",{"aria-hidden":"true",children:"↗"})]}),V.jsx("span",{children:x.label[n]})]}),r==="mobile"?V.jsx(mT,{finish:"titanium",rotateX:4,rotateY:-12,children:I}):I]}),V.jsxs("div",{className:"website-preview__footer",children:[V.jsx("p",{id:o,hidden:true,children:P?"完整页面 · 可滚动预览":"Full page · Scrollable preview"}),V.jsxs("div",{className:"website-preview__links",children:[V.jsxs("button",{type:"button",onClick:()=>u(!0),children:[P?"查看完整长图":"View full screenshot"," ",V.jsx("span",{"aria-hidden":"true",children:"↗"})]}),V.jsxs("a",{href:x.url,target:"_blank",rel:"noopener noreferrer",children:[P?"访问官网页面":"Visit live page"," ",V.jsx("span",{"aria-hidden":"true",children:"↗"})]})]})]}),q&&V.jsx(XT,{page:x,device:r,language:n,onClose:()=>u(!1)})]})}function KT({project:n,language:t}){return V.jsx(DecCase,{project:n,language:t})}const px=Math.PI*2,Pr=(n,t,a)=>Math.max(t,Math.min(a,n)),iu=(n,t,a)=>{const r=Pr((a-n)/(t-n),0,1);return r*r*(3-2*r)};function WT({count:n=1e3,size:t=1.35,spread:a=1.15,hollow:r=.13,sizeVariance:i=.49}){const q=b.useRef(null),{theme:u}=Ma();return b.useEffect(()=>{const j=q.current,o=j?.parentElement,P=o?.parentElement,x=j?.getContext("2d",{alpha:!0});if(!j||!o||!P||!x)return;const k=window.matchMedia("(prefers-reduced-motion: reduce)"),l=u==="dark",I=Math.round(Pr(n,0,9e3)),v=Pr(r,0,.95),H=Pr(i,0,1),S=Math.max(.1,a),s=Math.max(.1,t);let X=71249;const y=()=>(X=X*16807%2147483647,(X-1)/2147483646),z=Array.from({length:I},()=>{const dA=y()*px,GA=Math.sqrt(v*v+y()*(1-v*v));return{x:Math.cos(dA)*GA*S,y:Math.sin(dA)*GA*S,depth:y(),size:1+(y()*2-1)*H,tint:Math.floor(y()*8),phase:y()*px,shimmer:.65+y()*.7,flash:y(),period:5+y()*8,star:y()<.5}}),K=Array.from({length:8},(dA,GA)=>{const HA=GA/7,WA=l?[255,255,255]:[61,56,73],sA=l?[177,158,239]:[112,82,164];return WA.map((kA,MA)=>Math.round(kA+(sA[MA]-kA)*HA)).join(",")});function M(dA,GA){const HA=document.createElement("canvas");HA.width=HA.height=64;const WA=HA.getContext("2d");if(!WA)return HA;const sA=WA.createRadialGradient(32,32,0,32,32,31);return sA.addColorStop(0,"rgba("+dA+","+(GA?.65:1)+")"),sA.addColorStop(GA?.32:.17,"rgba("+dA+","+(GA?.4:1)+")"),sA.addColorStop(.5,"rgba("+dA+","+(GA?.16:.18)+")"),sA.addColorStop(1,"rgba("+dA+",0)"),WA.fillStyle=sA,WA.fillRect(0,0,64,64),HA}function m(dA){const GA=document.createElement("canvas");GA.width=GA.height=128;const HA=GA.getContext("2d");if(!HA)return GA;const WA=HA.createRadialGradient(64,64,0,64,64,60);WA.addColorStop(0,"rgba("+dA+",1)"),WA.addColorStop(.12,"rgba("+dA+",.8)"),WA.addColorStop(.38,"rgba("+dA+",.17)"),WA.addColorStop(1,"rgba("+dA+",0)"),HA.fillStyle=WA,HA.globalAlpha=.22,HA.fillRect(0,0,128,128),HA.globalAlpha=1,HA.beginPath(),HA.moveTo(64,2),HA.quadraticCurveTo(67,60,126,64),HA.quadraticCurveTo(67,68,64,126),HA.quadraticCurveTo(61,68,2,64),HA.quadraticCurveTo(61,60,64,2),HA.fillStyle=WA,HA.fill();const sA=HA.createLinearGradient(4,0,124,0);return sA.addColorStop(0,"rgba("+dA+",0)"),sA.addColorStop(.45,"rgba("+dA+",.6)"),sA.addColorStop(.5,"rgba("+dA+",1)"),sA.addColorStop(.55,"rgba("+dA+",.6)"),sA.addColorStop(1,"rgba("+dA+",0)"),HA.strokeStyle=sA,HA.lineWidth=2,HA.beginPath(),HA.moveTo(4,64),HA.lineTo(124,64),HA.stroke(),HA.translate(64,64),HA.rotate(Math.PI/2),HA.translate(-64,-64),HA.beginPath(),HA.moveTo(4,64),HA.lineTo(124,64),HA.stroke(),GA}const L=K.map(dA=>M(dA,!1)),F=K.map(dA=>M(dA,!0)),Z=K.map(dA=>m(l?"255,255,255":dA));let w=0,$=0,iA=0,rA=0,VA=0,O=0,E=!0,cA=!1,nA=!1,J=7,U=0,G=0,D=0,tA=0,oA=null,RA=null;const lA=()=>{if(x.clearRect(0,0,w,$),!w||!$)return;const dA=w*(.5+D*.018),GA=$*(.5+tA*.018),HA=Math.hypot(w,$),WA=k.matches;for(const sA of z){const kA=((sA.depth-VA)%1+1)%1,MA=1/(.3+kA*.7),$A=dA+sA.x*w*.5*MA+D*(1-kA)*w*.016,At=GA+sA.y*$*.5*MA+tA*(1-kA)*$*.016;if($A<-24||$A>w+24||At<-24||At>$+24)continue;const Bt=iu(0,22,Math.min($A,w-$A,At,$-At)),Ie=iu(0,.065,kA)*(1-iu(.92,1,kA)),yA=WA?.85:.76+.24*Math.sin(rA*sA.shimmer+sA.phase),CA=Math.abs(kA-.62);let gA=0;if(RA&&!WA){const EA=rA-RA.time,vt=Math.hypot($A-RA.x,At-RA.y)/HA;gA=Math.exp(-Math.pow((vt-EA*.65)/.028,2))*Math.max(0,1-EA/1.5)}const jt=Pr(Bt*Ie*yA*(l?.95:.63)+gA*.65,0,1);if(jt<.015)continue;const Rt=s*sA.size*MA*.8,ue=Math.max(0,CA-.08)*3.4,ae=Rt*3+ue*2.4;if(x.globalAlpha=jt,x.drawImage(CA>.24?F[sA.tint]:L[sA.tint],$A-ae/2,At-ae/2,ae,ae),!WA){const EA=1/(.3+(kA+.09*J*.08)*.7),vt=sA.x*w*.5*(MA-EA),Xt=sA.y*$*.5*(MA-EA),ot=Math.hypot(vt,Xt);if(ot>.85){const Nt=Math.min(1,(nA?30:9)/ot);x.globalAlpha=jt*.22,x.strokeStyle="rgb("+K[sA.tint]+")",x.lineWidth=Math.max(.45,Rt*.38),x.beginPath(),x.moveTo($A,At),x.lineTo($A-vt*Nt,At-Xt*Nt),x.stroke()}const Jt=((rA/sA.period+sA.flash)%1+1)%1,Qt=sA.star?Math.exp(-Math.pow((Jt-.5)/.012,2)):0,Ft=Math.max(Qt,gA*.7)*(1-iu(.2,.6,CA));if(Ft>.03){const Nt=Math.min(34,(Rt*5.5+5)*(1+Ft*.4));x.globalAlpha=Pr(jt*Ft*1.8,0,1),x.drawImage(Z[sA.tint],$A-Nt/2,At-Nt/2,Nt,Nt)}}}x.globalAlpha=1},xA=dA=>{if(iA=0,cA||!E||document.hidden||k.matches)return;const GA=Math.min(dA-O,50)/1e3;O=dA,rA+=GA;const HA=nA?7:1+6*Math.exp(-rA*3);J+=(HA-J)*(1-Math.exp(-GA*6)),VA+=GA*.09*J;const WA=1-Math.exp(-GA*5);D+=(U-D)*WA,tA+=(G-tA)*WA,RA&&rA-RA.time>1.5&&(RA=null),lA(),iA=requestAnimationFrame(xA)},OA=()=>{iA&&cancelAnimationFrame(iA),iA=0,!cA&&(k.matches&&(nA=!1,RA=null,D=tA=0),j.dataset.motion=k.matches?"reduced":E?document.hidden?"hidden":"running":"offscreen",lA(),E&&!document.hidden&&!k.matches&&(O=performance.now(),iA=requestAnimationFrame(xA)))},NA=()=>{w=o.clientWidth,$=o.clientHeight;const dA=Math.min(window.devicePixelRatio||1,2);j.width=Math.round(w*dA),j.height=Math.round($*dA),x.setTransform(dA,0,0,dA,0,0),OA()},wA=dA=>dA instanceof Element&&dA.closest("a, button, input, select, textarea, [role='button'], [contenteditable='true']"),SA=dA=>{if(dA.pointerType!=="mouse"||k.matches)return;const GA=o.getBoundingClientRect();U=Pr((dA.clientX-GA.left)/GA.width*2-1,-1,1),G=Pr((dA.clientY-GA.top)/GA.height*2-1,-1,1)},eA=(dA,GA)=>{const HA=o.getBoundingClientRect();RA={x:dA-HA.left,y:GA-HA.top,time:rA}},UA=dA=>{k.matches||wA(dA.target)||dA.pointerType==="mouse"&&dA.button!==0||(oA={x:dA.clientX,y:dA.clientY,pointerId:dA.pointerId},dA.pointerType==="mouse"&&(nA=!0,eA(dA.clientX,dA.clientY)))},it=dA=>{nA=!1,oA?.pointerId===dA.pointerId&&dA.pointerType!=="mouse"&&!k.matches&&Math.hypot(dA.clientX-oA.x,dA.clientY-oA.y)<8&&eA(dA.clientX,dA.clientY),oA=null},ft=()=>{U=G=0,nA=!1},C=()=>{nA=!1,oA=null},rt=()=>{document.hidden&&C(),OA()},hA=new ResizeObserver(NA);hA.observe(o);const lt=new IntersectionObserver(([dA])=>{E=dA.isIntersecting,OA()});return lt.observe(o),P.addEventListener("pointermove",SA,{passive:!0}),P.addEventListener("pointerdown",UA,{passive:!0}),P.addEventListener("pointerleave",ft),window.addEventListener("pointerup",it,{passive:!0}),window.addEventListener("pointercancel",C),window.addEventListener("blur",C),k.addEventListener("change",OA),document.addEventListener("visibilitychange",rt),NA(),()=>{cA=!0,cancelAnimationFrame(iA),hA.disconnect(),lt.disconnect(),P.removeEventListener("pointermove",SA),P.removeEventListener("pointerdown",UA),P.removeEventListener("pointerleave",ft),window.removeEventListener("pointerup",it),window.removeEventListener("pointercancel",C),window.removeEventListener("blur",C),k.removeEventListener("change",OA),document.removeEventListener("visibilitychange",rt),x.clearRect(0,0,w,$)}},[u,n,t,a,r,i]),V.jsx("div",{className:"novohope-glimmer","aria-hidden":"true","data-count":n,"data-size":t,"data-spread":a,"data-hollow":r,"data-size-variance":i,children:V.jsx("canvas",{ref:q})})}const gT="./assets/cfe21c1206c8.webp",ET="./assets/c83d5b9e2a26.webp",GT="./assets/a66e13c52db5.webp",fu={src:"./assets/3ba82c092062.mp4",poster:"./assets/0377cf8a6f0e.webp",width:1920,height:1080},Sf=[{src:gT,width:1448,height:1086,caption:{zh:"入户处 · 包装与尿垫同框",en:"Entryway · Packaging and pad together"},alt:{zh:"入户处的柯基、尿垫与鞋柜旁的 Doudou 实物包装",en:"A corgi and pet pad in an entryway, with the Doudou packaging beside a shoe cabinet"}},{src:ET,width:1448,height:1086,caption:{zh:"围栏休息区 · 日常铺垫",en:"Playpen · An everyday resting area"},alt:{zh:"围栏中的雪纳瑞，旁边有宠物窝、水碗与铺好的尿垫",en:"A schnauzer in a playpen with a pet bed, water bowl and laid-out pet pad"}},{src:GT,width:1448,height:1086,caption:{zh:"床边 · 生活场景",en:"Bedside · Everyday context"},alt:{zh:"金毛与铺设在床边地面上的尿垫",en:"A golden retriever beside a pet pad laid on the floor near a bed"}}];function BT({index:n,language:t,onChange:a,onClose:r}){const i=b.useRef(null),q=b.useId(),u=Sf[n],j=t==="zh",o=P=>a((n+P+Sf.length)%Sf.length);return b.useEffect(()=>{const P=document.activeElement,x=document.documentElement.style.overflow,k=i.current;return document.documentElement.style.overflow="hidden",k?.showModal(),()=>{k?.close(),document.documentElement.style.overflow=x,P?.isConnected&&P.focus({preventScroll:!0})}},[]),Jc.createPortal(V.jsx("dialog",{ref:i,className:"doudou-photo-viewer","aria-labelledby":q,onCancel:P=>{P.preventDefault(),r()},onClick:P=>{P.target===P.currentTarget&&r()},onKeyDown:P=>{P.key==="ArrowRight"&&(P.preventDefault(),o(1)),P.key==="ArrowLeft"&&(P.preventDefault(),o(-1))},children:V.jsxs("div",{className:"doudou-photo-viewer__shell",children:[V.jsxs("header",{children:[V.jsx("h2",{id:q,children:u.caption[t]}),V.jsxs("button",{type:"button",onClick:r,autoFocus:!0,children:[j?"关闭":"Close"," ×"]})]}),V.jsx("div",{className:"doudou-photo-viewer__image",children:V.jsx("img",{src:u.src,width:u.width,height:u.height,alt:u.alt[t]})}),V.jsxs("footer",{children:[V.jsx("button",{type:"button",onClick:()=>o(-1),children:j?"上一张":"Previous"}),V.jsxs("span",{role:"status",children:[n+1," / ",Sf.length]}),V.jsx("button",{type:"button",onClick:()=>o(1),children:j?"下一张":"Next"})]})]})}),document.body)}function QT({language:n}){const t=n==="zh",a=b.useRef(null),[r,i]=b.useState(!1),[q,u]=b.useState(!1),[j,o]=b.useState(!1),[P,x]=b.useState(null);b.useEffect(()=>{const v=a.current;if(!v)return;const H=()=>{document.hidden&&v.pause()},S=new IntersectionObserver(([s])=>{!s.isIntersecting&&document.fullscreenElement!==v&&v.pause()});return S.observe(v),document.addEventListener("visibilitychange",H),()=>{S.disconnect(),document.removeEventListener("visibilitychange",H),v.pause()}},[]);const k=async()=>{const v=a.current;if(v){u(!0),j&&(o(!1),v.load());try{await v.play()}catch(H){H instanceof DOMException&&H.name==="AbortError"||o(!0)}finally{u(!1)}}},l=v=>{a.current?.pause(),x(v)},I=v=>{const H=Sf[v];return V.jsxs("figure",{className:"doudou-real-photo",children:[V.jsxs("button",{type:"button",onClick:()=>l(v),"aria-label":`${t?"放大查看":"Enlarge "}${H.caption[n]}`,children:[V.jsx("img",{src:H.src,width:H.width,height:H.height,alt:H.alt[n],loading:"lazy",decoding:"async"}),V.jsxs("span",{"aria-hidden":"true",children:"+"})]}),V.jsx("figcaption",{children:H.caption[n]})]},H.src)};return V.jsxs(V.Fragment,{children:[V.jsxs("section",{id:"doudou-film",className:"doudou-film","aria-labelledby":"doudou-film-title",children:[V.jsxs("header",{className:"doudou-film__intro",children:[V.jsx("h2",{id:"doudou-film-title",children:t?"尿垫怎样吸水？":"Absorption in motion"}),V.jsx("p",{children:t?"短片从倒水对比开始，接着展示水在垫面的流向、尿垫的内部结构，以及吸水后按压垫面的过程。":"Pouring comparisons, surface flow, structure illustrations and pressing demonstrations extend the functional story told on the packaging."})]}),V.jsxs("figure",{children:[V.jsxs("div",{className:"doudou-film__player",children:[V.jsx("video",{ref:a,controls:!0,playsInline:!0,preload:"none",poster:fu.poster,width:fu.width,height:fu.height,src:fu.src,"aria-label":t?"Doudou 产品吸水演示视频":"Doudou pet pad absorption demonstration",onPlay:()=>{i(!0),u(!1),o(!1)},onError:()=>{u(!1),o(!0)},children:t?"浏览器不支持视频播放。":"Your browser does not support video playback."}),(!r||j)&&V.jsxs("button",{className:"doudou-film__play",type:"button",onClick:k,disabled:q,"aria-label":t?j?"重新加载产品视频":"播放产品视频":j?"Reload product video":"Play product video",children:[V.jsx("svg",{width:"20",height:"22",viewBox:"0 0 20 22","aria-hidden":"true",children:V.jsx("path",{fill:"currentColor",d:"M2 1 19 11 2 21Z"})}),V.jsx("span",{children:q?t?"正在载入…":"Loading…":j?t?"重新播放":"Try again":t?"播放产品视频":"Play product video"})]})]}),V.jsxs("figcaption",{children:[V.jsx("span",{children:t?"产品吸水演示 · 约 22 秒":"Product demonstration · 22 seconds"}),V.jsx("span",{children:t?"画面包含产品对照与结构示意。":"Includes product comparisons and structure illustrations."})]}),j&&V.jsx("p",{className:"doudou-film__error",role:"status",children:t?"视频暂时未能播放，请点击重试。":"The video could not be played. Select try again to reload it."})]})]}),V.jsxs("section",{id:"doudou-scenes",className:"doudou-real-scenes","aria-labelledby":"doudou-scenes-title",children:[V.jsxs("div",{className:"doudou-real-scenes__lead",children:[V.jsxs("header",{children:[V.jsx("h2",{id:"doudou-scenes-title",children:t?"尿垫在家里怎么铺？":"Everyday life with pets"}),V.jsx("p",{children:t?"鞋柜旁、围栏内、床边，三张场景图展示了尿垫和宠物窝、水碗等日用品的相对位置。":"From a playpen resting area to the bedside and entryway, these photographs show the product in everyday use."}),V.jsx("p",{className:"doudou-real-scenes__statement",children:t?"在入户处，包装袋和铺开的尿垫刚好同框。":"The packaging and product, together in a real home."})]}),I(0)]}),V.jsxs("div",{className:"doudou-real-scenes__pair",children:[I(1),I(2)]})]}),P!==null&&V.jsx(BT,{index:P,language:n,onChange:x,onClose:()=>x(null)})]})}const MT=b.lazy(()=>Promise.resolve().then(()=>R8)),FT=b.lazy(()=>Promise.resolve().then(()=>cb)),ZT=b.lazy(()=>Promise.resolve().then(()=>ub));function wT(){const{projectId:n}=z7(),t=zc.find(i=>i.id===n),{language:a}=Ma();if(!t)return V.jsx(oo,{to:"/works",replace:!0});const r=Ze[t.id];return t.id==="phytopaw"?V.jsx(KT,{project:t,language:a}):t.id==="tsailan-dim-sum"?V.jsx(b.Suspense,{fallback:V.jsx("div",{className:"page detail-page",role:"status",children:a==="zh"?"正在载入蔡澜项目…":"Loading Chua Lam…"}),children:V.jsx(FT,{project:t,language:a})}):t.id==="ai-campaign-production"?V.jsx(b.Suspense,{fallback:V.jsx("div",{className:"page detail-page",role:"status",children:a==="zh"?"正在载入 AI 商品视觉案例…":"Loading AI product visuals…"}),children:V.jsx(ZT,{language:a})}):V.jsxs("div",{className:`page detail-page${t.id==="novohope"?" novohope-case":t.id==="doudou"?" doudou-case":""}`,children:[V.jsxs(Lt,{className:"detail-back-link",to:"/works",children:[V.jsx("span",{"aria-hidden":"true",children:"←"}),V.jsx("span",{children:a==="zh"?"全部项目":"All projects"})]}),V.jsxs("section",{className:"project-hero",children:[V.jsxs("div",{className:"project-hero__heading",children:[t.id==="novohope"&&V.jsx(WT,{count:1e3,size:1.35,spread:1.15,hollow:.13,sizeVariance:.49}),t.id==="doudou"&&V.jsx(b.Suspense,{fallback:V.jsx("div",{className:"doudou-acid","aria-hidden":"true"}),children:V.jsx(MT,{})}),V.jsxs("div",{className:"project-hero__meta",children:[V.jsxs("span",{children:[DA.detail.project[a]," ",t.number]}),V.jsx("span",{children:t.overview.year})]}),V.jsx("h1",{children:t.title}),V.jsxs("div",{className:"project-hero__description",children:[V.jsx("p",{className:"hero-role",children:t.subtitle[a]}),V.jsx("p",{className:"project-lede",children:t.description[a]})]})]}),V.jsx(qx,{label:t.heroImage[a],tone:t.accent,className:"project-hero-image",src:r?.hero??r?.cover})]}),t.id==="novohope"&&V.jsxs("nav",{className:"case-sections","aria-label":a==="zh"?"案例章节":"Case study sections",children:[V.jsx("a",{href:"#novohope-outputs",children:a==="zh"?"包装与传播":"Packaging & campaign"}),V.jsx("a",{href:"#novohope-commerce",children:a==="zh"?"亚马逊主图":"Amazon image sets"})]}),t.id==="doudou"&&V.jsxs("nav",{className:"case-sections","aria-label":a==="zh"?"案例章节":"Case study sections",children:[V.jsx("a",{href:"#doudou-outputs",children:a==="zh"?"包装与功能":"Packaging & function"}),V.jsx("a",{href:"#doudou-film",children:a==="zh"?"产品视频":"Product video"}),V.jsx("a",{href:"#doudou-scenes",children:a==="zh"?"真实场景":"Real-life scenes"})]}),V.jsxs("section",{className:"detail-section overview-grid",children:[V.jsx("div",{className:"section-kicker",children:DA.detail.overview[a]}),V.jsxs("dl",{className:"overview-list",children:[V.jsxs("div",{children:[V.jsx("dt",{children:DA.detail.type[a]}),V.jsx("dd",{children:t.overview.type})]}),V.jsxs("div",{children:[V.jsx("dt",{children:DA.detail.time[a]}),V.jsx("dd",{children:t.overview.year})]}),V.jsxs("div",{children:[V.jsx("dt",{children:DA.detail.role[a]}),V.jsx("dd",{children:t.overview.role})]}),V.jsxs("div",{children:[V.jsx("dt",{children:DA.detail.keywords[a]}),V.jsx("dd",{children:t.overview.keywords.join(" / ")})]})]})]}),V.jsxs("section",{className:"detail-two-column",children:[V.jsxs("article",{children:[V.jsx("span",{className:"section-kicker",children:DA.detail.challenge[a]}),V.jsx("p",{children:t.challenge[a]})]}),V.jsxs("article",{children:[V.jsx("span",{className:"section-kicker",children:DA.detail.response[a]}),V.jsx("p",{children:t.response[a]})]})]}),V.jsxs("section",{className:"detail-section",children:[V.jsxs("div",{className:"section-heading-row",children:[V.jsx("span",{className:"section-kicker",children:DA.detail.visualSystem[a]})]}),V.jsx("div",{className:"system-grid",children:t.visualSystem.map((i,q)=>V.jsxs("div",{className:"system-card",children:[V.jsx("span",{children:String(q+1).padStart(2,"0")}),V.jsx("strong",{children:i[a]})]},i.en))})]}),V.jsxs("section",{className:"detail-section",children:[V.jsxs("div",{className:"section-heading-row",children:[V.jsx("span",{className:"section-kicker",children:DA.detail.outputs[a]})]}),V.jsx("div",{className:"output-grid",id:t.id==="novohope"?"novohope-outputs":t.id==="doudou"?"doudou-outputs":void 0,children:t.outputs.map((i,q)=>V.jsxs("article",{className:"output-card",children:[V.jsx(qx,{label:i.format[a],tone:t.accent,src:r?.outputs?.[q%(r.outputs.length||1)],width:r?.outputDimensions?.[q%(r.outputDimensions.length||1)]?.width,height:r?.outputDimensions?.[q%(r.outputDimensions.length||1)]?.height}),V.jsx("span",{children:String(q+1).padStart(2,"0")}),V.jsx("h3",{children:i.title[a]})]},i.title.en))})]}),t.id==="novohope"&&V.jsx(ux,{id:"novohope-commerce",brand:"NOVOHOPE",language:a,channels:rx,title:{zh:"七款口含膜的亚马逊主图",en:"Seven products. One clear language."},description:{zh:"我把外盒的主色和猫狗插画带进电商图组。从白底产品图翻到功能说明，仍能凭颜色认出同一款口含膜。",en:"From product shots to benefits and everyday use, the packaging colors, illustrations, and information hierarchy extend into complete e-commerce image sets."}}),t.id==="doudou"&&V.jsx(QT,{language:a}),V.jsxs("section",{className:"detail-two-column",children:[V.jsxs("article",{children:[V.jsx("span",{className:"section-kicker",children:DA.detail.context[a]}),V.jsx("p",{children:t.context[a]})]}),V.jsxs("article",{children:[V.jsx("span",{className:"section-kicker",children:DA.detail.reflection[a]}),V.jsx("p",{children:t.reflection[a]})]})]}),V.jsxs(Lt,{className:"detail-all-projects",to:"/works",children:[V.jsx("span",{children:a==="zh"?"浏览全部项目":"Explore all projects"}),V.jsx("span",{"aria-hidden":"true",children:"↗"})]})]})}const CT=zc.filter(n=>Ze[n.id]),DT=zc.filter(n=>!Ze[n.id]);function YT(){const{language:n}=Ma();return V.jsxs("div",{className:"page ed-page ed-works-page",children:[V.jsxs("section",{className:"ed-intro",children:[V.jsxs("div",{className:"ed-intro__top",children:[V.jsxs("p",{className:"eyebrow",children:["01 / ",DA.works.eyebrow[n]]}),V.jsx("span",{className:"ed-metadata",children:"2025 / 2026"})]}),V.jsx("h1",{className:"ed-page-title",children:DA.works.title[n]}),V.jsxs("div",{className:"ed-intro__bottom",children:[V.jsx("span",{className:"ed-metadata",children:n==="zh"?"品牌 / 包装 / 视觉系统":"Identity / Packaging / Visual systems"}),V.jsx("p",{children:DA.works.intro[n]})]})]}),V.jsx("section",{className:"ed-featured-list","aria-label":DA.works.title[n],children:CT.map((t,a)=>V.jsxs(Lt,{className:"ed-work",to:`/works/${t.id}`,children:[V.jsx("div",{className:"ed-work__image",children:V.jsx("img",{src:Ze[t.id].cover,alt:t.heroImage[n],loading:"eager",decoding:"async"})}),V.jsxs("div",{className:"ed-work__content",children:[V.jsxs("div",{className:"ed-work__meta",children:[V.jsxs("span",{children:[t.number," / ",n==="zh"?"精选项目":"Selected project"]}),V.jsx("span",{children:t.overview.year})]}),V.jsxs("div",{className:"ed-work__copy",children:[V.jsx("h2",{children:t.title}),V.jsx("p",{className:"ed-work__subtitle",children:t.subtitle[n]}),V.jsx("p",{className:"ed-work__description",children:t.description[n]})]}),V.jsxs("div",{className:"ed-work__bottom",children:[V.jsx("span",{className:"ed-work__discipline",children:t.tags.slice(0,2).join(" / ")}),V.jsx("span",{className:"ed-work__action",children:n==="zh"?"查看案例":"View case"})]})]})]},t.id))}),V.jsxs("section",{className:"ed-case-index",children:[V.jsxs("div",{className:"ed-section-label",children:[V.jsx("p",{className:"section-kicker",children:n==="zh"?"更多项目记录":"Further project notes"})]}),V.jsx("div",{className:"ed-case-index__list",children:DT.map(t=>V.jsxs(Lt,{className:"ed-case-row",to:`/works/${t.id}`,children:[V.jsx("span",{className:"ed-case-row__number",children:t.number}),V.jsxs("div",{children:[V.jsx("h2",{children:t.title}),V.jsx("p",{children:t.subtitle[n]})]}),V.jsx("span",{className:"ed-case-row__year",children:t.overview.year}),V.jsx("span",{className:"ed-case-row__action",children:n==="zh"?"阅读项目":"Read notes"})]},t.id))})]})]})}const hT="input, textarea, select, [contenteditable], [data-cursor=native]",LT="a, button, [role=button], [role=link], summary",Vx=(n,t)=>n+((t-n+540)%360+360)%360-180;function _T({color:n="#8f4bff"}){const t=b.useRef(null),a=b.useRef(null),r=b.useRef(null),i=b.useRef(null);return b.useEffect(()=>{const q=t.current,u=a.current,j=r.current;if(!q||!u||!j)return;const o=document.documentElement,P=window.matchMedia("(any-hover: hover) and (any-pointer: fine)"),x=window.matchMedia("(prefers-reduced-motion: reduce)"),k=new Set;let l=0,I,v=!1,H=!1,S=!1,s=!1,X=!1,y=0,z=0,K=0,M=0,m=0,L=0,F=0,Z=0,w=0;const $=()=>{!l&&H&&!v&&!document.hidden&&(l=requestAnimationFrame(rA))},iA=()=>{H=!1,S=!1,s=!1,K=0,q.dataset.visible="false",q.dataset.pressed="false",q.dataset.hover="false",q.dataset.angle="0",j.style.transform="none",o.removeAttribute("data-gyroscope-cursor"),cancelAnimationFrame(l),l=0,clearTimeout(I),k.forEach(G=>G.cancel()),k.clear(),i.current?.replaceChildren(),m=0,L=0,F=0,Z=0,w=0};function rA(G){if(l=0,!H||v||!q||!u||!j)return;const D=Math.min((G-M)/1e3||1/60,1/30);if(M=G,x.matches)m=0,F=0,Z=0;else{const oA=L-m;F+=(oA*260-F*22)*D,m+=F*D;const RA=G-K<70?Math.min(w/2,1)*.28:0;Z+=(RA-Z)*(1-Math.exp(-D*18))}const tA=x.matches?1:(s?1.12:1)*(S?.88:1);u.style.transform=`translate3d(${y}px, ${z}px, 0)`,j.style.transform=`rotate(${m}deg) rotate(45deg) scale(${(1+Z)*tA}, ${tA/Math.sqrt(1+Z)}) rotate(-45deg)`,q.dataset.angle=String(Math.round(m)),q.dataset.hover=String(s),q.dataset.pressed=String(S),!x.matches&&(Math.abs(L-m)>.03||Math.abs(F)>.1||Z>.001)&&$()}const VA=G=>{const D=G.target instanceof Element?G.target:null;if(G.pointerType!=="mouse"||!P.matches||X||document.hidden||D?.closest(`dialog[open], ${hT}`)){iA();return}if(!(G.buttons&1))S=!1;const tA=performance.now(),oA=G.clientX-y,RA=G.clientY-z;H&&K&&Math.hypot(oA,RA)>.5&&!x.matches&&(L=Vx(m,Math.atan2(RA,oA)*180/Math.PI+135),w=Math.hypot(oA,RA)/Math.max(tA-K,8)),y=G.clientX,z=G.clientY,K=tA,s=!!D?.closest(LT),H||(M=tA,u.style.transform=`translate3d(${y}px, ${z}px, 0)`),H=!0,q.dataset.visible="true",o.setAttribute("data-gyroscope-cursor",""),clearTimeout(I),x.matches||(I=setTimeout(()=>{L=Vx(m,0),$()},450)),$()},O=G=>{if(VA(G),!H||G.button!==0||(S=!0,$(),x.matches||!i.current))return;const D=document.createElement("span");D.className="gyro-cursor__ripple",D.style.left=`${y}px`,D.style.top=`${z}px`,i.current.append(D);const tA=D.animate([{transform:"translate(-50%, -50%) scale(.3)",opacity:.55},{transform:"translate(-50%, -50%) scale(1.7)",opacity:0}],{duration:430,easing:"cubic-bezier(.2,.7,.2,1)"});k.add(tA),tA.finished.catch(()=>{}).then(()=>{k.delete(tA),D.remove()})},E=()=>{S=!1,$()},cA=G=>{G.relatedTarget||iA()},nA=G=>{G.key==="Tab"&&iA()},J=()=>{document.hidden&&iA()},U=new MutationObserver(()=>{X=!!document.querySelector("dialog[open]"),X&&H&&iA()});return X=!!document.querySelector("dialog[open]"),U.observe(document.body,{childList:!0,subtree:!0,attributes:!0,attributeFilter:["open"]}),document.addEventListener("pointermove",VA,{passive:!0}),document.addEventListener("pointerdown",O,{passive:!0}),document.addEventListener("pointerup",E,{passive:!0}),document.addEventListener("pointerout",cA,{passive:!0}),document.addEventListener("pointercancel",iA,{passive:!0}),document.addEventListener("keydown",nA),document.addEventListener("visibilitychange",J),window.addEventListener("blur",iA),window.addEventListener("resize",iA),P.addEventListener("change",iA),x.addEventListener("change",iA),()=>{v=!0,iA(),U.disconnect(),document.removeEventListener("pointermove",VA),document.removeEventListener("pointerdown",O),document.removeEventListener("pointerup",E),document.removeEventListener("pointerout",cA),document.removeEventListener("pointercancel",iA),document.removeEventListener("keydown",nA),document.removeEventListener("visibilitychange",J),window.removeEventListener("blur",iA),window.removeEventListener("resize",iA),P.removeEventListener("change",iA),x.removeEventListener("change",iA)}},[]),V.jsxs("div",{ref:t,className:"gyro-cursor","data-visible":"false",style:{"--gyro-color":n},"aria-hidden":"true",children:[V.jsx("div",{ref:i,className:"gyro-cursor__ripples"}),V.jsx("div",{ref:a,className:"gyro-cursor__point",children:V.jsx("svg",{ref:r,className:"gyro-cursor__head",width:"24",height:"24",viewBox:"0 0 24 24",children:V.jsx("path",{id:"pointer-shape",d:"M3.039 4.277l3.904 13.563c.185 .837 .92 1.516 1.831 1.642l.17 .016a2.2 2.2 0 0 0 1.982 -1.006l.045 -.078l1.4 -2.072l4.05 4.05a2.067 2.067 0 0 0 2.924 0l1.047 -1.047c.388 -.388 .606 -.913 .606 -1.461l-.008 -.182a2.067 2.067 0 0 0 -.598 -1.28l-4.047 -4.048l2.103 -1.412c.726 -.385 1.18 -1.278 1.053 -2.189a2.2 2.2 0 0 0 -1.701 -1.845l-13.524 -3.89a1 1 0 0 0 -1.236 1.24z"})})})]})}const dx=1250,$T=2600,A8=600;function t8({children:n}){const{language:t}=Ma(),[a,r]=b.useState("loading"),i=b.useRef(null),q=b.useRef(null),u=b.useRef(null),j=b.useRef(null),o=b.useRef(()=>{}),P=b.useRef(!1),x=t==="zh";return b.useLayoutEffect(()=>{const k=document.documentElement,l=k.getAttribute("data-preloading"),I=window.matchMedia("(prefers-reduced-motion: reduce)");let v=0,H,S=!1,s=!1,X=!1,y=0,z=0;k.setAttribute("data-preloading","true");const K=()=>{l===null?k.removeAttribute("data-preloading"):k.setAttribute("data-preloading",l),document.removeEventListener("keydown",L),I.removeEventListener("change",F)},M=w=>{u.current&&(u.current.textContent=String(Math.floor(w)).padStart(2,"0")),j.current&&(j.current.style.transform=`scaleX(${w/100})`)},m=()=>{S||s||(s=!0,cancelAnimationFrame(v),M(100),P.current=!!i.current?.contains(document.activeElement),r("exiting"),H=setTimeout(()=>{S||(K(),r("complete"))},I.matches?0:A8))},L=w=>{w.key==="Escape"&&m()},F=()=>{I.matches&&m()};o.current=m,document.addEventListener("keydown",L),I.addEventListener("change",F);const Z=w=>{if(S||s)return;z||(z=w);const $=w-z,iA=I.matches?0:dx;if(X&&$>=iA||$>=$T){m();return}y=Math.max(y,Math.min(X?99:90,$/dx*100)),M(y),v=requestAnimationFrame(Z)};return M(0),v=requestAnimationFrame(()=>{if(S||s)return;const w=Array.from(document.images).filter(iA=>{const rA=iA.getBoundingClientRect();return iA.loading!=="lazy"&&rA.top<window.innerHeight&&rA.bottom>0}),$=[document.fonts.ready,...w.map(iA=>iA.decode().catch(()=>{}))];Promise.allSettled($).then(()=>{S||(X=!0)}),v=requestAnimationFrame(Z)}),()=>{S=!0,cancelAnimationFrame(v),clearTimeout(H),o.current=()=>{},K()}},[]),b.useLayoutEffect(()=>{a==="complete"&&P.current&&q.current?.querySelector("#main-content")?.focus({preventScroll:!0})},[a]),V.jsxs(V.Fragment,{children:[V.jsx("div",{ref:q,inert:a!=="complete","aria-busy":a!=="complete",children:n}),a==="complete"&&V.jsx(_T,{color:"#8f4bff"}),a!=="complete"&&V.jsxs("div",{ref:i,className:"site-preloader","data-phase":a,children:[V.jsxs("div",{className:"site-preloader__identity",children:[V.jsx("img",{className:"site-preloader__logo",src:lo,alt:"",width:"58",height:"58"}),V.jsxs("div",{className:"site-preloader__wordmark","aria-label":"Xiaoyi Chen",children:[V.jsx("span",{children:V.jsx("strong",{children:"Xiaoyi"})}),V.jsx("span",{children:"Chen"})]}),V.jsx("p",{children:x?"品牌视觉设计":"Brand design"})]}),V.jsxs("div",{className:"site-preloader__bottom",children:[V.jsxs("div",{className:"site-preloader__meta",children:[V.jsx("p",{role:"status",children:x?"正在准备作品集":"Preparing the portfolio"}),V.jsxs("span",{className:"site-preloader__count","aria-hidden":"true",children:[V.jsx("span",{ref:u,children:"00"}),V.jsx("small",{children:"%"})]})]}),V.jsx("div",{className:"site-preloader__track","aria-hidden":"true",children:V.jsx("span",{ref:j})}),V.jsxs("button",{className:"site-preloader__skip",type:"button",onClick:()=>o.current(),children:[x?"跳过开屏":"Skip intro",V.jsx("span",{"aria-hidden":"true",children:"↗"})]})]})]})]})}function e8(){return V.jsx(t8,{children:V.jsx(D7,{children:V.jsxs(Un,{element:V.jsx(H6,{}),children:[V.jsx(Un,{index:!0,element:V.jsx(OT,{})}),V.jsx(Un,{path:"works",element:V.jsx(YT,{})}),V.jsx(Un,{path:"works/:projectId",element:V.jsx(wT,{})}),V.jsx(Un,{path:"profile",element:V.jsx(yT,{})}),V.jsx(Un,{path:"archive",element:V.jsx(oT,{})}),V.jsx(Un,{path:"contact",element:V.jsx(xT,{})}),V.jsx(Un,{path:"*",element:V.jsx(oo,{to:"/",replace:!0})})]})})})}F3.createRoot(document.getElementById("root")).render(V.jsx(b.StrictMode,{children:V.jsx(J0,{children:V.jsx(l0,{children:V.jsx(e8,{})})})}));const qu=8,ox={low:150,medium:210,high:280},Tf=[-42,-76,84,94],Px=2400,qc=3,a8=2.6,n8=19,In=[0,-3],r8={press:1,lift:-1,none:0},xx={split:[[7,4.2,-4,4,4],[-8,3.6,3,4,4]],backlit:[[6,1.6,-15,5,3],[-7,1.4,-13,5,3]],overhead:[[3,7.5,-4,3,3],[-3,7,-1,3,3]]},c8=Math.PI/180,kx=`
+// Procedural 3D Celestial Sanctuary (Three.js) — dual-theme (Obsidian Dark / Warm Alabaster Light)
+// Features: astrolabe blueprint intro -> architectural growth -> shattered rose window + volumetric god rays
+//           -> smooth camera pan for stage 2 Bento + drag-to-orbit + clickable sanctuary core.
+function mountAtriumScene(canvas, opts) {
+  const T = window.THREE
+  if (!T || !canvas) return null
+
+  let renderer
+  try {
+    renderer = new T.WebGLRenderer({
+      canvas,
+      alpha: false,
+      antialias: true,
+      powerPreference: 'high-performance',
+    })
+  } catch {
+    return null
+  }
+
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75))
+  renderer.toneMapping = T.ACESFilmicToneMapping
+  renderer.toneMappingExposure = 1.12
+  renderer.outputColorSpace = T.SRGBColorSpace
+
+  const scene = new T.Scene()
+  const fog = new T.FogExp2(0x0b0d12, 0.035)
+  scene.fog = fog
+  scene.background = new T.Color(0x08090c)
+
+  const camera = new T.PerspectiveCamera(42, 16 / 9, 0.2, 85)
+  camera.position.set(0.15, 4.15, 13.4)
+
+  const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x))
+  const smooth = (a, b, x) => {
+    const v = clamp((x - a) / (b - a))
+    return v * v * (3 - 2 * v)
+  }
+  const easeOut = x => 1 - Math.pow(1 - clamp(x), 3)
+  const sr = seed => {
+    const x = Math.sin(seed * 127.1 + 311.7) * 43758.5453
+    return x - Math.floor(x)
+  }
+
+  // Dual theme definitions (interpolated smoothly on theme toggle)
+  const DARK = {
+    bg: new T.Color('#08090d'),
+    fog: new T.Color('#0b0d13'),
+    fogDensity: 0.036,
+    exposure: 1.18,
+    stone: new T.Color('#272b35'),
+    stoneEmissive: new T.Color('#0a0c12'),
+    arch: new T.Color('#20232c'),
+    floor: new T.Color('#0d0f15'),
+    floorRough: 0.17,
+    floorMetal: 0.62,
+    astrolabe: new T.Color('#d2b078'),
+    astrolabeOp: 0.36,
+    accent: new T.Color('#d9b474'),
+    core: new T.Color('#2c303d'),
+    coreEmissive: new T.Color('#6a502c'),
+    roseCore: new T.Color('#f7f8ff'),
+    roseOuter: new T.Color('#b6c2dc'),
+    roseFrame: new T.Color('#1c1f28'),
+    rayColor: new T.Color('#e6ecf8'),
+    rayTint: new T.Color('#e8caa0'),
+    rayOp: 0.24,
+    dustColor: new T.Color('#f4e2c2'),
+    dustOp: 0.82,
+    keyInt: 3.1,
+    keyCol: new T.Color('#eef3ff'),
+    rimInt: 1.35,
+    rimCol: new T.Color('#9fb2d4'),
+    candleInt: 2.4,
+    candleCol: new T.Color('#f4ba6a'),
+    hemiSky: new T.Color('#c8d4eb'),
+    hemiGnd: new T.Color('#12141b'),
+    hemiInt: 0.48,
+    poolCol: new T.Color('#d9e4ff'),
+    poolOp: 0.26,
+  }
+  const LIGHT = {
+    bg: new T.Color('#f2eee6'),
+    fog: new T.Color('#ece6da'),
+    fogDensity: 0.027,
+    exposure: 1.04,
+    stone: new T.Color('#e4dcd0'),
+    stoneEmissive: new T.Color('#2c241b'),
+    arch: new T.Color('#d8cfc0'),
+    floor: new T.Color('#e8e1d4'),
+    floorRough: 0.28,
+    floorMetal: 0.14,
+    astrolabe: new T.Color('#9f623c'),
+    astrolabeOp: 0.34,
+    accent: new T.Color('#b96d38'),
+    core: new T.Color('#d7cbb8'),
+    coreEmissive: new T.Color('#7a4e26'),
+    roseCore: new T.Color('#fffdf6'),
+    roseOuter: new T.Color('#f3c987'),
+    roseFrame: new T.Color('#cfc3b0'),
+    rayColor: new T.Color('#f4be6a'),
+    rayTint: new T.Color('#ffe8bc'),
+    rayOp: 0.30,
+    dustColor: new T.Color('#b86832'),
+    dustOp: 0.56,
+    keyInt: 2.55,
+    keyCol: new T.Color('#fff3dc'),
+    rimInt: 1.1,
+    rimCol: new T.Color('#f3c794'),
+    candleInt: 1.45,
+    candleCol: new T.Color('#e89948'),
+    hemiSky: new T.Color('#fffaf0'),
+    hemiGnd: new T.Color('#cbbda9'),
+    hemiInt: 1.15,
+    poolCol: new T.Color('#f4c882'),
+    poolOp: 0.24,
+  }
+
+  let isDark = document.documentElement.dataset.theme === 'dark'
+  let themeMix = isDark ? 1 : 0 // 1 = dark, 0 = light
+
+  // Lighting
+  const hemi = new T.HemisphereLight(0xc8d4eb, 0x12141b, 0.5)
+  scene.add(hemi)
+
+  const keyLight = new T.DirectionalLight(0xeef3ff, 3.0)
+  keyLight.position.set(3.2, 9.5, -10.5)
+  scene.add(keyLight)
+
+  const rimLight = new T.DirectionalLight(0x9fb2d4, 1.3)
+  rimLight.position.set(-9.5, 5.5, 6.0)
+  scene.add(rimLight)
+
+  const candleLight = new T.PointLight(0xf4ba6a, 2.2, 16, 1.6)
+  candleLight.position.set(0, 2.2, 0.6)
+  scene.add(candleLight)
+
+  // Shared materials
+  const stoneMat = new T.MeshStandardMaterial({
+    color: 0x272b35,
+    roughness: 0.78,
+    metalness: 0.14,
+    emissive: 0x0a0c12,
+    emissiveIntensity: 0.16,
+  })
+  const archMat = new T.MeshStandardMaterial({
+    color: 0x20232c,
+    roughness: 0.82,
+    metalness: 0.12,
+    emissive: 0x090b10,
+    emissiveIntensity: 0.14,
+  })
+  const floorMat = new T.MeshStandardMaterial({
+    color: 0x0d0f15,
+    roughness: 0.18,
+    metalness: 0.6,
+  })
+  const accentMat = new T.MeshStandardMaterial({
+    color: 0xd9b474,
+    roughness: 0.28,
+    metalness: 0.78,
+    emissive: 0x7c5c2a,
+    emissiveIntensity: 0.45,
+  })
+  const coreMat = new T.MeshStandardMaterial({
+    color: 0x191c24,
+    roughness: 0.18,
+    metalness: 0.85,
+    emissive: 0x3e3222,
+    emissiveIntensity: 0.35,
+  })
+  const roseFrameMat = new T.MeshStandardMaterial({
+    color: 0x1c1f28,
+    roughness: 0.65,
+    metalness: 0.25,
+  })
+
+  const sanctuary = new T.Group()
+  scene.add(sanctuary)
+
+  // 1. Glossy floor + reflective rose-window light pool
+  const floor = new T.Mesh(new T.CircleGeometry(36, 72), floorMat)
+  floor.rotation.x = -Math.PI / 2
+  floor.position.y = 0
+  sanctuary.add(floor)
+
+  const poolUniforms = {
+    uColor: { value: new T.Color('#d9e4ff') },
+    uOpacity: { value: 0.0 },
+    uTime: { value: 0 },
+    uPulse: { value: 0 },
+  }
+  const poolMat = new T.ShaderMaterial({
+    transparent: true,
+    depthWrite: false,
+    uniforms: poolUniforms,
+    vertexShader: `
+      varying vec2 vUv;
+      void main() {
+        vUv = uv;
+        gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+      }
+    `,
+    fragmentShader: `
+      varying vec2 vUv;
+      uniform vec3 uColor;
+      uniform float uOpacity, uTime, uPulse;
+      void main() {
+        vec2 p = vUv * 2.0 - 1.0;
+        float r = length(p * vec2(1.0, 0.72));
+        float angle = atan(p.y, p.x);
+        float petals = 0.5 + 0.5 * cos(angle * 12.0);
+        float ring1 = smoothstep(0.06, 0.0, abs(r - 0.36));
+        float ring2 = smoothstep(0.08, 0.0, abs(r - 0.62)) * (0.55 + 0.45 * petals);
+        float glow = exp(-r * r * 3.1) * (0.72 + 0.28 * petals);
+        float shimmer = 0.92 + 0.08 * sin(uTime * 1.3 + r * 6.0);
+        float alpha = (glow * 0.75 + ring1 * 0.28 + ring2 * 0.22) * uOpacity * shimmer * (1.0 + uPulse * 0.55);
+        gl_FragColor = vec4(uColor, clamp(alpha, 0.0, 0.85));
+      }
+    `,
+  })
+  const pool = new T.Mesh(new T.PlaneGeometry(14, 18), poolMat)
+  pool.rotation.x = -Math.PI / 2
+  pool.position.set(0.4, 0.015, 1.2)
+  sanctuary.add(pool)
+
+  // 2. Celestial Astrolabe Blueprint Floor Lines (single LineSegments draw call)
+  const astroPts = []
+  const ringRadii = [2.65, 3.65, 4.75, 5.95, 7.3, 8.9, 10.7, 13.0]
+  ringRadii.forEach((rad, ri) => {
+    const segs = ri < 3 ? 72 : 96
+    for (let i = 0; i < segs; i++) {
+      const a0 = (i / segs) * Math.PI * 2
+      const a1 = ((i + 1) / segs) * Math.PI * 2
+      astroPts.push(Math.cos(a0) * rad, 0.02, Math.sin(a0) * rad)
+      astroPts.push(Math.cos(a1) * rad, 0.02, Math.sin(a1) * rad)
+    }
+  })
+  // 24 radial meridian lines
+  for (let i = 0; i < 24; i++) {
+    const a = (i / 24) * Math.PI * 2
+    const r0 = i % 2 === 0 ? 2.65 : 4.75
+    const r1 = i % 3 === 0 ? 13.0 : 8.9
+    astroPts.push(Math.cos(a) * r0, 0.02, Math.sin(a) * r0)
+    astroPts.push(Math.cos(a) * r1, 0.02, Math.sin(a) * r1)
+  }
+  // Fine degree ticks on rings 4.75 and 8.9
+  for (const [r, count, len] of [[4.75, 72, 0.16], [8.9, 120, 0.22]]) {
+    for (let i = 0; i < count; i++) {
+      const a = (i / count) * Math.PI * 2
+      const l = i % 6 === 0 ? len * 1.9 : len
+      astroPts.push(Math.cos(a) * (r - l * 0.5), 0.022, Math.sin(a) * (r - l * 0.5))
+      astroPts.push(Math.cos(a) * (r + l * 0.5), 0.022, Math.sin(a) * (r + l * 0.5))
+    }
+  }
+  const astroGeo = new T.BufferGeometry()
+  astroGeo.setAttribute('position', new T.Float32BufferAttribute(astroPts, 3))
+  const astroMat = new T.LineBasicMaterial({
+    color: 0xd2b078,
+    transparent: true,
+    opacity: 0,
+  })
+  const astrolabe = new T.LineSegments(astroGeo, astroMat)
+  sanctuary.add(astrolabe)
+
+  // 3. 5-Stepped Concentric Central Dais (staggered growth)
+  const daisSteps = []
+  for (let i = 0; i < 5; i++) {
+    const r = 4.35 - i * 0.42
+    const h = 0.21
+    const mesh = new T.Mesh(new T.CylinderGeometry(r - 0.04, r, h, 48), stoneMat)
+    const targetY = 0.105 + i * h
+    mesh.position.y = targetY
+    sanctuary.add(mesh)
+    daisSteps.push({ mesh, targetY, delay: 0.45 + i * 0.12 })
+  }
+  const daisTrim = new T.Mesh(new T.TorusGeometry(2.62, 0.022, 12, 64), accentMat)
+  daisTrim.rotation.x = Math.PI / 2
+  daisTrim.position.y = 1.07
+  sanctuary.add(daisTrim)
+
+  // 4. Fluted Classical / Gothic Columns + Pointed Arches
+  function makeFlutedShaftGeo(radius, height) {
+    const geo = new T.CylinderGeometry(radius * 0.91, radius, height, 28, 1)
+    const pos = geo.attributes.position
+    for (let i = 0; i < pos.count; i++) {
+      const x = pos.getX(i), z = pos.getZ(i)
+      const r = Math.hypot(x, z)
+      if (r > 0.01) {
+        const ang = Math.atan2(z, x)
+        const flute = 1 - 0.055 * Math.pow(Math.abs(Math.sin(ang * 7)), 1.6)
+        pos.setX(i, x * flute)
+        pos.setZ(i, z * flute)
+      }
+    }
+    geo.computeVertexNormals()
+    return geo
+  }
+
+  const colShaftGeo = makeFlutedShaftGeo(0.36, 7.6)
+  const colBaseGeo = new T.CylinderGeometry(0.47, 0.56, 0.52, 16)
+  const colPlinthGeo = new T.BoxGeometry(1.18, 0.28, 1.18)
+  const colCapGeo = new T.CylinderGeometry(0.56, 0.36, 0.46, 16)
+  const colRingGeo = new T.TorusGeometry(0.41, 0.045, 10, 24)
+
+  const columns = []
+  function addColumn(x, z, scaleH, delay) {
+    const g = new T.Group()
+    g.position.set(x, 0, z)
+    const plinth = new T.Mesh(colPlinthGeo, stoneMat)
+    plinth.position.y = 0.14
+    const base = new T.Mesh(colBaseGeo, stoneMat)
+    base.position.y = 0.52
+    const shaft = new T.Mesh(colShaftGeo, stoneMat)
+    shaft.scale.y = scaleH
+    shaft.position.y = 0.78 + 3.8 * scaleH
+    const cap = new T.Mesh(colCapGeo, stoneMat)
+    cap.position.y = 0.78 + 7.6 * scaleH + 0.22
+    const ring = new T.Mesh(colRingGeo, accentMat)
+    ring.rotation.x = Math.PI / 2
+    ring.position.y = 0.78 + 7.6 * scaleH - 0.04
+    g.add(plinth, base, shaft, cap, ring)
+    sanctuary.add(g)
+    columns.push({ group: g, delay, topY: 0.78 + 7.6 * scaleH + 0.3 })
+    return { x, z, topY: 0.78 + 7.6 * scaleH + 0.3 }
+  }
+
+  // True semicircular apse colonnade (10 columns wrapping behind & sides ONLY — never blocking camera)
+  const apseCols = []
+  const colCount = 10
+  for (let i = 0; i < colCount; i++) {
+    const frac = i / (colCount - 1)
+    const ang = -Math.PI * 0.56 + frac * Math.PI * 1.12 // rear semicircle (-101° .. +101°)
+    const rad = 7.95
+    const x = Math.sin(ang) * rad
+    const z = -Math.cos(ang) * rad - 0.8
+    apseCols.push(addColumn(x, z, 1.0, 0.75 + Math.abs(frac - 0.5) * 0.85))
+  }
+  // 2 outer wide framing columns (kept far left/right so they never cross the Bento or camera center)
+  addColumn(-8.6, 3.2, 1.15, 1.25)
+  addColumn(9.4, 3.2, 1.15, 1.35)
+
+  // Pointed Gothic Arches connecting adjacent apse columns
+  const arches = []
+  for (let i = 0; i < apseCols.length - 1; i++) {
+    const a = apseCols[i], b = apseCols[i + 1]
+    const mx = (a.x + b.x) * 0.5
+    const mz = (a.z + b.z) * 0.5
+    const peakY = a.topY + 2.05
+    const leftCurve = new T.QuadraticBezierCurve3(
+      new T.Vector3(a.x, a.topY, a.z),
+      new T.Vector3(a.x * 0.72 + mx * 0.28, a.topY + 1.55, a.z * 0.72 + mz * 0.28),
+      new T.Vector3(mx, peakY, mz)
+    )
+    const rightCurve = new T.QuadraticBezierCurve3(
+      new T.Vector3(b.x, b.topY, b.z),
+      new T.Vector3(b.x * 0.72 + mx * 0.28, b.topY + 1.55, b.z * 0.72 + mz * 0.28),
+      new T.Vector3(mx, peakY, mz)
+    )
+    const g = new T.Group()
+    g.add(
+      new T.Mesh(new T.TubeGeometry(leftCurve, 14, 0.17, 8, false), archMat),
+      new T.Mesh(new T.TubeGeometry(rightCurve, 14, 0.17, 8, false), archMat)
+    )
+    sanctuary.add(g)
+    arches.push({ group: g, delay: 1.35 + i * 0.08 })
+  }
+
+  // 5. Perimeter Glowing Candle Pedestals
+  const candles = []
+  const candleStemGeo = new T.CylinderGeometry(0.06, 0.11, 1.05, 10)
+  const flameGeo = new T.ConeGeometry(0.065, 0.24, 8)
+  const flameMat = new T.MeshBasicMaterial({ color: 0xffe4a8 })
+  const haloCanvas = document.createElement('canvas')
+  haloCanvas.width = haloCanvas.height = 64
+  const hctx = haloCanvas.getContext('2d')
+  const hgrad = hctx.createRadialGradient(32, 32, 0, 32, 32, 32)
+  hgrad.addColorStop(0, 'rgba(255,236,190,0.95)')
+  hgrad.addColorStop(0.35, 'rgba(232,182,102,0.45)')
+  hgrad.addColorStop(1, 'rgba(232,182,102,0)')
+  hctx.fillStyle = hgrad
+  hctx.fillRect(0, 0, 64, 64)
+  const haloTex = new T.CanvasTexture(haloCanvas)
+  const haloMat = new T.SpriteMaterial({
+    map: haloTex,
+    transparent: true,
+    opacity: 0.75,
+    blending: T.AdditiveBlending,
+    depthWrite: false,
+  })
+
+  for (let i = 0; i < 10; i++) {
+    const a = (i / 10) * Math.PI * 2 + 0.22
+    const r = 4.9
+    const g = new T.Group()
+    g.position.set(Math.cos(a) * r, 0, Math.sin(a) * r)
+    const stem = new T.Mesh(candleStemGeo, stoneMat)
+    stem.position.y = 0.52
+    const flame = new T.Mesh(flameGeo, flameMat)
+    flame.position.y = 1.18
+    const halo = new T.Sprite(haloMat)
+    halo.position.y = 1.2
+    halo.scale.set(0.65, 0.65, 1)
+    g.add(stem, flame, halo)
+    sanctuary.add(g)
+    candles.push({ group: g, flame, halo, seed: i * 1.7 + 0.4, delay: 1.5 + i * 0.06 })
+  }
+
+  // 6. Central Sculpted Monolith + Two Counter-Rotating Armillary Rings (clickable!)
+  const coreGroup = new T.Group()
+  coreGroup.position.set(0, 2.38, 0)
+  sanctuary.add(coreGroup)
+
+  const monoGeo = new T.OctahedronGeometry(0.62, 1)
+  const mPos = monoGeo.attributes.position
+  for (let i = 0; i < mPos.count; i++) {
+    const x = mPos.getX(i), y = mPos.getY(i), z = mPos.getZ(i)
+    const twist = y * 0.85
+    const nx = x * Math.cos(twist) - z * Math.sin(twist)
+    const nz = x * Math.sin(twist) + z * Math.cos(twist)
+    mPos.setXYZ(i, nx * 0.56, y * 1.95, nz * 0.56)
+  }
+  monoGeo.computeVertexNormals()
+  const monolith = new T.Mesh(monoGeo, coreMat)
+  coreGroup.add(monolith)
+
+  const armRing1 = new T.Mesh(new T.TorusGeometry(1.18, 0.022, 12, 64), accentMat)
+  armRing1.rotation.set(0.45, 0.2, 0.6)
+  const armRing2 = new T.Mesh(new T.TorusGeometry(1.42, 0.016, 12, 64), accentMat)
+  armRing2.rotation.set(-0.55, 0.8, -0.35)
+  coreGroup.add(armRing1, armRing2)
+
+  // Invisible hit sphere for easy click interaction on central core
+  const coreHit = new T.Mesh(
+    new T.SphereGeometry(1.55, 12, 12),
+    new T.MeshBasicMaterial({ visible: false })
+  )
+  coreGroup.add(coreHit)
+
+  // 7. Luminous 12-Petal Gothic Rose Window + Pre-Fractured Shatter Shards (framed cleanly below floating header)
+  const roseGroup = new T.Group()
+  roseGroup.position.set(1.35, 6.25, -8.55)
+  roseGroup.scale.setScalar(0.88)
+  roseGroup.rotation.set(0.06, -0.14, 0)
+  sanctuary.add(roseGroup)
+
+  const roseUniforms = {
+    uCore: { value: new T.Color('#f7f8ff') },
+    uOuter: { value: new T.Color('#b6c2dc') },
+    uReveal: { value: 0 },
+    uShatter: { value: 0 },
+    uTime: { value: 0 },
+    uPulse: { value: 0 },
+  }
+  const roseGlassMat = new T.ShaderMaterial({
+    transparent: true,
+    depthWrite: false,
+    side: T.DoubleSide,
+    uniforms: roseUniforms,
+    vertexShader: `
+      varying vec2 vUv;
+      void main() {
+        vUv = uv;
+        gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+      }
+    `,
+    fragmentShader: `
+      varying vec2 vUv;
+      uniform vec3 uCore, uOuter;
+      uniform float uReveal, uShatter, uTime, uPulse;
+      void main() {
+        vec2 p = vUv * 2.0 - 1.0;
+        float r = length(p);
+        if (r > 1.0) discard;
+        float a = atan(p.y, p.x);
+
+        // Fracture cutout in upper-right quadrant (angle 0.08 .. 1.32 rad) as shatter progresses
+        float inBreak = smoothstep(0.06, 0.14, a) * (1.0 - smoothstep(1.24, 1.36, a)) * smoothstep(0.32, 0.44, r);
+        float cut = inBreak * smoothstep(0.05, 0.55, uShatter);
+
+        // Gothic 12-petal rose tracery pattern
+        float spokes = smoothstep(0.032, 0.012, abs(sin(a * 6.0)) * r);
+        float petals = smoothstep(0.045, 0.015, abs(r - (0.62 + 0.14 * abs(cos(a * 6.0)))));
+        float innerRing = smoothstep(0.025, 0.008, abs(r - 0.28));
+        float midRing = smoothstep(0.024, 0.008, abs(r - 0.54));
+        float outerRing = smoothstep(0.038, 0.012, abs(r - 0.94));
+        float tracery = clamp(spokes + petals + innerRing + midRing + outerRing, 0.0, 1.0);
+
+        float radialGlow = mix(1.0, 0.42, smoothstep(0.08, 0.96, r));
+        float pulse = 1.0 + 0.05 * sin(uTime * 1.4) + uPulse * 0.35;
+        vec3 col = mix(uOuter, uCore, radialGlow) * pulse;
+        // Dark crisp tracery ribs over luminous glass
+        col = mix(col, col * 0.26, tracery * 0.78);
+
+        float alpha = (1.0 - cut * 0.88) * smoothstep(1.0, 0.92, r) * uReveal;
+        gl_FragColor = vec4(col, clamp(alpha, 0.0, 1.0));
+      }
+    `,
+  })
+  const roseDisc = new T.Mesh(new T.PlaneGeometry(6.3, 6.3), roseGlassMat)
+  roseGroup.add(roseDisc)
+
+  // Intact gothic stone rim (arc omitting upper-right breach when shattered)
+  const intactArc = new T.Mesh(new T.TorusGeometry(3.05, 0.14, 12, 64, Math.PI * 1.62), roseFrameMat)
+  intactArc.rotation.z = 1.32
+  roseGroup.add(intactArc)
+
+  // Pre-fractured 3D shards drifting out of the upper-right rose quadrant
+  const shards = []
+  const shardGeo1 = new T.BoxGeometry(0.44, 0.32, 0.14)
+  const shardGeo2 = new T.TetrahedronGeometry(0.28, 0)
+  for (let i = 0; i < 20; i++) {
+    const a = 0.08 + sr(i * 3.1) * 1.24
+    const rad = 1.15 + sr(i * 5.7) * 1.95
+    const sx = Math.cos(a) * rad
+    const sy = Math.sin(a) * rad
+    const isGlass = i % 3 === 0
+    const mat = isGlass
+      ? new T.MeshBasicMaterial({ color: 0xeff2fa, transparent: true, opacity: 0.78 })
+      : roseFrameMat
+    const mesh = new T.Mesh(i % 2 === 0 ? shardGeo1 : shardGeo2, mat)
+    const sc = 0.55 + sr(i * 9.3) * 1.1
+    mesh.scale.set(sc, sc * (0.7 + sr(i * 4.2) * 0.6), sc * 0.7)
+    mesh.position.set(sx, sy, 0.08)
+    roseGroup.add(mesh)
+    shards.push({
+      mesh,
+      isGlass,
+      ox: sx,
+      oy: sy,
+      vx: Math.cos(a) * (1.2 + sr(i * 7.1) * 2.6) + 0.65,
+      vy: Math.sin(a) * (0.9 + sr(i * 11.3) * 2.1) + 0.35,
+      vz: 0.4 + sr(i * 13.7) * 2.8,
+      rx: (sr(i * 2.3) - 0.5) * 2.2,
+      ry: (sr(i * 6.9) - 0.5) * 2.2,
+      rz: (sr(i * 8.1) - 0.5) * 2.2,
+      seed: i * 1.9,
+    })
+  }
+
+  // 8. Volumetric God Rays (custom soft Fresnel + vertical fade + dust shimmer shader)
+  const rayUniforms = {
+    uColor: { value: new T.Color('#e6ecf8') },
+    uTint: { value: new T.Color('#e8caa0') },
+    uOpacity: { value: 0 },
+    uTime: { value: 0 },
+    uPulse: { value: 0 },
+  }
+  const rayMat = new T.ShaderMaterial({
+    transparent: true,
+    depthWrite: false,
+    side: T.DoubleSide,
+    blending: T.NormalBlending,
+    uniforms: rayUniforms,
+    vertexShader: `
+      varying vec2 vUv;
+      void main() {
+        vUv = uv;
+        gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+      }
+    `,
+    fragmentShader: `
+      varying vec2 vUv;
+      uniform vec3 uColor, uTint;
+      uniform float uOpacity, uTime, uPulse;
+      void main() {
+        float across = abs(vUv.x - 0.5) * 2.0;
+        float core = exp(-across * across * 3.8);
+        float topFade = smoothstep(1.0, 0.76, vUv.y);
+        float botFade = smoothstep(0.0, 0.34, vUv.y);
+        float streak = 0.78 + 0.22 * sin(vUv.x * 26.0 + uTime * 0.45) * sin(vUv.x * 13.0 - uTime * 0.25);
+        vec3 col = mix(uTint, uColor, smoothstep(0.15, 0.85, vUv.y));
+        float alpha = core * topFade * botFade * streak * uOpacity * (1.0 + uPulse * 0.4);
+        gl_FragColor = vec4(col, clamp(alpha, 0.0, 0.65));
+      }
+    `,
+  })
+
+  const rayGroup = new T.Group()
+  sanctuary.add(rayGroup)
+  const raySpecs = [
+    { x: 0.4, y: 4.3, z: -4.2, w: 4.6, h: 12.2, rz: -0.34, rx: 0.32, ry: -0.18 },
+    { x: 1.5, y: 4.5, z: -4.5, w: 3.4, h: 11.8, rz: -0.22, rx: 0.28, ry: 0.14 },
+    { x: -0.7, y: 3.9, z: -3.7, w: 3.8, h: 12.6, rz: -0.45, rx: 0.36, ry: -0.05 },
+    { x: 2.4, y: 4.9, z: -5.1, w: 2.8, h: 11.2, rz: -0.12, rx: 0.24, ry: 0.26 },
+    { x: 0.9, y: 4.2, z: -3.2, w: 5.4, h: 12.4, rz: -0.30, rx: 0.35, ry: 0.04 },
+  ]
+  raySpecs.forEach(s => {
+    const m = new T.Mesh(new T.PlaneGeometry(s.w, s.h), rayMat)
+    m.position.set(s.x, s.y, s.z)
+    m.rotation.set(s.rx, s.ry, s.rz)
+    rayGroup.add(m)
+  })
+
+  // 9. Atmospheric Floating Dust Motes
+  const dustCount = 220
+  const dustPos = new Float32Array(dustCount * 3)
+  const dustSeed = new Float32Array(dustCount)
+  for (let i = 0; i < dustCount; i++) {
+    dustPos[i * 3] = (sr(i * 1.3) - 0.5) * 16
+    dustPos[i * 3 + 1] = 0.4 + sr(i * 2.7) * 9.5
+    dustPos[i * 3 + 2] = -7.5 + sr(i * 4.1) * 14.5
+    dustSeed[i] = sr(i * 7.9) * Math.PI * 2
+  }
+  const dustGeo = new T.BufferGeometry()
+  dustGeo.setAttribute('position', new T.BufferAttribute(dustPos, 3))
+  dustGeo.setAttribute('aSeed', new T.BufferAttribute(dustSeed, 1))
+  const dustUniforms = {
+    uColor: { value: new T.Color('#f4e2c2') },
+    uOpacity: { value: 0 },
+    uTime: { value: 0 },
+    uRatio: { value: renderer.getPixelRatio() },
+  }
+  const dustMat = new T.ShaderMaterial({
+    transparent: true,
+    depthWrite: false,
+    uniforms: dustUniforms,
+    vertexShader: `
+      attribute float aSeed;
+      uniform float uTime, uRatio;
+      varying float vTwinkle;
+      void main() {
+        vec3 p = position;
+        p.y = mod(p.y + uTime * 0.14 + aSeed, 10.0) + 0.3;
+        p.x += sin(uTime * 0.35 + aSeed * 2.0) * 0.28;
+        p.z += cos(uTime * 0.28 + aSeed * 1.7) * 0.24;
+        vec4 mv = modelViewMatrix * vec4(p, 1.0);
+        gl_Position = projectionMatrix * mv;
+        gl_PointSize = clamp((18.0 + 14.0 * sin(aSeed * 3.0)) * uRatio / -mv.z, 1.4, 5.2);
+        vTwinkle = 0.45 + 0.55 * sin(uTime * 1.6 + aSeed * 5.0);
+      }
+    `,
+    fragmentShader: `
+      uniform vec3 uColor;
+      uniform float uOpacity;
+      varying float vTwinkle;
+      void main() {
+        float d = length(gl_PointCoord - 0.5) * 2.0;
+        if (d > 1.0) discard;
+        float soft = exp(-d * d * 3.6);
+        gl_FragColor = vec4(uColor, soft * vTwinkle * uOpacity);
+      }
+    `,
+  })
+  const dust = new T.Points(dustGeo, dustMat)
+  sanctuary.add(dust)
+
+  // State & interaction
+  let stage = opts?.initialStage || 0 // 0 = entrance full vista, 1 = panned left for Bento
+  let stageMix = stage
+  let elapsed = reduced ? 6.0 : 0
+  let pulse = 0
+  let orbitX = 0, orbitY = 0, targetOrbitX = 0, targetOrbitY = 0
+  let hoverX = 0, hoverY = 0
+  let drag = null
+  let visible = true
+  let disposed = false
+  let raf = 0
+  let last = performance.now()
+  let width = 1440, height = 900
+
+  const raycaster = new T.Raycaster()
+  const ndc = new T.Vector2()
+  const curPos = new T.Vector3(0.15, 4.15, 13.4)
+  const curLook = new T.Vector3(0.35, 3.25, -1.6)
+  const goalPos = new T.Vector3()
+  const goalLook = new T.Vector3()
+  const tmpColor = new T.Color()
+
+  function applyTheme(m) {
+    const L = LIGHT, D = DARK
+    scene.background.copy(L.bg).lerp(D.bg, m)
+    fog.color.copy(L.fog).lerp(D.fog, m)
+    fog.density = L.fogDensity + (D.fogDensity - L.fogDensity) * m
+    renderer.toneMappingExposure = L.exposure + (D.exposure - L.exposure) * m
+
+    stoneMat.color.copy(L.stone).lerp(D.stone, m)
+    stoneMat.emissive.copy(L.stoneEmissive).lerp(D.stoneEmissive, m)
+    archMat.color.copy(L.arch).lerp(D.arch, m)
+    floorMat.color.copy(L.floor).lerp(D.floor, m)
+    floorMat.roughness = L.floorRough + (D.floorRough - L.floorRough) * m
+    floorMat.metalness = L.floorMetal + (D.floorMetal - L.floorMetal) * m
+
+    astroMat.color.copy(L.astrolabe).lerp(D.astrolabe, m)
+    accentMat.color.copy(L.accent).lerp(D.accent, m)
+    coreMat.color.copy(L.core).lerp(D.core, m)
+    coreMat.emissive.copy(L.coreEmissive).lerp(D.coreEmissive, m)
+    roseFrameMat.color.copy(L.roseFrame).lerp(D.roseFrame, m)
+
+    roseUniforms.uCore.value.copy(L.roseCore).lerp(D.roseCore, m)
+    roseUniforms.uOuter.value.copy(L.roseOuter).lerp(D.roseOuter, m)
+    rayUniforms.uColor.value.copy(L.rayColor).lerp(D.rayColor, m)
+    rayUniforms.uTint.value.copy(L.rayTint).lerp(D.rayTint, m)
+    dustUniforms.uColor.value.copy(L.dustColor).lerp(D.dustColor, m)
+    poolUniforms.uColor.value.copy(L.poolCol).lerp(D.poolCol, m)
+
+    keyLight.color.copy(L.keyCol).lerp(D.keyCol, m)
+    keyLight.intensity = L.keyInt + (D.keyInt - L.keyInt) * m
+    rimLight.color.copy(L.rimCol).lerp(D.rimCol, m)
+    rimLight.intensity = L.rimInt + (D.rimInt - L.rimInt) * m
+    candleLight.color.copy(L.candleCol).lerp(D.candleCol, m)
+    candleLight.intensity = L.candleInt + (D.candleInt - L.candleInt) * m
+    hemi.color.copy(L.hemiSky).lerp(D.hemiSky, m)
+    hemi.groundColor.copy(L.hemiGnd).lerp(D.hemiGnd, m)
+    hemi.intensity = L.hemiInt + (D.hemiInt - L.hemiInt) * m
+
+    tmpColor.copy(L.roseCore).lerp(D.roseCore, m)
+    for (const s of shards) if (s.isGlass) s.mesh.material.color.copy(tmpColor)
+  }
+
+  applyTheme(themeMix)
+
+  function onPointerDown(e) {
+    if (e.button !== 0 || !e.isPrimary) return
+    drag = { id: e.pointerId, x: e.clientX, y: e.clientY, ox: targetOrbitX, oy: targetOrbitY, moved: false }
+    try { canvas.setPointerCapture(e.pointerId) } catch {}
+  }
+  function onPointerMove(e) {
+    const r = canvas.getBoundingClientRect()
+    if (!r.width || !r.height) return
+    hoverX = ((e.clientX - r.left) / r.width) * 2 - 1
+    hoverY = -(((e.clientY - r.top) / r.height) * 2 - 1)
+    if (drag && e.pointerId === drag.id) {
+      const dx = e.clientX - drag.x
+      const dy = e.clientY - drag.y
+      if (Math.abs(dx) > 5 || Math.abs(dy) > 5) drag.moved = true
+      if (drag.moved) {
+        targetOrbitX = clamp(drag.ox - (dx / r.width) * 1.15, -0.52, 0.52)
+        targetOrbitY = clamp(drag.oy + (dy / r.height) * 0.45, -0.18, 0.24)
+      }
+    }
+  }
+  function onPointerUp(e) {
+    if (!drag || e.pointerId !== drag.id) return
+    const wasClick = !drag.moved
+    drag = null
+    if (!wasClick) return
+    const r = canvas.getBoundingClientRect()
+    ndc.set(((e.clientX - r.left) / r.width) * 2 - 1, -(((e.clientY - r.top) / r.height) * 2 - 1))
+    raycaster.setFromCamera(ndc, camera)
+    if (raycaster.intersectObject(coreHit, false).length) {
+      pulse = 1.0
+      opts?.onCoreClick?.()
+    }
+  }
+  function onPointerLeave() {
+    hoverX = 0
+    hoverY = 0
+  }
+
+  canvas.addEventListener('pointerdown', onPointerDown)
+  canvas.addEventListener('pointermove', onPointerMove)
+  canvas.addEventListener('pointerup', onPointerUp)
+  canvas.addEventListener('pointercancel', onPointerUp)
+  canvas.addEventListener('pointerleave', onPointerLeave)
+
+  function resize() {
+    const host = canvas.parentElement
+    if (!host) return
+    width = Math.max(1, host.clientWidth)
+    height = Math.max(1, host.clientHeight)
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75))
+    renderer.setSize(width, height, false)
+    camera.aspect = width / height
+    camera.fov = width < 760 ? 52 : 42
+    camera.updateProjectionMatrix()
+    dustUniforms.uRatio.value = renderer.getPixelRatio()
+  }
+  const ro = new ResizeObserver(resize)
+  ro.observe(canvas.parentElement)
+  resize()
+
+  const io = new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting
+    document.documentElement.classList.toggle('atrium-in-view', visible)
+    if (visible && !raf && !disposed) {
+      last = performance.now()
+      raf = requestAnimationFrame(tick)
+    }
+  }, { threshold: 0.05 })
+  io.observe(canvas.parentElement)
+
+  function tick(now) {
+    raf = 0
+    if (disposed || !visible || document.hidden) return
+    const dt = Math.min(0.05, Math.max(0.001, (now - last) / 1000))
+    last = now
+    elapsed += reduced ? 0 : dt
+
+    // Smooth theme interpolation
+    const targetTheme = isDark ? 1 : 0
+    if (Math.abs(themeMix - targetTheme) > 0.001) {
+      themeMix += (targetTheme - themeMix) * (1 - Math.exp(-dt * 6.5))
+      applyTheme(themeMix)
+    }
+
+    // Smooth stage transition (0 = centered entrance, 1 = panned left for Bento)
+    stageMix += (stage - stageMix) * (1 - Math.exp(-dt * 3.8))
+
+    // Pulse decay
+    pulse = Math.max(0, pulse - dt * 1.4)
+
+    // Blueprint & architectural growth timelines
+    const t = elapsed
+    const astroIn = smooth(0.05, 1.25, t)
+    const targetAstroOp = LIGHT.astrolabeOp + (DARK.astrolabeOp - LIGHT.astrolabeOp) * themeMix
+    astroMat.opacity = astroIn * targetAstroOp
+    astrolabe.scale.setScalar(0.86 + 0.14 * easeOut(astroIn))
+    astrolabe.rotation.y = reduced ? 0 : t * 0.015
+
+    // Dais rise
+    for (const s of daisSteps) {
+      const k = easeOut(smooth(s.delay, s.delay + 0.85, t))
+      s.mesh.scale.set(0.65 + 0.35 * k, Math.max(0.001, k), 0.65 + 0.35 * k)
+      s.mesh.position.y = s.targetY * k
+    }
+    daisTrim.scale.setScalar(easeOut(smooth(1.0, 1.9, t)))
+
+    // Columns extrude upward
+    for (const c of columns) {
+      const k = easeOut(smooth(c.delay, c.delay + 1.15, t))
+      c.group.scale.set(1, Math.max(0.001, k), 1)
+    }
+    // Arches materialize
+    for (const a of arches) {
+      const k = easeOut(smooth(a.delay, a.delay + 0.9, t))
+      a.group.scale.setScalar(Math.max(0.001, k))
+    }
+    // Candles grow & gently flicker
+    for (const c of candles) {
+      const k = easeOut(smooth(c.delay, c.delay + 0.65, t))
+      c.group.scale.setScalar(Math.max(0.001, k))
+      const flick = 0.9 + 0.14 * Math.sin(t * 5.2 + c.seed) + 0.06 * Math.sin(t * 11.7 + c.seed * 2)
+      c.flame.scale.set(1, flick, 1)
+      const hs = 0.62 * flick * (1 + pulse * 0.35)
+      c.halo.scale.set(hs, hs, 1)
+    }
+
+    // Central monolith + orbital armillary rings
+    const coreIn = easeOut(smooth(1.6, 2.7, t))
+    coreGroup.scale.setScalar(Math.max(0.001, coreIn))
+    coreGroup.position.y = 2.38 + (reduced ? 0 : Math.sin(t * 1.1) * 0.12)
+    monolith.rotation.y = reduced ? 0.3 : t * 0.34 + pulse * 0.4
+    armRing1.rotation.z = reduced ? 0.6 : 0.6 + t * (0.42 + pulse * 1.8)
+    armRing1.rotation.x = 0.48 + Math.sin(t * 0.6) * 0.15
+    armRing2.rotation.y = reduced ? 0.8 : 0.8 - t * (0.31 + pulse * 1.4)
+    armRing2.rotation.x = -0.55 + Math.cos(t * 0.5) * 0.14
+    coreMat.emissiveIntensity = 0.34 + pulse * 0.95
+
+    // Rose window reveal + upper-right shatter drift (starts ~3.3s)
+    const roseIn = smooth(1.85, 3.1, t)
+    const shatter = easeOut(smooth(3.25, 5.65, t))
+    roseUniforms.uReveal.value = roseIn
+    roseUniforms.uShatter.value = shatter
+    roseUniforms.uTime.value = t
+    roseUniforms.uPulse.value = pulse
+    intactArc.scale.setScalar(Math.max(0.001, roseIn))
+
+    for (const s of shards) {
+      const floatAmt = reduced ? 0 : Math.sin(t * 0.72 + s.seed) * 0.14 * shatter
+      s.mesh.position.set(
+        s.ox + s.vx * shatter + floatAmt * 0.5,
+        s.oy + s.vy * shatter + floatAmt,
+        0.08 + s.vz * shatter
+      )
+      s.mesh.rotation.set(
+        s.rx * shatter + (reduced ? 0 : Math.sin(t * 0.4 + s.seed) * 0.12 * shatter),
+        s.ry * shatter,
+        s.rz * shatter
+      )
+      s.mesh.visible = roseIn > 0.05
+    }
+
+    // Volumetric god rays + floor reflection pool + dust motes
+    const rayIn = smooth(2.05, 3.5, t)
+    const targetRayOp = LIGHT.rayOp + (DARK.rayOp - LIGHT.rayOp) * themeMix
+    rayUniforms.uOpacity.value = rayIn * targetRayOp
+    rayUniforms.uTime.value = t
+    rayUniforms.uPulse.value = pulse
+
+    const targetPoolOp = LIGHT.poolOp + (DARK.poolOp - LIGHT.poolOp) * themeMix
+    poolUniforms.uOpacity.value = rayIn * targetPoolOp
+    poolUniforms.uTime.value = t
+    poolUniforms.uPulse.value = pulse
+
+    const targetDustOp = LIGHT.dustOp + (DARK.dustOp - LIGHT.dustOp) * themeMix
+    dustUniforms.uOpacity.value = smooth(1.6, 3.2, t) * targetDustOp
+    dustUniforms.uTime.value = t
+
+    // Camera choreography: Entrance (centered) <-> Bento (panned right so sanctuary sits on left ~46%)
+    orbitX += (targetOrbitX - orbitX) * (1 - Math.exp(-dt * 5.2))
+    orbitY += (targetOrbitY - orbitY) * (1 - Math.exp(-dt * 5.2))
+
+    const isWide = width >= 960
+    const pan = isWide ? stageMix : 0
+    const breatheX = reduced ? 0 : Math.sin(t * 0.32) * 0.16
+    const breatheY = reduced ? 0 : Math.cos(t * 0.27) * 0.09
+
+    const baseAz = orbitX + hoverX * 0.065
+    const baseEl = orbitY + hoverY * 0.035
+
+    const radius = 13.4 - pan * 0.6
+    // Stage 0 frames sanctuary slightly right of open hero typography; Stage 1 pans it dramatically to left ~46%
+    const centerOffsetX = isWide ? (-1.45 + pan * 4.55) : 0
+    const lookX = 0.25 + centerOffsetX
+    const lookY = 3.25 - pan * 0.15
+    const lookZ = -1.6
+
+    goalPos.set(
+      lookX + Math.sin(baseAz) * radius + breatheX,
+      4.15 - pan * 0.25 + baseEl * 3.8 + breatheY,
+      lookZ + Math.cos(baseAz) * radius
+    )
+    goalLook.set(lookX, lookY, lookZ)
+
+    const camEase = 1 - Math.exp(-dt * 4.5)
+    curPos.lerp(goalPos, camEase)
+    curLook.lerp(goalLook, camEase)
+    camera.position.copy(curPos)
+    camera.lookAt(curLook)
+
+    renderer.render(scene, camera)
+    raf = requestAnimationFrame(tick)
+  }
+
+  const onVis = () => {
+    if (!document.hidden && visible && !raf && !disposed) {
+      last = performance.now()
+      raf = requestAnimationFrame(tick)
+    }
+  }
+  document.addEventListener('visibilitychange', onVis)
+
+  raf = requestAnimationFrame(tick)
+
+  return {
+    setStage(next) {
+      stage = next ? 1 : 0
+    },
+    setTheme(theme) {
+      isDark = theme === 'dark'
+    },
+    pulse() {
+      pulse = 1.0
+    },
+    resetOrbit() {
+      targetOrbitX = 0
+      targetOrbitY = 0
+    },
+    dispose() {
+      disposed = true
+      cancelAnimationFrame(raf)
+      document.documentElement.classList.remove('atrium-in-view')
+      document.removeEventListener('visibilitychange', onVis)
+      io.disconnect()
+      ro.disconnect()
+      canvas.removeEventListener('pointerdown', onPointerDown)
+      canvas.removeEventListener('pointermove', onPointerMove)
+      canvas.removeEventListener('pointerup', onPointerUp)
+      canvas.removeEventListener('pointercancel', onPointerUp)
+      canvas.removeEventListener('pointerleave', onPointerLeave)
+      scene.traverse(obj => {
+        if (obj.geometry) obj.geometry.dispose()
+        if (obj.material) {
+          if (Array.isArray(obj.material)) obj.material.forEach(m => m.dispose())
+          else obj.material.dispose()
+        }
+      })
+      haloTex.dispose()
+      renderer.dispose()
+    },
+  }
+}
+
+// Two-stage Portfolio Atrium Hero:
+// Stage 0 (entrance): Full-screen 3D Celestial Sanctuary + original Xiaoyi Chen hero typography
+// Stage 1 (bento): Camera smoothly pans left + frosted-glass Portfolio Bento on the right
+// Preserves the interactive 3D Paper Room (XyRoom) inside a clean glass modal easter egg.
+function AtriumHome({language}) {
+  const h = b.createElement
+  const zh = language === 'zh'
+  const tr = (cn, en) => (zh ? cn : en)
+  const {theme} = Ma()
+
+  const canvasRef = b.useRef(null)
+  const sceneRef = b.useRef(null)
+  const modalRef = b.useRef(null)
+  const [stage, setStage] = b.useState(0) // 0 = full 3D entrance, 1 = panned left + Bento
+  const [roomOpen, setRoomOpen] = b.useState(false)
+  const [pulseTip, setPulseTip] = b.useState(false)
+  const pulseTimer = b.useRef(0)
+
+  // Mount Three.js sanctuary once
+  b.useEffect(() => {
+    const ctrl = mountAtriumScene(canvasRef.current, {
+      initialStage: 0,
+      onCoreClick: () => {
+        setPulseTip(true)
+        clearTimeout(pulseTimer.current)
+        pulseTimer.current = setTimeout(() => setPulseTip(false), 1800)
+      },
+    })
+    sceneRef.current = ctrl
+    return () => {
+      clearTimeout(pulseTimer.current)
+      ctrl?.dispose()
+      sceneRef.current = null
+    }
+  }, [])
+
+  // Sync camera stage & site theme with Three.js engine
+  b.useEffect(() => {
+    sceneRef.current?.setStage(stage)
+  }, [stage])
+
+  b.useEffect(() => {
+    sceneRef.current?.setTheme(theme)
+  }, [theme])
+
+  // Press Enter on Stage 0 to pan into Stage 1 Bento (ignoring dialogs/inputs/links)
+  b.useEffect(() => {
+    if (stage !== 0 || roomOpen) return
+    const onKey = e => {
+      if (e.key !== 'Enter' || e.defaultPrevented || e.metaKey || e.ctrlKey || e.altKey) return
+      if (document.querySelector('dialog[open]')) return
+      const tag = e.target?.tagName
+      if (tag === 'A' || tag === 'BUTTON' || tag === 'INPUT' || tag === 'TEXTAREA') return
+      e.preventDefault()
+      setStage(1)
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [stage, roomOpen])
+
+  // Manage native <dialog> for the preserved Paper Studio modal
+  b.useEffect(() => {
+    const dlg = modalRef.current
+    if (!dlg) return
+    if (roomOpen && !dlg.open) {
+      if (dlg.showModal) dlg.showModal()
+      else dlg.setAttribute('open', '')
+    } else if (!roomOpen && dlg.open) {
+      dlg.close()
+    }
+  }, [roomOpen])
+
+  const disciplines = zh
+    ? ['品牌识别', '包装系统', '商业插画', 'AI 合成']
+    : ['Brand Identity', 'Packaging', 'Illustration', 'AI Visuals']
+
+  return h(
+    'section',
+    {
+      className: 'home-hero dec-home atrium-hero' + (stage === 1 ? ' is-bento' : ' is-entrance'),
+      'aria-labelledby': 'home-title',
+      'data-atrium-stage': String(stage),
+    },
+    // Full-bleed live 3D Celestial Sanctuary canvas
+    h(
+      'div',
+      {className: 'atrium-canvas-wrap'},
+      h('canvas', {
+        ref: canvasRef,
+        className: 'atrium-canvas',
+        'aria-hidden': true,
+      }),
+      h('div', {className: 'atrium-vignette', 'aria-hidden': true})
+    ),
+
+    // Inner layout grid aligned with site --max container
+    h(
+      'div',
+      {className: 'atrium-shell'},
+
+      // Stage 0: Full-screen entrance overlay (keeps Xiaoyi's authentic original typography & LetterMorph)
+      h(
+        'div',
+        {
+          className: 'dec-intro atrium-entrance',
+          'aria-hidden': stage === 1 ? true : undefined,
+        },
+        h(
+          'p',
+          {className: 'hero-introduction atrium-eyebrow'},
+          h('i', {className: 'atrium-dot', 'aria-hidden': true}),
+          tr('品牌视觉设计师', 'Brand visual designer'),
+          h('span', null, '2025 — 2026')
+        ),
+        h(
+          'h1',
+          {
+            id: 'home-title',
+            'aria-label': tr('我是陈晓奕，品牌视觉设计师。', 'Xiaoyi Chen, brand designer'),
+          },
+          tr('我是陈晓奕，', 'Xiaoyi Chen'),
+          h('br'),
+          h(kT, {
+            key: language,
+            words: ST[language],
+            interval: 3900,
+            duration: 480,
+            pauseHint: tr('悬停或聚焦文字可暂停切换', 'Hover or focus to pause'),
+          })
+        ),
+        h(
+          'p',
+          {className: 'home-hero__statement'},
+          zh
+            ? h(
+                b.Fragment,
+                null,
+                '我为宠物和日用品牌设计包装与插画，',
+                h('span', {className: 'xy-lines'}, '也跟进打样和印刷，直到产品摆上货架。')
+              )
+            : 'I design identities, packaging and illustrations for pet and consumer brands, from the first sketch to the printed pack.'
+        ),
+        h(
+          'div',
+          {className: 'home-hero__actions atrium-actions'},
+          h(
+            'button',
+            {
+              type: 'button',
+              className: 'atrium-enter-btn',
+              onClick: () => setStage(1),
+            },
+            h('span', null, tr('进入作品展厅', 'Enter the atrium')),
+            h('span', {className: 'atrium-enter-arrow', 'aria-hidden': true}, '→')
+          ),
+          h(
+            'a',
+            {className: 'atrium-ghost-link', href: '#selected-work'},
+            tr('浏览精选项目', 'Selected work'),
+            h('span', {'aria-hidden': true}, '↓')
+          )
+        ),
+        h(
+          'p',
+          {className: 'atrium-micro-hint'},
+          tr('点击进入或按 ENTER 键 · 拖拽画面可旋转 3D 空间', 'Click to enter or press Return · Drag canvas to orbit')
+        )
+      ),
+
+      // Stage 1: Left live-3D HUD + Right frosted-glass Portfolio Bento (faithful to Xiaoyi's content)
+      h(
+        'div',
+        {
+          className: 'atrium-bento-stage',
+          'aria-hidden': stage === 0 ? true : undefined,
+        },
+        // Left ambient HUD over the panned 3D sanctuary
+        h(
+          'div',
+          {className: 'atrium-left-hud'},
+          h(
+            'div',
+            {className: 'atrium-status-badge'},
+            h('i', {className: 'atrium-dot', 'aria-hidden': true}),
+            h('span', null, tr('陈晓奕 · 品牌视觉设计工作室', 'XIAOYI CHEN · VISUAL ATELIER'))
+          ),
+          h(
+            'div',
+            {className: 'atrium-bottom-hud'},
+            h(
+              'p',
+              {className: 'atrium-orbit-hint'},
+              pulseTip
+                ? tr('光核共鸣 · 圣殿已点亮', 'Core resonated · Sanctuary lit')
+                : tr('拖拽旋转 3D 视角 · 点击中央光核互动', 'Drag to orbit · Click sanctuary core')
+            ),
+            h(
+              'div',
+              {className: 'atrium-hud-pills'},
+              h(
+                'button',
+                {
+                  type: 'button',
+                  className: 'atrium-hud-btn',
+                  onClick: () => {
+                    sceneRef.current?.resetOrbit()
+                    setStage(0)
+                  },
+                },
+                h('span', {'aria-hidden': true}, '←'),
+                h('span', null, tr('返回全景', 'Full vista'))
+              ),
+              h(
+                'button',
+                {
+                  type: 'button',
+                  className: 'atrium-hud-btn atrium-hud-btn--accent',
+                  onClick: () => setRoomOpen(true),
+                },
+                h('span', {className: 'atrium-eq', 'aria-hidden': true}, h('i'), h('i'), h('i')),
+                h('span', null, tr('晓奕的小房间', "Xiaoyi's room")),
+                h('span', {'aria-hidden': true}, '↗')
+              )
+            )
+          )
+        ),
+
+        // Right frosted-glass Portfolio Bento panel
+        h(
+          'div',
+          {className: 'atrium-bento'},
+          // Card 1: Designer Identity & Quick Contact
+          h(
+            'div',
+            {className: 'atrium-card atrium-card--lead'},
+            h(
+              'div',
+              {className: 'atrium-card__top'},
+              h('span', {className: 'atrium-card__label'}, tr('作品集总览 · 2025 — 2026', 'PORTFOLIO OVERVIEW · 2025 — 2026')),
+              h('span', {className: 'atrium-card__badge'}, tr('5 个完整案例', '05 Cases'))
+            ),
+            h(
+              'div',
+              {className: 'atrium-card__lead-head'},
+              h('h2', null, tr('陈晓奕', 'Xiaoyi Chen')),
+              h('span', null, tr('品牌视觉设计师', 'Brand Visual Designer'))
+            ),
+            h(
+              'p',
+              {className: 'atrium-card__desc'},
+              tr(
+                '专注于宠物与消费品牌的视觉识别、系列包装、角色插画及线上线下落地应用。',
+                'Brand identity, packaging families, character illustration, and production delivery across digital and retail.'
+              )
+            ),
+            h(
+              'div',
+              {className: 'atrium-card__links'},
+              h(Lt, {className: 'atrium-inline-link', to: '/profile'}, tr('关于我', 'About me'), ' ↗'),
+              h('a', {className: 'atrium-inline-link atrium-inline-link--accent', href: '#/contact'}, tr('打开纸感名片', 'Contact card'), ' ↗')
+            )
+          ),
+
+          // Middle 2-column Bento row
+          h(
+            'div',
+            {className: 'atrium-bento__row'},
+            // Card 2: Selected Projects Index (01-05)
+            h(
+              'div',
+              {className: 'atrium-card atrium-card--works'},
+              h(
+                'div',
+                {className: 'atrium-card__top'},
+                h('span', {className: 'atrium-card__label'}, tr('精选项目索引', 'SELECTED WORKS')),
+                h(Lt, {className: 'atrium-card__more', to: '/works'}, tr('全部 ↗', 'All ↗'))
+              ),
+              h(
+                'div',
+                {className: 'atrium-work-list'},
+                zc.map((proj, idx) =>
+                  h(
+                    Lt,
+                    {
+                      key: proj.id,
+                      to: '/works/' + proj.id,
+                      className: 'atrium-work-item' + (idx === 0 ? ' is-featured' : ''),
+                    },
+                    h('span', {className: 'atrium-work-item__num'}, proj.number),
+                    h('span', {className: 'atrium-work-item__name'}, zh && proj.id === 'tsailan-dim-sum' ? '蔡澜点心' : proj.title),
+                    h('span', {className: 'atrium-work-item__arrow', 'aria-hidden': true}, '↗')
+                  )
+                )
+              )
+            ),
+
+            // Right stacked column: Paper Room Easter Egg + Capabilities
+            h(
+              'div',
+              {className: 'atrium-bento__stack'},
+              h(
+                'button',
+                {
+                  type: 'button',
+                  className: 'atrium-card atrium-card--room',
+                  onClick: () => setRoomOpen(true),
+                },
+                h(
+                  'div',
+                  {className: 'atrium-card__top'},
+                  h('span', {className: 'atrium-card__label'}, tr('互动彩蛋 · 3D 纸艺', 'INTERACTIVE STUDIO')),
+                  h('span', {className: 'atrium-room-tag'}, tr('可旋转', '3D'))
+                ),
+                h('h3', null, tr('晓奕的小房间', "Xiaoyi's Paper Room")),
+                h('p', null, tr('点开可交互的昼夜插画小屋：开关台灯、逗橘猫、切换工作与打游戏。', 'Open the interactive day-night studio: toggle the lamp, pet the cat, switch moods.')),
+                h('span', {className: 'atrium-card__cta'}, tr('打开纸艺小屋 ↗', 'Open paper room ↗'))
+              ),
+              h(
+                'a',
+                {className: 'atrium-card atrium-card--skills', href: '#approach'},
+                h(
+                  'div',
+                  {className: 'atrium-card__top'},
+                  h('span', {className: 'atrium-card__label'}, tr('设计方法 · 从草图到货架', 'APPROACH')),
+                  h('span', {'aria-hidden': true}, '↓')
+                ),
+                h(
+                  'div',
+                  {className: 'atrium-chips'},
+                  disciplines.map(d => h('span', {key: d, className: 'atrium-chip'}, d))
+                )
+              )
+            )
+          ),
+
+          // Bottom action strip into the rest of the portfolio
+          h(
+            'div',
+            {className: 'atrium-card atrium-card--footer'},
+            h(
+              'a',
+              {className: 'atrium-scroll-btn', href: '#selected-work'},
+              h('span', null, tr('继续下滑 · 进入 3D 印刷作品展墙', 'Scroll down · Enter 3D print showcase')),
+              h('span', {'aria-hidden': true}, '↓')
+            )
+          )
+        )
+      )
+    ),
+
+    // Preserved 3D Paper Room modal dialog (only mounts XyRoom when opened to save GPU)
+    h(
+      'dialog',
+      {
+        ref: modalRef,
+        className: 'atrium-room-modal',
+        'aria-label': tr('晓奕的纸艺小房间', "Xiaoyi's Paper Room"),
+        onCancel: e => {
+          e.preventDefault()
+          setRoomOpen(false)
+        },
+        onClick: e => {
+          if (e.target === modalRef.current) setRoomOpen(false)
+        },
+      },
+      roomOpen &&
+        h(
+          'div',
+          {className: 'atrium-room-modal__shell'},
+          h(
+            'header',
+            {className: 'atrium-room-modal__bar'},
+            h(
+              'div',
+              null,
+              h('strong', null, tr('晓奕的纸艺小房间', "Xiaoyi's Paper Room")),
+              h('span', null, tr('拖拽旋转 · 点击台灯/橘猫/画框/书架/床铺互动', 'Drag to rotate · Tap lamp, cat, frame, books or furniture'))
+            ),
+            h(
+              'button',
+              {
+                type: 'button',
+                className: 'atrium-room-modal__close',
+                onClick: () => setRoomOpen(false),
+                'aria-label': tr('关闭小房间', 'Close room'),
+              },
+              '×'
+            )
+          ),
+          h('div', {className: 'atrium-room-modal__body'}, h(XyRoom, {language}))
+        )
+    )
+  )
+}
+
+function OT(){const{language:n}=Ma(),t=n==="zh";return V.jsxs("div",{className:"page home-page",children:[V.jsx(AtriumHome,{language:n}),V.jsx(PrintBloom,{language:n}),V.jsxs("section",{id:"project-grid",className:"home-section work-section","aria-labelledby":"selected-work-title",children:[V.jsxs("div",{className:"home-section__heading","data-reveal":!0,children:[V.jsxs("h2",{id:"selected-work-title",children:[t?"精选作品":"Selected work",V.jsx("sup",{children:"04"})]}),V.jsx(Lt,{className:"text-link",to:"/works",children:t?"全部项目":"All projects"})]}),V.jsxs("div",{className:"featured-grid",children:[zc.slice(0,4).map((a,r)=>V.jsx(sT,{project:a,language:n,index:r},a.id)),V.jsxs("div",{className:"further-work further-work--editorial","data-reveal":!0,children:[V.jsxs("div",{className:"further-work__copy",children:[V.jsx("p",{className:"section-kicker",children:t?"05 / 更多设计探索":"05 / Further explorations"}),V.jsx("h3",{children:t?V.jsxs(V.Fragment,{children:["AI 图像与",V.jsx("br",{}),"商业应用探索"]}):V.jsxs(V.Fragment,{children:["From commercial work",V.jsx("br",{}),"to personal expression."]})}),V.jsx("p",{className:"further-work__desc",children:t?"实物拍摄前，以猫粮包装原稿为起点，用 AI 辅助合成多角度产品图与自然场景海报。":"Before physical photography, turning flat packaging artwork into product shots and campaign scenes."})]}),zc.slice(4).map(a=>V.jsxs(Lt,{className:"further-work__showcase",to:`/works/${a.id}`,"aria-label":`${a.number} ${a.title} — ${a.subtitle[n]}`,children:[V.jsxs("div",{className:"further-work__triptych",children:[V.jsx("figure",{children:V.jsx("img",{src:"./assets/5d05b32f0248.webp",alt:t?"树林里的日常 · AI 场景海报":"An everyday moment in the trees",loading:"lazy",decoding:"async"})}),V.jsx("figure",{children:V.jsx("img",{src:"./assets/c96b41e624b1.webp",alt:t?"雨后，开饭吧 · AI 场景海报":"A meal after the rain",loading:"lazy",decoding:"async"})}),V.jsx("figure",{children:V.jsx("img",{src:"./assets/3556a9116a1f.webp",alt:t?"晨露与陪伴 · AI 场景海报":"Morning dew and company",loading:"lazy",decoding:"async"})})]}),V.jsxs("div",{className:"further-work__caption",children:[V.jsxs("span",{children:[a.number," · ",a.title]}),V.jsxs("span",{children:[a.subtitle[n]," ↗"]})]})]},a.id+"-show"))]})]})]}),V.jsxs("section",{id:"approach",className:"home-section approach-section","aria-labelledby":"approach-title",children:[V.jsxs("div",{className:"approach-layout",children:[V.jsxs("div",{className:"approach-intro","data-reveal":!0,children:[V.jsx("h2",{id:"approach-title",children:t?V.jsxs(V.Fragment,{children:["从草图",V.jsx("br",{}),"到货架"]}):V.jsxs(V.Fragment,{children:["Designed beyond",V.jsx("br",{}),"the screen."]})}),V.jsx("p",{children:t?"同一款产品，在手机上只有一张缩略图，拿到手里却能翻看六个面。设计时，我会先想清楚每个位置最该让人看到什么。":"A visual system earns its place when it works on a package, in a campaign and in someone's hands."})]}),V.jsx("div",{className:"approach-services",children:TT.map((a,r)=>V.jsxs("article",{"data-reveal":!0,children:[V.jsxs("span",{className:"service-number",children:["0",r+1]}),V.jsx("h3",{children:a[n]}),V.jsx("p",{children:t?a.textZh:a.textEn})]},a.en))})]})]}),V.jsxs("section",{id:"about",className:"home-section about-section","aria-labelledby":"about-title",children:[V.jsxs("div",{className:"about-layout",children:[V.jsxs("div",{className:"about-image","data-reveal":!0,children:[V.jsx("span",{style:{display:"block",overflow:"hidden",borderRadius:4},children:V.jsx("img",{src:decMedia.story[3].src,alt:t?"Seven 和橘猫轻轻碰鼻子":"Seven touching noses with a ginger cat",loading:"lazy",style:{display:"block",objectPosition:"center bottom",transformOrigin:"center bottom",transform:"scale(1.124)"}})}),V.jsx("p",{children:t?"PhytoPaw  /  《Seven 和 14 只猫》":"PhytoPaw  /  Seven and her 14 cats"})]}),V.jsxs("div",{className:"about-copy","data-reveal":!0,children:[V.jsx("p",{className:"designer-role",children:t?"品牌视觉设计师":"Brand designer"}),V.jsxs("h2",{id:"about-title",children:["Xiaoyi Chen",V.jsx("span",{children:"陈晓奕"})]}),V.jsx("p",{children:t?"我主导过宠物护理品牌的视觉与包装设计，也参与过餐饮品牌的门店推广。":"Working across brand identity, packaging and commercial communication. Building brands from the first idea, and finding new expression within established systems."}),V.jsx("p",{children:t?"从手机上的主图到货架边的价签，我关心的是顾客第一眼读到什么。":"Finding the balance between clear thinking and a human point of view."}),V.jsx(Lt,{className:"text-link",to:"/profile",children:t?"更多关于我":"More about me"})]})]})]}),V.jsxs("section",{id:"visual-archive",className:"home-section visual-archive-section","aria-labelledby":"archive-title",children:[V.jsxs("div",{className:"home-section__heading","data-reveal":!0,children:[V.jsx("h2",{id:"archive-title",children:t?"视觉片段":"A closer look"}),V.jsx(Lt,{className:"text-link",to:"/archive",children:t?"浏览视觉档案":"Explore the archive"})]}),V.jsx(IT,{items:(window.__mxReel||(window.__mxReel=(()=>{const p=(id,src,brand,proj,zh,en,focus=.5)=>({id,src,thumbnail:src,brand,project:`/works/${proj}`,title:{zh,en},alt:{zh:`${typeof brand==="string"?brand:brand.zh} · ${zh}`,en:`${typeof brand==="string"?brand:brand.en} · ${en}`},focus});return[ja("wipes","PhytoPaw","phytopaw","让护理融入日常","Care in everyday moments",.53),p("christmas",decMedia.cover.src,"PhytoPaw","phytopaw","一盒备齐 · 圣诞礼盒","All in one Christmas box",.5),ja("doudou-scene","Doudou","doudou","产品走进真实生活","Made for everyday life",.63),ja("novohope","NOVOHOPE","novohope","一套系统，七种色彩","One system, seven colors",.5),p("tsailan-scene",qe.scene.src,{zh:"蔡澜点心",en:"Chua Lam Dim Sum"},"tsailan-dim-sum","春日上新 · 餐桌视觉","Spring launch · table scene",.48),p("story",decMedia.story[0].src,"PhytoPaw","phytopaw","Seven 和 14 只猫 · 品牌故事","Seven and her 14 cats",.5),ja("outdoor","PhytoPaw","phytopaw","植物护理，户外场景","Botanical care, outdoors",.52),p("novohope-poster",Ze.novohope.outputs[2],"NOVOHOPE","novohope","功能营养品牌视觉海报","Brand campaign poster",.5),p("tsailan-breakfast",qe.breakfast.src,{zh:"蔡澜点心",en:"Chua Lam Dim Sum"},"tsailan-dim-sum","把早茶摆上桌","Breakfast, served",.5),ja("gift","PhytoPaw","phytopaw","植物纹样与护理礼盒","A gift that carries the brand",.48),p("booth",$e.booth,"PhytoPaw","phytopaw","从包装到展会现场","From pack to exhibition booth",.5),ja("hero-system","PhytoPaw","phytopaw","宠物护理系列包装","A shared language for the product family",.52)]})())), language:n,barWidth:97,gap:19,radius:17,lift:1.31,influence:265,openAspect:1.4000000000000001,elasticity:.4,blur:.41000000000000003,dim:.38,interval:4.5})]}),V.jsxs("section",{id:"contact",className:"home-section home-contact","aria-labelledby":"contact-title",children:[V.jsxs("div",{"data-reveal":!0,children:[V.jsx("h2",{id:"contact-title",children:t?"谢谢你看完我的作品。":"Thanks for taking a look."}),V.jsxs("div",{className:"home-contact__bottom",children:[V.jsx("p",{children:t?"如果你正在招聘品牌视觉设计师，欢迎联系我。":"If you’re hiring a brand designer, I’d love to hear from you."}),V.jsx(Lt,{className:"pill-link pill-link--solid",to:"/contact",children:t?"聊聊":"Let’s talk"})]})]})]}),V.jsx(bT,{language:n})]})}const UT=[{en:"Visual System Thinking",zh:"品牌识别",enText:"Build reusable identity, color, type, and graphic rules instead of isolated assets.",zhText:"先确定标志、字体和主色，再用几款不同的包装检验它们能否放在一起。"},{en:"Commercial Scene Awareness",zh:"信息取舍",enText:"Adjust information density and visual priority for stores, e-commerce, social, and internal use.",zhText:"门店海报要经得起远看，手机缩略图要看得清产品。画面里最先出现什么，取决于顾客在哪里看。"},{en:"Packaging & Production Execution",zh:"包装与制作执行",enText:"Carry packaging from hierarchy and mockup through sampling, finishes, suppliers, and production files.",zhText:"从盒面排版到样机和打样，和供应商确认纸张、工艺及印刷文件。"},{en:"AI-assisted Visual Workflow",zh:"AI 辅助合成",enText:"Use AI for controlled exploration and asset production while preserving brand consistency.",zhText:"以定稿的包装为参照，用 AI 尝试场景和光线，再逐一核对标志、图案和文字。"},{en:"Narrative & Emotional Aesthetics",zh:"插画叙事",enText:"Keep visual decisions accurate and useful without losing observation, emotion, and warmth.",zhText:"从一个动作或一件日常物品开始，让同一组人物和颜色贯穿几幅画。"}];function yT(){const{language:n}=Ma();return V.jsxs("div",{className:"page ed-page ed-profile-page",children:[V.jsxs("section",{className:"ed-intro ed-profile-intro",children:[V.jsxs("div",{className:"ed-intro__top",children:[V.jsxs("p",{className:"eyebrow",children:["03 / ",DA.profile.eyebrow[n]]}),V.jsx("span",{className:"ed-metadata",children:"Xiaoyi Chen"})]}),n==="zh"?V.jsxs("h1",{className:"ed-statement ed-profile-title",children:[V.jsxs("span",{className:"ed-profile-title__line",children:[V.jsx("span",{className:"ed-profile-title__phrase",children:"从第一张"}),V.jsx("span",{className:"ed-profile-title__phrase",children:"草图，"})]}),V.jsxs("span",{className:"ed-profile-title__line",children:[V.jsx("span",{className:"ed-profile-title__phrase",children:"到货架上的"}),V.jsx("span",{className:"ed-profile-title__phrase",children:"包装。"})]})]}):V.jsx("h1",{className:"ed-statement",children:DA.profile.title[n]}),V.jsxs("div",{className:"ed-profile-bio",children:[V.jsx("p",{className:"ed-metadata",children:DA.home.role[n]}),V.jsx("p",{children:DA.profile.intro[n]})]})]}),V.jsxs("section",{className:"ed-profile-method",children:[V.jsxs("div",{className:"ed-section-label",children:[V.jsx("p",{className:"section-kicker",children:n==="zh"?"设计方法":"A way of working"}),V.jsx("p",{children:n==="zh"?"我如何完成一个项目":"From visual direction to the real world."})]}),V.jsx("div",{className:"ed-profile-modules",children:UT.map((t,a)=>V.jsxs("article",{className:"ed-profile-module",children:[V.jsx("span",{children:String(a+1).padStart(2,"0")}),V.jsx("h2",{children:t[n]}),V.jsx("p",{children:n==="zh"?t.zhText:t.enText})]},t.en))})]}),V.jsxs("section",{className:"ed-profile-philosophy",children:[V.jsx("p",{className:"section-kicker",children:n==="zh"?"看设计的距离":"Work, life & inspiration"}),V.jsxs("div",{children:[V.jsx("p",{children:DA.profile.philosophy[n]}),V.jsx(Lt,{className:"text-link",to:"/works",children:DA.home.viewWorks[n]})]})]})]})}function qx({label:n,tone:t="gray",className:a="",src:r,width:i,height:q}){return V.jsxs("div",{className:`placeholder-image tone-${t} ${r?"image-filled":""} ${a}`,"aria-label":n,children:[r?V.jsx("img",{src:r,width:i,height:q,alt:n,loading:"lazy"}):null,V.jsx("div",{className:"placeholder-grid"}),V.jsx("span",{children:n})]})}const be={scale:1,density:.39,depth:.86,softness:1,shadowStrength:1,lightColor:"#00857d",shadowColor:"#00857d",backgroundColor:"transparent",windowAngle:16,windowSize:.52,intensity:.76,bloom:.6,wind:.6,windSpeed:1,clouds:.28,grain:.18,seed:1,paused:!1};function JT(){const n=b.useRef(null),{theme:t}=Ma();return b.useEffect(()=>{const a=n.current,r=a?.parentElement,i=a?.getContext("2d");if(!a||!r||!i)return;const q=window.matchMedia("(prefers-reduced-motion: reduce)"),u=t==="dark",j=u?"#79afa4":be.shadowColor,o=u?"#65b6a3":be.lightColor;let P=0,x=0,k=1,l=null,I=[],v=0,H=0,S=0,s=0,X=!0,y=!1;const z=()=>{if(!l||!P||!x)return;const w=i;w.setTransform(k,0,0,k,0,0),w.clearRect(0,0,P,x);const $=v*be.windSpeed,iA=1-be.clouds*(.35+Math.sin($*.23)*.2);w.globalAlpha=iA,w.drawImage(l,0,0,P,x),I.forEach((rA,VA)=>{const O=.3+VA*.35,E=(Math.sin($*.85+VA*1.3)+Math.sin($*1.6+VA)*.25)*be.wind,cA=P*1.02,nA=-x*.12;w.save(),w.globalAlpha=iA,w.translate(cA,nA),w.rotate(E*(.022+O*.012)),w.translate(-cA+E*8,-nA+Math.sin($*.7+VA)*3),w.drawImage(rA,0,0,P,x),w.restore()}),w.globalAlpha=1},K=()=>!q.matches&&!0&&X&&!document.hidden&&!y,M=w=>{s=0,K()&&(H&&(v+=Math.min(w-H,100)/1e3),H=w,w-S>=1e3/30&&(z(),S=w),s=requestAnimationFrame(M))},m=()=>{y||(r.dataset.motion=q.matches||be.paused?"static":document.hidden?"hidden":X?"running":"offscreen",K()?s||(s=requestAnimationFrame(M)):(cancelAnimationFrame(s),s=0,H=0,S=0))},L=()=>{if(y||(P=r.clientWidth,x=r.clientHeight,!P||!x))return;k=Math.min(window.devicePixelRatio||1,1.5),a.width=Math.round(P*k),a.height=Math.round(x*k),l=document.createElement("canvas"),l.width=a.width,l.height=a.height;const w=l.getContext("2d");if(!w)return;w.setTransform(k,0,0,k,0,0);let $=be.seed;const iA=()=>($=$*16807%2147483647,($-1)/2147483646),rA=Math.min(P/1400,1)*.5+.5,VA=be.windowAngle*Math.PI/180,O=Math.max(P*.45,x)*be.windowSize,E=w.createRadialGradient(P*.88,x*.18,0,P*.88,x*.18,O*1.8);E.addColorStop(0,`${o}${u?"30":"0b"}`),E.addColorStop(1,`${o}00`),w.globalAlpha=be.intensity*(1+be.bloom*.2),w.fillStyle=E,w.fillRect(0,0,P,x),w.globalAlpha=1,I=[];for(let J=0;J<3;J++){const U=document.createElement("canvas");U.width=a.width,U.height=a.height;const G=U.getContext("2d");if(!G)continue;G.setTransform(k,0,0,k,0,0),G.save();const D=.3+J*.35;G.filter=`blur(${(3+be.depth*D*11)*be.softness*rA}px)`,G.globalAlpha=be.shadowStrength*(.14+J*.035)*(u?1.2:1),G.fillStyle=j,G.strokeStyle=j;for(let tA=0;tA<3;tA++){const oA=P*(1.01+iA()*.06),RA=x*(-.24+iA()*.23),lA=P*(.43+iA()*.36),xA=x*(.4+iA()*.9),OA=P*(.87+iA()*.13),NA=x*(.13+iA()*.28);G.lineWidth=(1.3+iA()*2)*rA,G.beginPath(),G.moveTo(oA,RA),G.quadraticCurveTo(OA,NA,lA,xA),G.stroke();for(let wA=1;wA<16;wA++){if(iA()>be.density)continue;const SA=wA/16,eA=(1-SA)**2*oA+2*(1-SA)*SA*OA+SA*SA*lA,UA=(1-SA)**2*RA+2*(1-SA)*SA*NA+SA*SA*xA,it=2*(1-SA)*(OA-oA)+2*SA*(lA-OA),ft=2*(1-SA)*(NA-RA)+2*SA*(xA-NA),C=wA%2?1:-1,rt=Math.atan2(ft,it)+C*(1.1+iA()*.5),hA=(23+iA()*33)*rA*be.scale,lt=hA*.42;G.save(),G.translate(eA+Math.cos(rt)*lt+Math.cos(VA)*D*9,UA+Math.sin(rt)*lt),G.rotate(rt-Math.PI/2),G.beginPath(),G.moveTo(0,-hA*.55),G.bezierCurveTo(hA*.42,-hA*.28,hA*.38,hA*.3,0,hA*.55),G.bezierCurveTo(-hA*.38,hA*.3,-hA*.42,-hA*.28,0,-hA*.55),G.fill(),G.restore()}}G.restore(),I.push(U)}const cA=document.createElement("canvas");cA.width=cA.height=64;const nA=cA.getContext("2d");if(nA){const J=nA.createImageData(64,64);for(let U=0;U<J.data.length;U+=4){const G=Math.floor(iA()*255);J.data[U]=J.data[U+1]=J.data[U+2]=G,J.data[U+3]=70}nA.putImageData(J,0,0);for(const U of I){const G=U.getContext("2d"),D=G?.createPattern(cA,"repeat");G&&D&&(G.save(),G.globalCompositeOperation="source-atop",G.globalAlpha=be.grain,G.fillStyle=D,G.fillRect(0,0,P,x),G.restore())}}z(),m()},F=new ResizeObserver(L);F.observe(r);const Z=new IntersectionObserver(([w])=>{X=w.isIntersecting,m()});return Z.observe(r),document.addEventListener("visibilitychange",m),q.addEventListener("change",m),L(),()=>{y=!0,cancelAnimationFrame(s),F.disconnect(),Z.disconnect(),document.removeEventListener("visibilitychange",m),q.removeEventListener("change",m),I=[],l=null,i.setTransform(1,0,0,1,0,0),i.clearRect(0,0,a.width,a.height)}},[t]),V.jsx("div",{className:"phytopaw-dappled","aria-hidden":"true",style:{backgroundColor:be.backgroundColor},children:V.jsx("canvas",{ref:n})})}function zT({item:n,brand:t,language:a,onClose:r}){const i=b.useRef(null),q=b.useRef(null),[u,j]=b.useState(n.index),[o,P]=b.useState(!1),x=b.useId(),k=a==="zh",l=n.collection.images,I=v=>j(H=>(H+v+l.length)%l.length);return b.useEffect(()=>{const v=i.current,H=document.activeElement,S=document.documentElement.style.overflow;return document.documentElement.style.overflow="hidden",v?.showModal(),()=>{v?.close(),document.documentElement.style.overflow=S,H?.isConnected&&H.focus({preventScroll:!0})}},[]),b.useEffect(()=>{q.current?.scrollTo({top:0,left:0,behavior:"instant"})},[u,o]),Jc.createPortal(V.jsx("dialog",{className:"artwork-viewer"+(n.edition?" dec-viewer":"")+(l.length===1?" single-art":""),ref:i,"aria-labelledby":x,onCancel:v=>{v.preventDefault(),r()},onClick:v=>{v.target===v.currentTarget&&r()},onKeyDown:v=>{n.longform||(v.key==="ArrowRight"&&(v.preventDefault(),I(1)),v.key==="ArrowLeft"&&(v.preventDefault(),I(-1)))},children:V.jsxs("div",{className:"artwork-viewer__shell",children:[V.jsxs("header",{className:"artwork-viewer__header",children:[V.jsxs("h2",{id:x,children:[t," ",V.jsxs("span",{children:["/ ",n.collection.label[a]]})]}),V.jsxs("div",{className:"artwork-viewer__actions",children:[V.jsx("button",{type:"button",onClick:()=>P(v=>!v),"aria-pressed":o,children:o?k?"适应窗口":"Fit to view":k?"原尺寸":"Actual size"}),V.jsxs("button",{type:"button",onClick:r,autoFocus:!0,children:[k?"关闭":"Close"," ",V.jsx("span",{"aria-hidden":"true",children:"×"})]})]})]}),V.jsx("div",{className:`artwork-viewer__scroll${n.longform?" is-longform":""}${o?" is-actual-size":""}`,ref:q,tabIndex:0,...(n.edition&&!o&&l.length>1?decSwipe(I):{}),"aria-label":k?"作品阅读区":"Artwork reading area",children:V.jsx("div",{className:"artwork-viewer__images",children:(n.longform?l:[l[u]]).map((v,H)=>V.jsx("img",{src:v.src,width:v.width,height:v.height,alt:v.alt?.[a]||[t,n.collection.label[a],n.longform?H+1:u+1].join(" / "),loading:H===0?"eager":"lazy",decoding:"async"},v.src))})}),!n.longform&&l.length>1&&V.jsxs("footer",{className:"artwork-viewer__footer",children:[V.jsx("button",{type:"button",onClick:()=>I(-1),children:k?"上一张":"Previous"}),V.jsxs("span",{role:"status",children:[String(u+1).padStart(2,"0")," / ",String(l.length).padStart(2,"0")]}),V.jsx("button",{type:"button",onClick:()=>I(1),children:k?"下一张":"Next"})]})]})}),document.body)}function ux({id:n,brand:t,language:a,title:r,description:i,channels:q,highlights:u}){const[j]=v0(),o=j.get("view"),P=q.find(O=>O.layout==="longform"),x=!!(P&&q.some(O=>O.id==="tmall")),k=x?q.filter(O=>O!==P):q,l=x&&o==="detail"?"tmall":o,I=Math.max(0,k.findIndex(O=>O.id===l)),v=j.get("product")??(x&&o==="detail"?"eye-drops":null),H=Math.max(0,k[I].collections.findIndex(O=>O.id===v)),[S,s]=b.useState(I),[X,y]=b.useState(H),[z,K]=b.useState(0),[M,m]=b.useState(null),L=k[S]??k[0],F=L.collections[X]??L.collections[0],Z=F.images[z]??F.images[0],w=a==="zh",$=b.useId(),iA=(u??[]).flatMap(O=>{const E=L.collections.find(cA=>cA.id===O.collectionId);return E?[{highlight:O,fullPage:E}]:[]}),rA=L.id==="tmall"?P?.collections.find(O=>O.id===(F.detailId??F.id)):void 0,VA=rA?u?.find(O=>O.collectionId===rA.id):void 0;return b.useEffect(()=>{s(I),y(H),K(0)},[I,H]),V.jsxs("section",{className:"commerce-showcase",id:n,"aria-labelledby":`${n}-title`,children:[V.jsxs("header",{className:"commerce-showcase__intro",children:[n==="phytopaw-commerce"&&V.jsx("p",{className:"dec-label",children:w?"04  /  电商设计":"04  /  E-commerce"}),V.jsx("h2",{id:`${n}-title`,children:r[a]}),V.jsx("p",{children:i[a]})]}),V.jsx("div",{className:"commerce-showcase__channels",role:"group","aria-label":w?"展示类型":"Presentation type",children:k.map((O,E)=>V.jsx("button",{type:"button","aria-pressed":S===E,onClick:()=>{s(E),y(0),K(0)},children:x&&O.id==="tmall"?w?"天猫主图＋详情":"Tmall images & details":O.label[a]},O.id))}),L.layout==="longform"?V.jsxs(V.Fragment,{children:[V.jsx("p",{className:"commerce-showcase__note",children:iA.length?w?"配方、操作、信息与场景，精选不同详情页中的设计段落。":"Formula, instructions, information, and context: selected moments from different product pages.":L.description[a]}),iA.length?V.jsx("div",{className:"detail-editorial","aria-label":w?"详情页设计选段":"Selected detail page modules",children:iA.map(({highlight:O,fullPage:E})=>V.jsxs("article",{className:`detail-editorial__piece detail-editorial__piece--${O.id}`,children:[V.jsx("button",{className:"detail-editorial__image",type:"button",onClick:()=>m({collection:{id:O.id,label:O.title,images:[{src:O.src,thumbnail:O.src,width:O.width,height:O.height}]},index:0,longform:!0}),"aria-label":`${w?"放大设计选段":"Enlarge design excerpt"} / ${O.title[a]}`,children:V.jsx("img",{src:O.src,width:O.width,height:O.height,alt:`${t} ${O.title[a]}`,loading:"lazy",decoding:"async"})}),V.jsxs("div",{className:"detail-editorial__caption",children:[V.jsx("h3",{children:O.title[a]}),V.jsx("p",{children:O.note[a]}),V.jsxs("button",{type:"button",onClick:()=>m({collection:E,index:0,longform:!0}),children:[w?"阅读完整详情":"Read full detail"," ",V.jsx("span",{"aria-hidden":"true",children:"↗"})]})]})]},O.id))}):V.jsx("div",{className:"commerce-longforms",children:L.collections.map(O=>V.jsxs("article",{children:[V.jsx("button",{className:"commerce-longforms__preview",type:"button",onClick:()=>m({collection:O,index:0,longform:!0}),"aria-label":`${w?"阅读完整详情":"Read full detail"} / ${O.label[a]}`,children:V.jsx("img",{src:O.images[0].thumbnail,alt:`${O.label[a]} ${w?"详情页预览":"detail preview"}`,loading:"lazy",decoding:"async"})}),V.jsxs("div",{className:"commerce-longforms__caption",children:[V.jsx("h3",{children:O.label[a]}),V.jsxs("button",{type:"button",onClick:()=>m({collection:O,index:0,longform:!0}),children:[w?"阅读完整详情":"Read full detail"," ",V.jsx("span",{"aria-hidden":"true",children:"↗"})]})]})]},O.id))})]}):V.jsxs(V.Fragment,{children:[V.jsxs("div",{className:"commerce-showcase__toolbar",children:[V.jsxs("label",{htmlFor:$,children:[w?"产品系列":"Product series",V.jsx("select",{id:$,value:X,onChange:O=>{y(Number(O.target.value)),K(0)},children:L.collections.map((O,E)=>V.jsx("option",{value:E,children:O.label[a]},O.id))})]}),!rA&&V.jsx("p",{children:L.description[a]})]}),V.jsxs("div",{className:"commerce-gallery",children:[V.jsxs("figure",{className:"commerce-gallery__feature",children:[V.jsx("button",{type:"button",onClick:()=>m({collection:F,index:z,longform:!1}),"aria-label":`${w?"放大":"Enlarge"} ${F.label[a]} / ${z+1}`,children:V.jsx("img",{src:Z.src,width:Z.width,height:Z.height,alt:`${t} ${F.label[a]} / ${z+1}`,loading:"eager",decoding:"sync"},Z.src)}),V.jsxs("figcaption",{children:[V.jsxs("span",{role:"status",children:[F.label[a]," · ",String(z+1).padStart(2,"0")," / ",String(F.images.length).padStart(2,"0")]}),V.jsxs("button",{type:"button",onClick:()=>m({collection:F,index:z,longform:!1}),children:[w?"查看大图":"Enlarge"," ",V.jsx("span",{"aria-hidden":"true",children:"↗"})]})]})]}),V.jsx("div",{className:"commerce-gallery__sequence",role:"group","aria-label":w?"整组设计":"Complete image set",children:F.images.map((O,E)=>V.jsxs("button",{type:"button","aria-pressed":z===E,"aria-label":`${w?"显示第":"Show image "}${E+1}${w?"张":""}`,onClick:()=>K(E),children:[V.jsx("img",{src:O.thumbnail,alt:"",width:240,height:240,loading:"lazy",decoding:"async"}),V.jsx("span",{"aria-hidden":"true",children:String(E+1).padStart(2,"0")})]},O.src))})]}),rA&&V.jsxs("article",{className:`commerce-paired-detail${VA?` commerce-paired-detail--${VA.id}`:""}`,"data-product":F.id,"aria-label":`${F.label[a]} ${w?"对应详情":"matching detail page"}`,children:[V.jsxs("header",{className:"commerce-paired-detail__copy",children:[V.jsxs("p",{className:"commerce-paired-detail__product",children:[F.label[a]," / ",w?"天猫详情页":"Tmall detail page"]}),V.jsx("h3",{children:VA?.title[a]??rA.label[a]}),V.jsx("p",{children:VA?.note[a]??P?.description[a]}),V.jsxs("button",{type:"button",onClick:()=>m({collection:rA,index:0,longform:!0}),children:[w?"阅读完整详情":"Read full detail"," ",V.jsx("span",{"aria-hidden":"true",children:"↗"})]})]}),V.jsx("button",{className:"detail-editorial__image commerce-paired-detail__image",type:"button",onClick:()=>m({collection:VA?{id:VA.id,label:VA.title,images:[{src:VA.src,thumbnail:VA.src,width:VA.width,height:VA.height}]}:rA,index:0,longform:!0}),"aria-label":`${w?"放大对应详情选段":"Enlarge matching detail excerpt"} / ${VA?.title[a]??rA.label[a]}`,children:V.jsx("img",{src:VA?.src??rA.images[0].thumbnail,width:VA?.width??rA.images[0].width,height:VA?.height??rA.images[0].height,alt:`${t} ${VA?.title[a]??rA.label[a]}`,loading:"eager",decoding:"sync"})})]})]}),M&&V.jsx(zT,{item:M,brand:t,language:a,onClose:()=>m(null)})]})}const Vp=[{id:"home",label:{zh:"官网首页",en:"Homepage"},url:"https://www.phytopaw.pet/",desktop:{src:"./assets/4d0f475a2c7a.webp",width:1264,height:4264},mobile:{src:"./assets/1d6b82e47d4d.webp",width:375,height:4566}},{id:"product",label:{zh:"产品内页",en:"Product page"},url:"https://www.phytopaw.pet/oral-care/advanced-oral-heal-gel",desktop:{src:"./assets/dadc62b60c01.webp",width:1264,height:6280},mobile:{src:"./assets/aa2161f80db9.webp",width:375,height:4635}}];function mT({children:n,finish:t="titanium",rotateX:a=4,rotateY:r=-12}){const i=b.useRef(null),q={"--device-x":`${a}deg`,"--device-y":`${r}deg`};function u(){i.current?.style.setProperty("--device-pointer-x","0deg"),i.current?.style.setProperty("--device-pointer-y","0deg")}function j(o){if(o.pointerType!=="mouse"||window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;if(o.target.closest(".device__screen")){u();return}const P=o.currentTarget.getBoundingClientRect(),x=Math.max(-1,Math.min(1,(o.clientX-P.left)/P.width*2-1)),k=Math.max(-1,Math.min(1,(o.clientY-P.top)/P.height*2-1));o.currentTarget.style.setProperty("--device-pointer-x",`${-k*3}deg`),o.currentTarget.style.setProperty("--device-pointer-y",`${x*4}deg`)}return V.jsxs("div",{className:`device device--${t}`,ref:i,style:q,"data-ui":!0,onPointerMove:j,onPointerLeave:u,children:[V.jsx("div",{className:"device__float",children:V.jsxs("div",{className:"device__body",children:[V.jsx("div",{className:"device__rear","aria-hidden":"true"}),V.jsxs("div",{className:"device__frame",children:[V.jsx("span",{className:"device__button device__button--action","aria-hidden":"true"}),V.jsx("span",{className:"device__button device__button--volume-up","aria-hidden":"true"}),V.jsx("span",{className:"device__button device__button--volume-down","aria-hidden":"true"}),V.jsx("span",{className:"device__button device__button--power","aria-hidden":"true"}),V.jsxs("div",{className:"device__glass",children:[V.jsxs("div",{className:"device__status","aria-hidden":"true",children:[V.jsx("span",{children:"9:41"}),V.jsxs("div",{className:"device__status-icons",children:[V.jsx("svg",{viewBox:"0 0 18 14",children:V.jsx("path",{d:"M1 13V9h3v4zm4.5 0V6h3v7zm4.5 0V3h3v10zm4.5 0V0h3v13z"})}),V.jsxs("svg",{viewBox:"0 0 18 14",fill:"none",children:[V.jsx("path",{d:"M1 4.5a12 12 0 0 1 16 0M4 7.5a7.5 7.5 0 0 1 10 0M7 10.5a3 3 0 0 1 4 0"}),V.jsx("circle",{cx:"9",cy:"13",r:"1"})]}),V.jsx("span",{className:"device__battery"})]})]}),V.jsx("span",{className:"device__island","aria-hidden":"true",children:V.jsx("i",{})}),V.jsx("div",{className:"device__screen",children:n}),V.jsx("div",{className:"device__home","aria-hidden":"true",children:V.jsx("span",{})}),V.jsx("div",{className:"device__reflection","aria-hidden":"true"})]})]})]})}),V.jsx("span",{className:"device__shadow","aria-hidden":"true"})]})}function jx({asset:n,label:t,language:a,eager:r=!1}){const[i,q]=b.useState("loading");return V.jsxs("div",{className:`website-screenshot website-screenshot--${i}`,"aria-busy":i==="loading",children:[i!=="error"&&V.jsx("img",{src:n.src,width:n.width,height:n.height,alt:t,loading:r?"eager":"lazy",decoding:"async",onLoad:()=>q("ready"),onError:()=>q("error")}),i!=="ready"&&V.jsx("p",{className:"website-screenshot__message",role:"status",children:i==="loading"?a==="zh"?"正在载入完整页面…":"Loading the full page…":a==="zh"?"截图暂时无法载入，请通过官网链接查看。":"This screenshot could not load. Use the live website link to view the page."})]})}function XT({page:n,device:t,language:a,onClose:r}){const i=b.useRef(null),q=b.useRef(null),u=b.useId(),[j,o]=b.useState(!1),P=a==="zh",x=n[t],k=t==="desktop"?P?"桌面":"Desktop":P?"手机":"Mobile";return b.useEffect(()=>{const l=i.current,I=document.activeElement,v=document.documentElement.style.overflow;return document.documentElement.style.overflow="hidden",l?.showModal(),()=>{l?.close(),document.documentElement.style.overflow=v,I?.isConnected&&I.focus({preventScroll:!0})}},[]),b.useEffect(()=>{q.current?.scrollTo({top:0,left:0,behavior:"instant"})},[j]),Jc.createPortal(V.jsx("dialog",{className:"website-long-image",ref:i,"aria-labelledby":u,onCancel:l=>{l.preventDefault(),r()},onClick:l=>{l.target===l.currentTarget&&r()},children:V.jsxs("div",{className:"website-long-image__shell",children:[V.jsxs("header",{className:"website-long-image__header",children:[V.jsxs("h2",{id:u,children:["PhytoPaw ",V.jsxs("span",{children:["/ ",n.label[a]," / ",k]})]}),V.jsxs("div",{className:"website-long-image__actions",children:[V.jsx("button",{type:"button","aria-pressed":j,onClick:()=>o(l=>!l),children:j?P?"适应宽度":"Fit width":P?"原尺寸":"Actual size"}),V.jsxs("button",{type:"button",onClick:r,autoFocus:!0,children:[P?"关闭":"Close"," ",V.jsx("span",{"aria-hidden":"true",children:"×"})]})]})]}),V.jsx("div",{className:`website-long-image__scroll${j?" is-actual-size":""}`,ref:q,tabIndex:0,"aria-label":P?"完整官网页面阅读区":"Full website page reading area",children:V.jsx("div",{className:"website-long-image__content",style:{width:j?x.width:t==="mobile"?Math.min(x.width,430):1440},children:V.jsx(jx,{asset:x,label:`PhytoPaw ${n.label[a]} / ${k}`,language:a,eager:!0})})}),V.jsxs("footer",{className:"website-long-image__footer",children:[V.jsx("span",{children:P?"完整页面截图":"Full page screenshot"}),V.jsxs("a",{href:n.url,target:"_blank",rel:"noopener noreferrer",children:[P?"访问此页面":"Visit this page"," ",V.jsx("span",{"aria-hidden":"true",children:"↗"})]})]})]})}),document.body)}function NT({language:n}){const[t,a]=b.useState(0),[r,i]=b.useState(()=>window.matchMedia("(max-width: 640px)").matches?"mobile":"desktop"),[q,u]=b.useState(!1),j=b.useRef(null),o=b.useId(),P=n==="zh",x=Vp[t]??Vp[0],k=x[r],l=r==="desktop"?P?"桌面":"Desktop":P?"手机":"Mobile";b.useEffect(()=>{j.current?.scrollTo({top:0,left:0,behavior:"instant"})},[t,r]);const I=V.jsx("div",{className:"website-preview__viewport",ref:j,tabIndex:0,role:"region","data-cursor":"native","aria-label":`${P?"可滚动官网预览":"Scrollable website preview"} / ${x.label[n]} / ${l}`,"aria-describedby":o,children:V.jsx(jx,{asset:k,label:`PhytoPaw ${x.label[n]} / ${l}`,language:n},`${x.id}-${r}`)});return V.jsxs("div",{className:"website-preview",children:[V.jsxs("div",{className:"website-preview__controls",children:[V.jsx("div",{className:"website-preview__pages",role:"group","aria-label":P?"官网页面":"Website page",children:Vp.map((v,H)=>V.jsx("button",{type:"button","aria-pressed":H===t,onClick:()=>a(H),children:v.label[n]},v.id))}),V.jsxs("div",{className:"website-preview__devices",role:"group","aria-label":P?"预览设备":"Preview device",children:[V.jsx("button",{type:"button","aria-pressed":r==="desktop",onClick:()=>i("desktop"),children:P?"桌面":"Desktop"}),V.jsx("button",{type:"button","aria-pressed":r==="mobile",onClick:()=>i("mobile"),children:P?"手机":"Mobile"})]})]}),V.jsxs("div",{className:`website-preview__browser website-preview__browser--${r}`,children:[V.jsxs("div",{className:"website-preview__bar",children:[V.jsxs("a",{href:x.url,target:"_blank",rel:"noopener noreferrer",children:[new URL(x.url).hostname," ",V.jsx("span",{"aria-hidden":"true",children:"↗"})]}),V.jsx("span",{children:x.label[n]})]}),r==="mobile"?V.jsx(mT,{finish:"titanium",rotateX:4,rotateY:-12,children:I}):I]}),V.jsxs("div",{className:"website-preview__footer",children:[V.jsx("p",{id:o,hidden:true,children:P?"完整页面 · 可滚动预览":"Full page · Scrollable preview"}),V.jsxs("div",{className:"website-preview__links",children:[V.jsxs("button",{type:"button",onClick:()=>u(!0),children:[P?"查看完整长图":"View full screenshot"," ",V.jsx("span",{"aria-hidden":"true",children:"↗"})]}),V.jsxs("a",{href:x.url,target:"_blank",rel:"noopener noreferrer",children:[P?"访问官网页面":"Visit live page"," ",V.jsx("span",{"aria-hidden":"true",children:"↗"})]})]})]}),q&&V.jsx(XT,{page:x,device:r,language:n,onClose:()=>u(!1)})]})}function KT({project:n,language:t}){return V.jsx(DecCase,{project:n,language:t})}const px=Math.PI*2,Pr=(n,t,a)=>Math.max(t,Math.min(a,n)),iu=(n,t,a)=>{const r=Pr((a-n)/(t-n),0,1);return r*r*(3-2*r)};function WT({count:n=1e3,size:t=1.35,spread:a=1.15,hollow:r=.13,sizeVariance:i=.49}){const q=b.useRef(null),{theme:u}=Ma();return b.useEffect(()=>{const j=q.current,o=j?.parentElement,P=o?.parentElement,x=j?.getContext("2d",{alpha:!0});if(!j||!o||!P||!x)return;const k=window.matchMedia("(prefers-reduced-motion: reduce)"),l=u==="dark",I=Math.round(Pr(n,0,9e3)),v=Pr(r,0,.95),H=Pr(i,0,1),S=Math.max(.1,a),s=Math.max(.1,t);let X=71249;const y=()=>(X=X*16807%2147483647,(X-1)/2147483646),z=Array.from({length:I},()=>{const dA=y()*px,GA=Math.sqrt(v*v+y()*(1-v*v));return{x:Math.cos(dA)*GA*S,y:Math.sin(dA)*GA*S,depth:y(),size:1+(y()*2-1)*H,tint:Math.floor(y()*8),phase:y()*px,shimmer:.65+y()*.7,flash:y(),period:5+y()*8,star:y()<.5}}),K=Array.from({length:8},(dA,GA)=>{const HA=GA/7,WA=l?[255,255,255]:[61,56,73],sA=l?[177,158,239]:[112,82,164];return WA.map((kA,MA)=>Math.round(kA+(sA[MA]-kA)*HA)).join(",")});function M(dA,GA){const HA=document.createElement("canvas");HA.width=HA.height=64;const WA=HA.getContext("2d");if(!WA)return HA;const sA=WA.createRadialGradient(32,32,0,32,32,31);return sA.addColorStop(0,"rgba("+dA+","+(GA?.65:1)+")"),sA.addColorStop(GA?.32:.17,"rgba("+dA+","+(GA?.4:1)+")"),sA.addColorStop(.5,"rgba("+dA+","+(GA?.16:.18)+")"),sA.addColorStop(1,"rgba("+dA+",0)"),WA.fillStyle=sA,WA.fillRect(0,0,64,64),HA}function m(dA){const GA=document.createElement("canvas");GA.width=GA.height=128;const HA=GA.getContext("2d");if(!HA)return GA;const WA=HA.createRadialGradient(64,64,0,64,64,60);WA.addColorStop(0,"rgba("+dA+",1)"),WA.addColorStop(.12,"rgba("+dA+",.8)"),WA.addColorStop(.38,"rgba("+dA+",.17)"),WA.addColorStop(1,"rgba("+dA+",0)"),HA.fillStyle=WA,HA.globalAlpha=.22,HA.fillRect(0,0,128,128),HA.globalAlpha=1,HA.beginPath(),HA.moveTo(64,2),HA.quadraticCurveTo(67,60,126,64),HA.quadraticCurveTo(67,68,64,126),HA.quadraticCurveTo(61,68,2,64),HA.quadraticCurveTo(61,60,64,2),HA.fillStyle=WA,HA.fill();const sA=HA.createLinearGradient(4,0,124,0);return sA.addColorStop(0,"rgba("+dA+",0)"),sA.addColorStop(.45,"rgba("+dA+",.6)"),sA.addColorStop(.5,"rgba("+dA+",1)"),sA.addColorStop(.55,"rgba("+dA+",.6)"),sA.addColorStop(1,"rgba("+dA+",0)"),HA.strokeStyle=sA,HA.lineWidth=2,HA.beginPath(),HA.moveTo(4,64),HA.lineTo(124,64),HA.stroke(),HA.translate(64,64),HA.rotate(Math.PI/2),HA.translate(-64,-64),HA.beginPath(),HA.moveTo(4,64),HA.lineTo(124,64),HA.stroke(),GA}const L=K.map(dA=>M(dA,!1)),F=K.map(dA=>M(dA,!0)),Z=K.map(dA=>m(l?"255,255,255":dA));let w=0,$=0,iA=0,rA=0,VA=0,O=0,E=!0,cA=!1,nA=!1,J=7,U=0,G=0,D=0,tA=0,oA=null,RA=null;const lA=()=>{if(x.clearRect(0,0,w,$),!w||!$)return;const dA=w*(.5+D*.018),GA=$*(.5+tA*.018),HA=Math.hypot(w,$),WA=k.matches;for(const sA of z){const kA=((sA.depth-VA)%1+1)%1,MA=1/(.3+kA*.7),$A=dA+sA.x*w*.5*MA+D*(1-kA)*w*.016,At=GA+sA.y*$*.5*MA+tA*(1-kA)*$*.016;if($A<-24||$A>w+24||At<-24||At>$+24)continue;const Bt=iu(0,22,Math.min($A,w-$A,At,$-At)),Ie=iu(0,.065,kA)*(1-iu(.92,1,kA)),yA=WA?.85:.76+.24*Math.sin(rA*sA.shimmer+sA.phase),CA=Math.abs(kA-.62);let gA=0;if(RA&&!WA){const EA=rA-RA.time,vt=Math.hypot($A-RA.x,At-RA.y)/HA;gA=Math.exp(-Math.pow((vt-EA*.65)/.028,2))*Math.max(0,1-EA/1.5)}const jt=Pr(Bt*Ie*yA*(l?.95:.63)+gA*.65,0,1);if(jt<.015)continue;const Rt=s*sA.size*MA*.8,ue=Math.max(0,CA-.08)*3.4,ae=Rt*3+ue*2.4;if(x.globalAlpha=jt,x.drawImage(CA>.24?F[sA.tint]:L[sA.tint],$A-ae/2,At-ae/2,ae,ae),!WA){const EA=1/(.3+(kA+.09*J*.08)*.7),vt=sA.x*w*.5*(MA-EA),Xt=sA.y*$*.5*(MA-EA),ot=Math.hypot(vt,Xt);if(ot>.85){const Nt=Math.min(1,(nA?30:9)/ot);x.globalAlpha=jt*.22,x.strokeStyle="rgb("+K[sA.tint]+")",x.lineWidth=Math.max(.45,Rt*.38),x.beginPath(),x.moveTo($A,At),x.lineTo($A-vt*Nt,At-Xt*Nt),x.stroke()}const Jt=((rA/sA.period+sA.flash)%1+1)%1,Qt=sA.star?Math.exp(-Math.pow((Jt-.5)/.012,2)):0,Ft=Math.max(Qt,gA*.7)*(1-iu(.2,.6,CA));if(Ft>.03){const Nt=Math.min(34,(Rt*5.5+5)*(1+Ft*.4));x.globalAlpha=Pr(jt*Ft*1.8,0,1),x.drawImage(Z[sA.tint],$A-Nt/2,At-Nt/2,Nt,Nt)}}}x.globalAlpha=1},xA=dA=>{if(iA=0,cA||!E||document.hidden||k.matches)return;const GA=Math.min(dA-O,50)/1e3;O=dA,rA+=GA;const HA=nA?7:1+6*Math.exp(-rA*3);J+=(HA-J)*(1-Math.exp(-GA*6)),VA+=GA*.09*J;const WA=1-Math.exp(-GA*5);D+=(U-D)*WA,tA+=(G-tA)*WA,RA&&rA-RA.time>1.5&&(RA=null),lA(),iA=requestAnimationFrame(xA)},OA=()=>{iA&&cancelAnimationFrame(iA),iA=0,!cA&&(k.matches&&(nA=!1,RA=null,D=tA=0),j.dataset.motion=k.matches?"reduced":E?document.hidden?"hidden":"running":"offscreen",lA(),E&&!document.hidden&&!k.matches&&(O=performance.now(),iA=requestAnimationFrame(xA)))},NA=()=>{w=o.clientWidth,$=o.clientHeight;const dA=Math.min(window.devicePixelRatio||1,2);j.width=Math.round(w*dA),j.height=Math.round($*dA),x.setTransform(dA,0,0,dA,0,0),OA()},wA=dA=>dA instanceof Element&&dA.closest("a, button, input, select, textarea, [role='button'], [contenteditable='true']"),SA=dA=>{if(dA.pointerType!=="mouse"||k.matches)return;const GA=o.getBoundingClientRect();U=Pr((dA.clientX-GA.left)/GA.width*2-1,-1,1),G=Pr((dA.clientY-GA.top)/GA.height*2-1,-1,1)},eA=(dA,GA)=>{const HA=o.getBoundingClientRect();RA={x:dA-HA.left,y:GA-HA.top,time:rA}},UA=dA=>{k.matches||wA(dA.target)||dA.pointerType==="mouse"&&dA.button!==0||(oA={x:dA.clientX,y:dA.clientY,pointerId:dA.pointerId},dA.pointerType==="mouse"&&(nA=!0,eA(dA.clientX,dA.clientY)))},it=dA=>{nA=!1,oA?.pointerId===dA.pointerId&&dA.pointerType!=="mouse"&&!k.matches&&Math.hypot(dA.clientX-oA.x,dA.clientY-oA.y)<8&&eA(dA.clientX,dA.clientY),oA=null},ft=()=>{U=G=0,nA=!1},C=()=>{nA=!1,oA=null},rt=()=>{document.hidden&&C(),OA()},hA=new ResizeObserver(NA);hA.observe(o);const lt=new IntersectionObserver(([dA])=>{E=dA.isIntersecting,OA()});return lt.observe(o),P.addEventListener("pointermove",SA,{passive:!0}),P.addEventListener("pointerdown",UA,{passive:!0}),P.addEventListener("pointerleave",ft),window.addEventListener("pointerup",it,{passive:!0}),window.addEventListener("pointercancel",C),window.addEventListener("blur",C),k.addEventListener("change",OA),document.addEventListener("visibilitychange",rt),NA(),()=>{cA=!0,cancelAnimationFrame(iA),hA.disconnect(),lt.disconnect(),P.removeEventListener("pointermove",SA),P.removeEventListener("pointerdown",UA),P.removeEventListener("pointerleave",ft),window.removeEventListener("pointerup",it),window.removeEventListener("pointercancel",C),window.removeEventListener("blur",C),k.removeEventListener("change",OA),document.removeEventListener("visibilitychange",rt),x.clearRect(0,0,w,$)}},[u,n,t,a,r,i]),V.jsx("div",{className:"novohope-glimmer","aria-hidden":"true","data-count":n,"data-size":t,"data-spread":a,"data-hollow":r,"data-size-variance":i,children:V.jsx("canvas",{ref:q})})}const gT="./assets/cfe21c1206c8.webp",ET="./assets/c83d5b9e2a26.webp",GT="./assets/a66e13c52db5.webp",fu={src:"./assets/3ba82c092062.mp4",poster:"./assets/0377cf8a6f0e.webp",width:1920,height:1080},Sf=[{src:gT,width:1448,height:1086,caption:{zh:"入户处 · 包装与尿垫同框",en:"Entryway · Packaging and pad together"},alt:{zh:"入户处的柯基、尿垫与鞋柜旁的 Doudou 实物包装",en:"A corgi and pet pad in an entryway, with the Doudou packaging beside a shoe cabinet"}},{src:ET,width:1448,height:1086,caption:{zh:"围栏休息区 · 日常铺垫",en:"Playpen · An everyday resting area"},alt:{zh:"围栏中的雪纳瑞，旁边有宠物窝、水碗与铺好的尿垫",en:"A schnauzer in a playpen with a pet bed, water bowl and laid-out pet pad"}},{src:GT,width:1448,height:1086,caption:{zh:"床边 · 生活场景",en:"Bedside · Everyday context"},alt:{zh:"金毛与铺设在床边地面上的尿垫",en:"A golden retriever beside a pet pad laid on the floor near a bed"}}];function BT({index:n,language:t,onChange:a,onClose:r}){const i=b.useRef(null),q=b.useId(),u=Sf[n],j=t==="zh",o=P=>a((n+P+Sf.length)%Sf.length);return b.useEffect(()=>{const P=document.activeElement,x=document.documentElement.style.overflow,k=i.current;return document.documentElement.style.overflow="hidden",k?.showModal(),()=>{k?.close(),document.documentElement.style.overflow=x,P?.isConnected&&P.focus({preventScroll:!0})}},[]),Jc.createPortal(V.jsx("dialog",{ref:i,className:"doudou-photo-viewer","aria-labelledby":q,onCancel:P=>{P.preventDefault(),r()},onClick:P=>{P.target===P.currentTarget&&r()},onKeyDown:P=>{P.key==="ArrowRight"&&(P.preventDefault(),o(1)),P.key==="ArrowLeft"&&(P.preventDefault(),o(-1))},children:V.jsxs("div",{className:"doudou-photo-viewer__shell",children:[V.jsxs("header",{children:[V.jsx("h2",{id:q,children:u.caption[t]}),V.jsxs("button",{type:"button",onClick:r,autoFocus:!0,children:[j?"关闭":"Close"," ×"]})]}),V.jsx("div",{className:"doudou-photo-viewer__image",children:V.jsx("img",{src:u.src,width:u.width,height:u.height,alt:u.alt[t]})}),V.jsxs("footer",{children:[V.jsx("button",{type:"button",onClick:()=>o(-1),children:j?"上一张":"Previous"}),V.jsxs("span",{role:"status",children:[n+1," / ",Sf.length]}),V.jsx("button",{type:"button",onClick:()=>o(1),children:j?"下一张":"Next"})]})]})}),document.body)}function QT({language:n}){const t=n==="zh",a=b.useRef(null),[r,i]=b.useState(!1),[q,u]=b.useState(!1),[j,o]=b.useState(!1),[P,x]=b.useState(null);b.useEffect(()=>{const v=a.current;if(!v)return;const H=()=>{document.hidden&&v.pause()},S=new IntersectionObserver(([s])=>{!s.isIntersecting&&document.fullscreenElement!==v&&v.pause()});return S.observe(v),document.addEventListener("visibilitychange",H),()=>{S.disconnect(),document.removeEventListener("visibilitychange",H),v.pause()}},[]);const k=async()=>{const v=a.current;if(v){u(!0),j&&(o(!1),v.load());try{await v.play()}catch(H){H instanceof DOMException&&H.name==="AbortError"||o(!0)}finally{u(!1)}}},l=v=>{a.current?.pause(),x(v)},I=v=>{const H=Sf[v];return V.jsxs("figure",{className:"doudou-real-photo",children:[V.jsxs("button",{type:"button",onClick:()=>l(v),"aria-label":`${t?"放大查看":"Enlarge "}${H.caption[n]}`,children:[V.jsx("img",{src:H.src,width:H.width,height:H.height,alt:H.alt[n],loading:"lazy",decoding:"async"}),V.jsxs("span",{"aria-hidden":"true",children:"+"})]}),V.jsx("figcaption",{children:H.caption[n]})]},H.src)};return V.jsxs(V.Fragment,{children:[V.jsxs("section",{id:"doudou-film",className:"doudou-film","aria-labelledby":"doudou-film-title",children:[V.jsxs("header",{className:"doudou-film__intro",children:[V.jsx("h2",{id:"doudou-film-title",children:t?"尿垫怎样吸水？":"Absorption in motion"}),V.jsx("p",{children:t?"短片从倒水对比开始，接着展示水在垫面的流向、尿垫的内部结构，以及吸水后按压垫面的过程。":"Pouring comparisons, surface flow, structure illustrations and pressing demonstrations extend the functional story told on the packaging."})]}),V.jsxs("figure",{children:[V.jsxs("div",{className:"doudou-film__player",children:[V.jsx("video",{ref:a,controls:!0,playsInline:!0,preload:"none",poster:fu.poster,width:fu.width,height:fu.height,src:fu.src,"aria-label":t?"Doudou 产品吸水演示视频":"Doudou pet pad absorption demonstration",onPlay:()=>{i(!0),u(!1),o(!1)},onError:()=>{u(!1),o(!0)},children:t?"浏览器不支持视频播放。":"Your browser does not support video playback."}),(!r||j)&&V.jsxs("button",{className:"doudou-film__play",type:"button",onClick:k,disabled:q,"aria-label":t?j?"重新加载产品视频":"播放产品视频":j?"Reload product video":"Play product video",children:[V.jsx("svg",{width:"20",height:"22",viewBox:"0 0 20 22","aria-hidden":"true",children:V.jsx("path",{fill:"currentColor",d:"M2 1 19 11 2 21Z"})}),V.jsx("span",{children:q?t?"正在载入…":"Loading…":j?t?"重新播放":"Try again":t?"播放产品视频":"Play product video"})]})]}),V.jsxs("figcaption",{children:[V.jsx("span",{children:t?"产品吸水演示 · 约 22 秒":"Product demonstration · 22 seconds"}),V.jsx("span",{children:t?"画面包含产品对照与结构示意。":"Includes product comparisons and structure illustrations."})]}),j&&V.jsx("p",{className:"doudou-film__error",role:"status",children:t?"视频暂时未能播放，请点击重试。":"The video could not be played. Select try again to reload it."})]})]}),V.jsxs("section",{id:"doudou-scenes",className:"doudou-real-scenes","aria-labelledby":"doudou-scenes-title",children:[V.jsxs("div",{className:"doudou-real-scenes__lead",children:[V.jsxs("header",{children:[V.jsx("h2",{id:"doudou-scenes-title",children:t?"尿垫在家里怎么铺？":"Everyday life with pets"}),V.jsx("p",{children:t?"鞋柜旁、围栏内、床边，三张场景图展示了尿垫和宠物窝、水碗等日用品的相对位置。":"From a playpen resting area to the bedside and entryway, these photographs show the product in everyday use."}),V.jsx("p",{className:"doudou-real-scenes__statement",children:t?"在入户处，包装袋和铺开的尿垫刚好同框。":"The packaging and product, together in a real home."})]}),I(0)]}),V.jsxs("div",{className:"doudou-real-scenes__pair",children:[I(1),I(2)]})]}),P!==null&&V.jsx(BT,{index:P,language:n,onChange:x,onClose:()=>x(null)})]})}const MT=b.lazy(()=>Promise.resolve().then(()=>R8)),FT=b.lazy(()=>Promise.resolve().then(()=>cb)),ZT=b.lazy(()=>Promise.resolve().then(()=>ub));function wT(){const{projectId:n}=z7(),t=zc.find(i=>i.id===n),{language:a}=Ma();if(!t)return V.jsx(oo,{to:"/works",replace:!0});const r=Ze[t.id];return t.id==="phytopaw"?V.jsx(KT,{project:t,language:a}):t.id==="tsailan-dim-sum"?V.jsx(b.Suspense,{fallback:V.jsx("div",{className:"page detail-page",role:"status",children:a==="zh"?"正在载入蔡澜项目…":"Loading Chua Lam…"}),children:V.jsx(FT,{project:t,language:a})}):t.id==="ai-campaign-production"?V.jsx(b.Suspense,{fallback:V.jsx("div",{className:"page detail-page",role:"status",children:a==="zh"?"正在载入 AI 商品视觉案例…":"Loading AI product visuals…"}),children:V.jsx(ZT,{language:a})}):V.jsxs("div",{className:`page detail-page${t.id==="novohope"?" novohope-case":t.id==="doudou"?" doudou-case":""}`,children:[V.jsxs(Lt,{className:"detail-back-link",to:"/works",children:[V.jsx("span",{"aria-hidden":"true",children:"←"}),V.jsx("span",{children:a==="zh"?"全部项目":"All projects"})]}),V.jsxs("section",{className:"project-hero",children:[V.jsxs("div",{className:"project-hero__heading",children:[t.id==="novohope"&&V.jsx(WT,{count:1e3,size:1.35,spread:1.15,hollow:.13,sizeVariance:.49}),t.id==="doudou"&&V.jsx(b.Suspense,{fallback:V.jsx("div",{className:"doudou-acid","aria-hidden":"true"}),children:V.jsx(MT,{})}),V.jsxs("div",{className:"project-hero__meta",children:[V.jsxs("span",{children:[DA.detail.project[a]," ",t.number]}),V.jsx("span",{children:t.overview.year})]}),V.jsx("h1",{children:t.title}),V.jsxs("div",{className:"project-hero__description",children:[V.jsx("p",{className:"hero-role",children:t.subtitle[a]}),V.jsx("p",{className:"project-lede",children:t.description[a]})]})]}),V.jsx(qx,{label:t.heroImage[a],tone:t.accent,className:"project-hero-image",src:r?.hero??r?.cover})]}),t.id==="novohope"&&V.jsxs("nav",{className:"case-sections","aria-label":a==="zh"?"案例章节":"Case study sections",children:[V.jsx("a",{href:"#novohope-outputs",children:a==="zh"?"包装与传播":"Packaging & campaign"}),V.jsx("a",{href:"#novohope-commerce",children:a==="zh"?"亚马逊主图":"Amazon image sets"})]}),t.id==="doudou"&&V.jsxs("nav",{className:"case-sections","aria-label":a==="zh"?"案例章节":"Case study sections",children:[V.jsx("a",{href:"#doudou-outputs",children:a==="zh"?"包装与功能":"Packaging & function"}),V.jsx("a",{href:"#doudou-film",children:a==="zh"?"产品视频":"Product video"}),V.jsx("a",{href:"#doudou-scenes",children:a==="zh"?"真实场景":"Real-life scenes"})]}),V.jsxs("section",{className:"detail-section overview-grid",children:[V.jsx("div",{className:"section-kicker",children:DA.detail.overview[a]}),V.jsxs("dl",{className:"overview-list",children:[V.jsxs("div",{children:[V.jsx("dt",{children:DA.detail.type[a]}),V.jsx("dd",{children:t.overview.type})]}),V.jsxs("div",{children:[V.jsx("dt",{children:DA.detail.time[a]}),V.jsx("dd",{children:t.overview.year})]}),V.jsxs("div",{children:[V.jsx("dt",{children:DA.detail.role[a]}),V.jsx("dd",{children:t.overview.role})]}),V.jsxs("div",{children:[V.jsx("dt",{children:DA.detail.keywords[a]}),V.jsx("dd",{children:t.overview.keywords.join(" / ")})]})]})]}),V.jsxs("section",{className:"detail-two-column",children:[V.jsxs("article",{children:[V.jsx("span",{className:"section-kicker",children:DA.detail.challenge[a]}),V.jsx("p",{children:t.challenge[a]})]}),V.jsxs("article",{children:[V.jsx("span",{className:"section-kicker",children:DA.detail.response[a]}),V.jsx("p",{children:t.response[a]})]})]}),V.jsxs("section",{className:"detail-section",children:[V.jsxs("div",{className:"section-heading-row",children:[V.jsx("span",{className:"section-kicker",children:DA.detail.visualSystem[a]})]}),V.jsx("div",{className:"system-grid",children:t.visualSystem.map((i,q)=>V.jsxs("div",{className:"system-card",children:[V.jsx("span",{children:String(q+1).padStart(2,"0")}),V.jsx("strong",{children:i[a]})]},i.en))})]}),V.jsxs("section",{className:"detail-section",children:[V.jsxs("div",{className:"section-heading-row",children:[V.jsx("span",{className:"section-kicker",children:DA.detail.outputs[a]})]}),V.jsx("div",{className:"output-grid",id:t.id==="novohope"?"novohope-outputs":t.id==="doudou"?"doudou-outputs":void 0,children:t.outputs.map((i,q)=>V.jsxs("article",{className:"output-card",children:[V.jsx(qx,{label:i.format[a],tone:t.accent,src:r?.outputs?.[q%(r.outputs.length||1)],width:r?.outputDimensions?.[q%(r.outputDimensions.length||1)]?.width,height:r?.outputDimensions?.[q%(r.outputDimensions.length||1)]?.height}),V.jsx("span",{children:String(q+1).padStart(2,"0")}),V.jsx("h3",{children:i.title[a]})]},i.title.en))})]}),t.id==="novohope"&&V.jsx(ux,{id:"novohope-commerce",brand:"NOVOHOPE",language:a,channels:rx,title:{zh:"七款口含膜的亚马逊主图",en:"Seven products. One clear language."},description:{zh:"我把外盒的主色和猫狗插画带进电商图组。从白底产品图翻到功能说明，仍能凭颜色认出同一款口含膜。",en:"From product shots to benefits and everyday use, the packaging colors, illustrations, and information hierarchy extend into complete e-commerce image sets."}}),t.id==="doudou"&&V.jsx(QT,{language:a}),V.jsxs("section",{className:"detail-two-column",children:[V.jsxs("article",{children:[V.jsx("span",{className:"section-kicker",children:DA.detail.context[a]}),V.jsx("p",{children:t.context[a]})]}),V.jsxs("article",{children:[V.jsx("span",{className:"section-kicker",children:DA.detail.reflection[a]}),V.jsx("p",{children:t.reflection[a]})]})]}),V.jsxs(Lt,{className:"detail-all-projects",to:"/works",children:[V.jsx("span",{children:a==="zh"?"浏览全部项目":"Explore all projects"}),V.jsx("span",{"aria-hidden":"true",children:"↗"})]})]})}const CT=zc.filter(n=>Ze[n.id]),DT=zc.filter(n=>!Ze[n.id]);function YT(){const{language:n}=Ma();return V.jsxs("div",{className:"page ed-page ed-works-page",children:[V.jsxs("section",{className:"ed-intro",children:[V.jsxs("div",{className:"ed-intro__top",children:[V.jsxs("p",{className:"eyebrow",children:["01 / ",DA.works.eyebrow[n]]}),V.jsx("span",{className:"ed-metadata",children:"2025 / 2026"})]}),V.jsx("h1",{className:"ed-page-title",children:DA.works.title[n]}),V.jsxs("div",{className:"ed-intro__bottom",children:[V.jsx("span",{className:"ed-metadata",children:n==="zh"?"品牌 / 包装 / 视觉系统":"Identity / Packaging / Visual systems"}),V.jsx("p",{children:DA.works.intro[n]})]})]}),V.jsx("section",{className:"ed-featured-list","aria-label":DA.works.title[n],children:CT.map((t,a)=>V.jsxs(Lt,{className:"ed-work",to:`/works/${t.id}`,children:[V.jsx("div",{className:"ed-work__image",children:V.jsx("img",{src:Ze[t.id].cover,alt:t.heroImage[n],loading:"eager",decoding:"async"})}),V.jsxs("div",{className:"ed-work__content",children:[V.jsxs("div",{className:"ed-work__meta",children:[V.jsxs("span",{children:[t.number," / ",n==="zh"?"精选项目":"Selected project"]}),V.jsx("span",{children:t.overview.year})]}),V.jsxs("div",{className:"ed-work__copy",children:[V.jsx("h2",{children:t.title}),V.jsx("p",{className:"ed-work__subtitle",children:t.subtitle[n]}),V.jsx("p",{className:"ed-work__description",children:t.description[n]})]}),V.jsxs("div",{className:"ed-work__bottom",children:[V.jsx("span",{className:"ed-work__discipline",children:t.tags.slice(0,2).join(" / ")}),V.jsx("span",{className:"ed-work__action",children:n==="zh"?"查看案例":"View case"})]})]})]},t.id))}),V.jsxs("section",{className:"ed-case-index",children:[V.jsxs("div",{className:"ed-section-label",children:[V.jsx("p",{className:"section-kicker",children:n==="zh"?"更多项目记录":"Further project notes"})]}),V.jsx("div",{className:"ed-case-index__list",children:DT.map(t=>V.jsxs(Lt,{className:"ed-case-row",to:`/works/${t.id}`,children:[V.jsx("span",{className:"ed-case-row__number",children:t.number}),V.jsxs("div",{children:[V.jsx("h2",{children:t.title}),V.jsx("p",{children:t.subtitle[n]})]}),V.jsx("span",{className:"ed-case-row__year",children:t.overview.year}),V.jsx("span",{className:"ed-case-row__action",children:n==="zh"?"阅读项目":"Read notes"})]},t.id))})]})]})}const hT="input, textarea, select, [contenteditable], [data-cursor=native]",LT="a, button, [role=button], [role=link], summary",Vx=(n,t)=>n+((t-n+540)%360+360)%360-180;function _T({color:n="#8f4bff"}){const t=b.useRef(null),a=b.useRef(null),r=b.useRef(null),i=b.useRef(null);return b.useEffect(()=>{const q=t.current,u=a.current,j=r.current;if(!q||!u||!j)return;const o=document.documentElement,P=window.matchMedia("(any-hover: hover) and (any-pointer: fine)"),x=window.matchMedia("(prefers-reduced-motion: reduce)"),k=new Set;let l=0,I,v=!1,H=!1,S=!1,s=!1,X=!1,y=0,z=0,K=0,M=0,m=0,L=0,F=0,Z=0,w=0;const $=()=>{!l&&H&&!v&&!document.hidden&&(l=requestAnimationFrame(rA))},iA=()=>{H=!1,S=!1,s=!1,K=0,q.dataset.visible="false",q.dataset.pressed="false",q.dataset.hover="false",q.dataset.angle="0",j.style.transform="none",o.removeAttribute("data-gyroscope-cursor"),cancelAnimationFrame(l),l=0,clearTimeout(I),k.forEach(G=>G.cancel()),k.clear(),i.current?.replaceChildren(),m=0,L=0,F=0,Z=0,w=0};function rA(G){if(l=0,!H||v||!q||!u||!j)return;const D=Math.min((G-M)/1e3||1/60,1/30);if(M=G,x.matches)m=0,F=0,Z=0;else{const oA=L-m;F+=(oA*260-F*22)*D,m+=F*D;const RA=G-K<70?Math.min(w/2,1)*.28:0;Z+=(RA-Z)*(1-Math.exp(-D*18))}const tA=x.matches?1:(s?1.12:1)*(S?.88:1);u.style.transform=`translate3d(${y}px, ${z}px, 0)`,j.style.transform=`rotate(${m}deg) rotate(45deg) scale(${(1+Z)*tA}, ${tA/Math.sqrt(1+Z)}) rotate(-45deg)`,q.dataset.angle=String(Math.round(m)),q.dataset.hover=String(s),q.dataset.pressed=String(S),!x.matches&&(Math.abs(L-m)>.03||Math.abs(F)>.1||Z>.001)&&$()}const VA=G=>{const D=G.target instanceof Element?G.target:null;if(G.pointerType!=="mouse"||!P.matches||X||document.hidden||D?.closest(`dialog[open], ${hT}`)){iA();return}if(!(G.buttons&1))S=!1;const tA=performance.now(),oA=G.clientX-y,RA=G.clientY-z;H&&K&&Math.hypot(oA,RA)>.5&&!x.matches&&(L=Vx(m,Math.atan2(RA,oA)*180/Math.PI+135),w=Math.hypot(oA,RA)/Math.max(tA-K,8)),y=G.clientX,z=G.clientY,K=tA,s=!!D?.closest(LT),H||(M=tA,u.style.transform=`translate3d(${y}px, ${z}px, 0)`),H=!0,q.dataset.visible="true",o.setAttribute("data-gyroscope-cursor",""),clearTimeout(I),x.matches||(I=setTimeout(()=>{L=Vx(m,0),$()},450)),$()},O=G=>{if(VA(G),!H||G.button!==0||(S=!0,$(),x.matches||!i.current))return;const D=document.createElement("span");D.className="gyro-cursor__ripple",D.style.left=`${y}px`,D.style.top=`${z}px`,i.current.append(D);const tA=D.animate([{transform:"translate(-50%, -50%) scale(.3)",opacity:.55},{transform:"translate(-50%, -50%) scale(1.7)",opacity:0}],{duration:430,easing:"cubic-bezier(.2,.7,.2,1)"});k.add(tA),tA.finished.catch(()=>{}).then(()=>{k.delete(tA),D.remove()})},E=()=>{S=!1,$()},cA=G=>{G.relatedTarget||iA()},nA=G=>{G.key==="Tab"&&iA()},J=()=>{document.hidden&&iA()},U=new MutationObserver(()=>{X=!!document.querySelector("dialog[open]"),X&&H&&iA()});return X=!!document.querySelector("dialog[open]"),U.observe(document.body,{childList:!0,subtree:!0,attributes:!0,attributeFilter:["open"]}),document.addEventListener("pointermove",VA,{passive:!0}),document.addEventListener("pointerdown",O,{passive:!0}),document.addEventListener("pointerup",E,{passive:!0}),document.addEventListener("pointerout",cA,{passive:!0}),document.addEventListener("pointercancel",iA,{passive:!0}),document.addEventListener("keydown",nA),document.addEventListener("visibilitychange",J),window.addEventListener("blur",iA),window.addEventListener("resize",iA),P.addEventListener("change",iA),x.addEventListener("change",iA),()=>{v=!0,iA(),U.disconnect(),document.removeEventListener("pointermove",VA),document.removeEventListener("pointerdown",O),document.removeEventListener("pointerup",E),document.removeEventListener("pointerout",cA),document.removeEventListener("pointercancel",iA),document.removeEventListener("keydown",nA),document.removeEventListener("visibilitychange",J),window.removeEventListener("blur",iA),window.removeEventListener("resize",iA),P.removeEventListener("change",iA),x.removeEventListener("change",iA)}},[]),V.jsxs("div",{ref:t,className:"gyro-cursor","data-visible":"false",style:{"--gyro-color":n},"aria-hidden":"true",children:[V.jsx("div",{ref:i,className:"gyro-cursor__ripples"}),V.jsx("div",{ref:a,className:"gyro-cursor__point",children:V.jsx("svg",{ref:r,className:"gyro-cursor__head",width:"24",height:"24",viewBox:"0 0 24 24",children:V.jsx("path",{id:"pointer-shape",d:"M3.039 4.277l3.904 13.563c.185 .837 .92 1.516 1.831 1.642l.17 .016a2.2 2.2 0 0 0 1.982 -1.006l.045 -.078l1.4 -2.072l4.05 4.05a2.067 2.067 0 0 0 2.924 0l1.047 -1.047c.388 -.388 .606 -.913 .606 -1.461l-.008 -.182a2.067 2.067 0 0 0 -.598 -1.28l-4.047 -4.048l2.103 -1.412c.726 -.385 1.18 -1.278 1.053 -2.189a2.2 2.2 0 0 0 -1.701 -1.845l-13.524 -3.89a1 1 0 0 0 -1.236 1.24z"})})})]})}const dx=1250,$T=2600,A8=600;function t8({children:n}){const{language:t}=Ma(),[a,r]=b.useState("loading"),i=b.useRef(null),q=b.useRef(null),u=b.useRef(null),j=b.useRef(null),o=b.useRef(()=>{}),P=b.useRef(!1),x=t==="zh";return b.useLayoutEffect(()=>{const k=document.documentElement,l=k.getAttribute("data-preloading"),I=window.matchMedia("(prefers-reduced-motion: reduce)");let v=0,H,S=!1,s=!1,X=!1,y=0,z=0;k.setAttribute("data-preloading","true");const K=()=>{l===null?k.removeAttribute("data-preloading"):k.setAttribute("data-preloading",l),document.removeEventListener("keydown",L),I.removeEventListener("change",F)},M=w=>{u.current&&(u.current.textContent=String(Math.floor(w)).padStart(2,"0")),j.current&&(j.current.style.transform=`scaleX(${w/100})`)},m=()=>{S||s||(s=!0,cancelAnimationFrame(v),M(100),P.current=!!i.current?.contains(document.activeElement),r("exiting"),H=setTimeout(()=>{S||(K(),r("complete"))},I.matches?0:A8))},L=w=>{w.key==="Escape"&&m()},F=()=>{I.matches&&m()};o.current=m,document.addEventListener("keydown",L),I.addEventListener("change",F);const Z=w=>{if(S||s)return;z||(z=w);const $=w-z,iA=I.matches?0:dx;if(X&&$>=iA||$>=$T){m();return}y=Math.max(y,Math.min(X?99:90,$/dx*100)),M(y),v=requestAnimationFrame(Z)};return M(0),v=requestAnimationFrame(()=>{if(S||s)return;const w=Array.from(document.images).filter(iA=>{const rA=iA.getBoundingClientRect();return iA.loading!=="lazy"&&rA.top<window.innerHeight&&rA.bottom>0}),$=[document.fonts.ready,...w.map(iA=>iA.decode().catch(()=>{}))];Promise.allSettled($).then(()=>{S||(X=!0)}),v=requestAnimationFrame(Z)}),()=>{S=!0,cancelAnimationFrame(v),clearTimeout(H),o.current=()=>{},K()}},[]),b.useLayoutEffect(()=>{a==="complete"&&P.current&&q.current?.querySelector("#main-content")?.focus({preventScroll:!0})},[a]),V.jsxs(V.Fragment,{children:[V.jsx("div",{ref:q,inert:a!=="complete","aria-busy":a!=="complete",children:n}),a==="complete"&&V.jsx(_T,{color:"#8f4bff"}),a!=="complete"&&V.jsxs("div",{ref:i,className:"site-preloader","data-phase":a,children:[V.jsxs("div",{className:"site-preloader__identity",children:[V.jsx("img",{className:"site-preloader__logo",src:lo,alt:"",width:"58",height:"58"}),V.jsxs("div",{className:"site-preloader__wordmark","aria-label":"Xiaoyi Chen",children:[V.jsx("span",{children:V.jsx("strong",{children:"Xiaoyi"})}),V.jsx("span",{children:"Chen"})]}),V.jsx("p",{children:x?"品牌视觉设计":"Brand design"})]}),V.jsxs("div",{className:"site-preloader__bottom",children:[V.jsxs("div",{className:"site-preloader__meta",children:[V.jsx("p",{role:"status",children:x?"正在准备作品集":"Preparing the portfolio"}),V.jsxs("span",{className:"site-preloader__count","aria-hidden":"true",children:[V.jsx("span",{ref:u,children:"00"}),V.jsx("small",{children:"%"})]})]}),V.jsx("div",{className:"site-preloader__track","aria-hidden":"true",children:V.jsx("span",{ref:j})}),V.jsxs("button",{className:"site-preloader__skip",type:"button",onClick:()=>o.current(),children:[x?"跳过开屏":"Skip intro",V.jsx("span",{"aria-hidden":"true",children:"↗"})]})]})]})]})}function e8(){return V.jsx(t8,{children:V.jsx(D7,{children:V.jsxs(Un,{element:V.jsx(H6,{}),children:[V.jsx(Un,{index:!0,element:V.jsx(OT,{})}),V.jsx(Un,{path:"works",element:V.jsx(YT,{})}),V.jsx(Un,{path:"works/:projectId",element:V.jsx(wT,{})}),V.jsx(Un,{path:"profile",element:V.jsx(yT,{})}),V.jsx(Un,{path:"archive",element:V.jsx(oT,{})}),V.jsx(Un,{path:"contact",element:V.jsx(xT,{})}),V.jsx(Un,{path:"*",element:V.jsx(oo,{to:"/",replace:!0})})]})})})}F3.createRoot(document.getElementById("root")).render(V.jsx(b.StrictMode,{children:V.jsx(J0,{children:V.jsx(l0,{children:V.jsx(e8,{})})})}));const qu=8,ox={low:150,medium:210,high:280},Tf=[-42,-76,84,94],Px=2400,qc=3,a8=2.6,n8=19,In=[0,-3],r8={press:1,lift:-1,none:0},xx={split:[[7,4.2,-4,4,4],[-8,3.6,3,4,4]],backlit:[[6,1.6,-15,5,3],[-7,1.4,-13,5,3]],overhead:[[3,7.5,-4,3,3],[-3,7,-1,3,3]]},c8=Math.PI/180,kx=`
 uniform vec4 uRipples[${qu}];
 uniform vec4 uWave;
 uniform float uSquare;
