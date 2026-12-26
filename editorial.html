@@ -8416,6 +8416,11 @@ function SunAdHero({language}) {
     ['./assets/18a13a2b8525.webp', 'dimsum', 2200, tr('蔡澜点心春季新品餐桌场景', 'Chua Lam Dim Sum spring menu table scene')],
     [fp, 'pad', 2400, tr('Doudou 尿垫包装与家中的小狗', 'Doudou pet pad packaging next to a dog at home')]
   ]
+  const sources = (src,name,width) => [
+    './assets/editorial/'+name+'-800.webp 800w',
+    ...(width>1280 ? ['./assets/editorial/'+name+'-1280.webp 1280w'] : []),
+    src+' '+width+'w'
+  ].join(', ')
   const count = slides.length
   const current = zc[slide]
   const name = (p) => p.id === 'tsailan-dim-sum' ? tr('蔡澜点心', p.title) : p.title
@@ -8481,7 +8486,7 @@ function SunAdHero({language}) {
         }},
         h('div', {className:'sa-reel-stage'}, slides.map(([src, small, w, alt], i) =>
           h('div', {key:small, className:'sa-reel-slide' + (i === slide ? ' is-active' : ''), 'aria-hidden':i !== slide},
-            h('img', {src, srcSet:'./assets/editorial/' + small + '-800.webp 800w, ' + src + ' ' + w + 'w',
+            h('img', {src, srcSet:sources(src,small,w),
               sizes:'(max-width: 760px) 92vw, (max-width: 1600px) 61vw, 990px',
               fetchPriority:i === slide ? 'high' : 'low', alt, decoding:'async', draggable:false}))))),
       h('div', {className:'sa-reel-bar'},
@@ -8600,7 +8605,7 @@ function SunAdWorks({language}) {
         h(
           'div',
           {className: 'sa-plate__media'},
-          h('img', {src: fp, srcSet:'./assets/editorial/pad-800.webp 800w, '+fp+' 2400w', sizes:'92vw', alt: p3.heroImage[language], loading: 'lazy', decoding: 'async'})
+          h('img', {src: fp, srcSet:'./assets/editorial/pad-800.webp 800w, ./assets/editorial/pad-1280.webp 1280w, '+fp+' 2400w', sizes:'92vw', alt: p3.heroImage[language], loading: 'lazy', decoding: 'async'})
         ),
         h(
           'div',
