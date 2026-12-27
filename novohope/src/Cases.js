@@ -173,3 +173,63 @@ export function PressSheet({ choice, choose, t }) {
     focus !== null && h(Zoom, { slides, start: focus, t, close: () => setFocus(null) })
   ]);
 }
+
+export function AmazonGrid({ choice, choose, t, en }) {
+  const [focus, setFocus] = useState(null);
+  const slides = count(8).map(i => [
+    i ? file(choice.id + '-' + (i + 1)) : original(choice.id),
+    choice.label + ' · ' + t('亚马逊主图', 'Amazon listing') + ' ' + number(i)
+  ]);
+  return h('section', { className: 'amazon-block', id: 'amazon', 'aria-labelledby': 'amazon-title' }, [
+    h('div', { className: 'eyebrow' }, [
+      h('span', null, t('亚马逊电商主图', 'Amazon listing set') + '　/　' + choice.label + ' · ' + (en ? choice.en : choice.cn)),
+      h('span', null, '1 + 7　/　01 — 08')
+    ]),
+    h('div', { className: 'amazon-intro' }, [
+      h('div', null, [
+        h('h2', { id: 'amazon-title' }, t('一套包装语言，延伸进八张电商主图。', 'One packaging system across eight listing frames.')),
+        h('p', null, t(
+          '从第 01 张白底主图到 02–08 的功能卖点、核心成分与喂食场景，七款口含膜延续同一套排版节奏，用主色和猫狗插画一眼区分用途。',
+          'From the white hero frame (01) through benefits, ingredients, and feeding scenes (02–08), all seven SKUs share one clear visual language led by color and illustration.'
+        ))
+      ]),
+      h('div', { className: 'amazon-tabs', role: 'group', 'aria-label': t('切换亚马逊主图款式', 'Switch Amazon listing SKU') },
+        products.map(item =>
+          h('button', {
+            key: item.id,
+            type: 'button',
+            'aria-pressed': String(choice.id === item.id),
+            onClick: () => choose(item),
+            style: { '--chip': item.chip }
+          }, [
+            h('i', { 'aria-hidden': 'true' }),
+            h('span', null, item.label)
+          ])
+        )
+      )
+    ]),
+    h('div', { className: 'amazon-grid', key: choice.id },
+      slides.map(([src, alt], i) =>
+        h('button', {
+          key: src,
+          type: 'button',
+          className: 'amazon-card',
+          onClick: () => setFocus(i),
+          'aria-label': alt + ' · ' + t('点击放大', 'Click to enlarge')
+        }, [
+          h('div', { className: 'amazon-frame' },
+            h('img', { src, alt, loading: 'lazy', decoding: 'async' })
+          ),
+          h('div', { className: 'amazon-meta' }, [
+            h('span', null, [
+              h('strong', null, number(i)),
+              h('em', null, i === 0 ? t('主图', 'Hero') : t('详情图', 'Detail'))
+            ]),
+            h('span', { className: 'amazon-zoom', 'aria-hidden': 'true' }, '↗')
+          ])
+        ])
+      )
+    ),
+    focus !== null && h(Zoom, { slides, start: focus, t, close: () => setFocus(null) })
+  ]);
+}

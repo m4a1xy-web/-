@@ -2270,6 +2270,174 @@ body:has(.nh-case) .site-header{
   letter-spacing:.08em;
 }
 
+
+/* 4x2 Amazon 1+7 Listing Contact Sheet (.nh-amazon*) */
+.nh-amazon{
+  padding:clamp(44px,4.8vw,76px) 0 clamp(40px,4.5vw,68px);
+  border-top:1px solid var(--line);
+}
+.nh-amazon-intro{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto;
+  gap:24px 40px;
+  align-items:end;
+  margin:clamp(22px,2.4vw,36px) 0 clamp(28px,3vw,44px);
+}
+.nh-amazon-intro h2{
+  margin:0;
+  font-size:clamp(28px,3.4vw,56px);
+  line-height:1.15;
+  letter-spacing:-.035em;
+  text-wrap:balance;
+  color:var(--ink);
+}
+.nh-amazon-intro p{
+  margin:.95em 0 0;
+  max-width:44em;
+  font-size:clamp(14.5px,1.1vw,18px);
+  line-height:1.85;
+  color:var(--muted);
+  text-wrap:pretty;
+}
+.nh-amazon-tabs{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  justify-content:flex-end;
+  max-width:520px;
+}
+.nh-amazon-tabs button{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:8px 14px;
+  border:1px solid var(--line);
+  background:transparent;
+  color:var(--ink);
+  font-size:clamp(12px,.92vw,14px);
+  font-weight:600;
+  letter-spacing:.04em;
+  transition:background-color .22s ease,color .22s ease,border-color .22s ease,transform .22s ease;
+}
+.nh-amazon-tabs button i{
+  width:10px;
+  height:10px;
+  border-radius:50%;
+  background:var(--chip);
+  flex:none;
+  box-shadow:inset 0 0 0 1px rgba(0,0,0,.18);
+}
+.nh-amazon-tabs button:hover{
+  border-color:var(--ink);
+  transform:translateY(-1px);
+}
+.nh-amazon-tabs button[aria-pressed=true]{
+  background:var(--ink);
+  color:var(--warm);
+  border-color:var(--ink);
+}
+.nh-amazon-grid{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:clamp(12px,1.45vw,22px);
+}
+.nh-amazon-card{
+  display:flex!important;
+  flex-direction:column;
+  align-items:stretch!important;
+  gap:0!important;
+  text-align:left;
+  width:100%;
+  cursor:zoom-in;
+  border:1px solid var(--line);
+  background:var(--paper, #fff);
+  overflow:hidden;
+  transition:transform .35s cubic-bezier(.2,.8,.2,1),border-color .28s ease,box-shadow .35s ease;
+}
+.nh-amazon-card:hover{
+  border-color:color-mix(in srgb,var(--ink) 38%,transparent);
+}
+.nh-amazon-frame{
+  position:relative;
+  width:100%;
+  aspect-ratio:1 / 1;
+  overflow:hidden;
+  background:#fff;
+}
+.nh-amazon-frame img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+  transition:transform .65s cubic-bezier(.165,.84,.44,1);
+  animation:nhAppear .45s both;
+}
+.nh-amazon-card:hover .nh-amazon-frame img{
+  transform:scale(1.035);
+}
+.nh-amazon-meta{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  padding:10px 12px;
+  border-top:1px solid var(--line);
+  font-size:12px;
+  line-height:1.3;
+  color:var(--muted);
+  background:var(--warm);
+}
+.nh-amazon-meta strong{
+  font-family:var(--font-mono, Consolas, monospace);
+  font-weight:600;
+  color:var(--ink);
+  letter-spacing:.06em;
+}
+.nh-amazon-meta em{
+  font-style:normal;
+  margin-left:6px;
+  font-size:11px;
+  color:var(--muted);
+}
+.nh-amazon-zoom{
+  font-size:13px;
+  opacity:.55;
+  transition:opacity .2s,transform .2s;
+}
+.nh-amazon-card:hover .nh-amazon-zoom{
+  opacity:1;
+  transform:translate(2px,-2px);
+}
+@media(max-width:960px){
+  .nh-amazon-intro{grid-template-columns:1fr;gap:18px}
+  .nh-amazon-tabs{justify-content:flex-start;max-width:none}
+  .nh-amazon-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:640px){
+  .nh-amazon{padding:32px 0 36px}
+  .nh-amazon-intro h2{font-size:clamp(24px,6.8vw,36px)}
+  .nh-amazon-tabs{gap:6px}
+  .nh-amazon-tabs button{padding:6px 10px;font-size:11.5px;gap:6px}
+  .nh-amazon-grid{gap:10px}
+  .nh-amazon-meta{padding:8px 9px;font-size:11px}
+}
+
+/* Main Portfolio Edition: Amazon 4x2 styling */
+.nh-case .nh-amazon-intro h2{
+  font-family:var(--font-display);
+  font-weight:600;
+}
+.nh-case .nh-amazon-tabs button{
+  border-radius:999px;
+}
+.nh-case .nh-amazon-card{
+  border-radius:12px;
+}
+.nh-case .nh-amazon-card:hover{
+  transform:translateY(-3px);
+  box-shadow:0 14px 28px -18px rgba(0,0,0,.22);
+}
+
 </style>
 </head><body>
 <div id="root"></div><noscript>请用浏览器打开此文件，并允许 JavaScript 以查看完整作品集。</noscript>
@@ -8245,6 +8413,35 @@ function NHPressSheet({choice,choose,t}){
     focus!==null&&V.jsx(NHZoom,{slides,start:focus,t,close:()=>setFocus(null)})
   ]});
 }
+function NHAmazonGrid({choice,choose,t,en}){
+  const [focus,setFocus]=b.useState(null);
+  const slides=Array.from({length:8},(_,i)=>[
+    i?NH_BASE+"works/"+choice.id+"-"+(i+1)+".jpg":NH_BASE+"media/"+choice.id+".webp",
+    choice.label+" · "+t("亚马逊主图","Amazon listing")+" "+nhNum(i)
+  ]);
+  return V.jsxs("section",{className:"nh-amazon",id:"nh-commerce","aria-labelledby":"nh-amazon-title",children:[
+    V.jsxs("div",{className:"nh-eyebrow",children:[
+      V.jsx("span",{children:t("亚马逊电商主图","Amazon listing set")+"　/　"+choice.label+" · "+(en?choice.en:choice.cn)}),
+      V.jsx("span",{children:"1 + 7　/　01 — 08"})
+    ]}),
+    V.jsxs("div",{className:"nh-amazon-intro",children:[
+      V.jsxs("div",{children:[
+        V.jsx("h2",{id:"nh-amazon-title",children:t("一套包装语言，延伸进八张电商主图。","One packaging system across eight listing frames.")}),
+        V.jsx("p",{children:t("从第 01 张白底主图到 02–08 的功能卖点、核心成分与喂食场景，七款口含膜延续同一套排版节奏，用主色和猫狗插画一眼区分用途。","From the white hero frame (01) through benefits, ingredients, and feeding scenes (02–08), all seven SKUs share one clear visual language led by color and illustration.")})
+      ]}),
+      V.jsx("div",{className:"nh-amazon-tabs",role:"group","aria-label":t("切换亚马逊主图款式","Switch Amazon listing SKU"),children:NH_PRODUCTS.map(item=>V.jsxs("button",{type:"button","aria-pressed":String(choice.id===item.id),onClick:()=>choose(item),style:{"--chip":item.chip},children:[V.jsx("i",{"aria-hidden":"true"}),V.jsx("span",{children:item.label})]},item.id))})
+    ]}),
+    V.jsx("div",{className:"nh-amazon-grid",children:slides.map(([src,alt],i)=>V.jsxs("button",{type:"button",className:"nh-amazon-card",onClick:()=>setFocus(i),"aria-label":alt+" · "+t("点击放大","Click to enlarge"),children:[
+      V.jsx("div",{className:"nh-amazon-frame",children:V.jsx("img",{src,alt,loading:"lazy",decoding:"async"})}),
+      V.jsxs("div",{className:"nh-amazon-meta",children:[
+        V.jsxs("span",{children:[V.jsx("strong",{children:nhNum(i)}),V.jsx("em",{children:i===0?t("主图","Hero"):t("详情图","Detail")})]}),
+        V.jsx("span",{className:"nh-amazon-zoom","aria-hidden":"true",children:"↗"})
+      ]})
+    ]},src))},choice.id),
+    focus!==null&&V.jsx(NHZoom,{slides,start:focus,t,close:()=>setFocus(null)})
+  ]});
+}
+
 function NHCase({language}){
   const en=language==="en",t=(zh,ang)=>en?ang:zh;
   const rootRef=b.useRef(null),heroRef=b.useRef(null),posRef=b.useRef(null),bandsRef=b.useRef(null),controller=b.useRef(null);
@@ -8319,6 +8516,7 @@ function NHCase({language}){
         V.jsx(NHListing,{choice,t})
       ]}),
       V.jsx(NHPressSheet,{t,choice,choose:pick}),
+      V.jsx(NHAmazonGrid,{choice,choose:pick,t,en}),
       V.jsxs("div",{className:"nh-narrative-grid",children:[
         V.jsx("img",{loading:"lazy",src:NH_BASE+"media/series.webp",alt:t("系列包装","The full range")}),
         V.jsx("img",{loading:"lazy",src:NH_BASE+"media/poster.webp",alt:t("系列传播海报","Campaign poster")})

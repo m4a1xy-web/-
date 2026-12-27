@@ -2,7 +2,7 @@ import { h, Fragment } from 'preact';
 import { useState, useEffect, useRef, useLayoutEffect } from 'preact/hooks';
 import { ArrowUpRight, ArrowRight, ArrowDown, ArrowCounterClockwise, X } from './icons.js';
 import { project, products, origin, portfolioHome, original, asset } from './content.js';
-import { Listing, PressSheet } from './Cases.js';
+import { Listing, PressSheet, AmazonGrid } from './Cases.js';
 import { Carton } from './Carton.js';
 import { lighting, cycleMs } from './novo.js';
 
@@ -270,6 +270,7 @@ function Novo(props) {
         h(Listing, { choice, t })
       ]),
       h(PressSheet, { t, choice, choose: pick }),
+      h(AmazonGrid, { t, en, choice, choose: pick }),
       h('div', { className: 'narrative-grid' }, [
         h('img', { loading: 'lazy', src: original('series'), alt: t('系列包装', 'The full range') }),
         h('img', { loading: 'lazy', src: original('poster'), alt: t('系列传播海报', 'Campaign poster') })

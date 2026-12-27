@@ -42,3 +42,35 @@ dialog.lightbox{width:100vw;height:100dvh;max-width:100%;max-height:100%;margin:
   .foil-photo{margin-block:10vw}
   .lightbox header button{font-size:20px}
 }
+.amazon-block{padding:4vw 0 3.5vw;border-top:1px solid #130f1622}
+.amazon-intro{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px 40px;align-items:end;margin:2.4vw 0 3vw}
+.amazon-intro h2{font-size:clamp(28px,3.6vw,64px);line-height:1.15;letter-spacing:-.04em;text-wrap:balance}
+.amazon-intro p{margin:.9em 0 0;max-width:44em;font-size:clamp(15px,1.18vw,20px);line-height:1.8;color:#5c5560;text-wrap:pretty}
+.amazon-tabs{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;max-width:520px}
+.amazon-tabs button{padding:8px 14px;border:1px solid #130f1628;border-radius:999px;font-size:clamp(12px,.95vw,15px);font-weight:700;gap:8px;transition:.22s}
+.amazon-tabs button i{width:10px;height:10px;border-radius:50%;background:var(--chip);box-shadow:inset 0 0 0 1px #0003}
+.amazon-tabs button:hover{border-color:#130f16;transform:translateY(-1px)}
+.amazon-tabs button[aria-pressed=true]{background:#130f16;color:#f6f4f1;border-color:#130f16}
+.amazon-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.4vw}
+.amazon-card{display:flex;flex-direction:column;align-items:stretch;gap:0;text-align:left;cursor:zoom-in;border:1px solid #130f161f;border-radius:10px;background:#fff;overflow:hidden;transition:transform .32s ease,border-color .25s ease,box-shadow .32s ease}
+.amazon-card:hover{transform:translateY(-3px);border-color:#130f1666;box-shadow:0 14px 26px -18px #18082040}
+.amazon-frame{width:100%;aspect-ratio:1/1;overflow:hidden;background:#fff}
+.amazon-frame img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease;animation:appear .45s both}
+.amazon-card:hover .amazon-frame img{transform:scale(1.035)}
+.amazon-meta{display:flex;align-items:center;justify-content:space-between;padding:10px 12px;border-top:1px solid #130f1618;font-size:12px;color:#5c5560;background:#f6f4f1}
+.amazon-meta strong{font-family:Consolas,monospace;color:#130f16;letter-spacing:.06em}
+.amazon-meta em{font-style:normal;margin-left:6px;font-size:11px}
+.amazon-zoom{opacity:.55;transition:.2s}
+.amazon-card:hover .amazon-zoom{opacity:1;transform:translate(2px,-2px)}
+@media(max-width:960px){
+  .amazon-intro{grid-template-columns:1fr;gap:18px}
+  .amazon-tabs{justify-content:flex-start;max-width:none}
+  .amazon-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+}
+@media(max-width:720px){
+  .amazon-block{padding:9vw 0 8vw}
+  .amazon-intro{margin:5vw 0 6vw}
+  .amazon-intro h2{font-size:clamp(26px,7vw,40px)}
+  .amazon-tabs button{padding:6px 10px;font-size:11.5px}
+  .amazon-meta{padding:8px 9px;font-size:11px}
+}
