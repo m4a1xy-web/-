@@ -105,19 +105,29 @@ function carton(canvas, variant, onMissing) {
   }
   foilGeo.computeVertexNormals();
   const pouch = new T.MeshPhysicalMaterial({
-    roughness: 0.48,
-    metalness: 0.11,
-    color: 0xdddbea,
-    clearcoat: 0.13,
-    clearcoatRoughness: 0.44,
-    envMapIntensity: 0.23,
+    roughness: 0.44,
+    metalness: 0.08,
+    color: 0xffffff,
+    clearcoat: 0.16,
+    clearcoatRoughness: 0.42,
+    envMapIntensity: 0.22,
+    side: T.FrontSide
+  });
+  const pouchBack = new T.MeshPhysicalMaterial({
+    roughness: 0.44,
+    metalness: 0.08,
+    color: 0xffffff,
+    clearcoat: 0.16,
+    clearcoatRoughness: 0.42,
+    envMapIntensity: 0.22,
     side: T.FrontSide
   });
   const foil = add(body, foilGeo, pouch, 0, 0, 0);
-  const rear = new T.MeshStandardMaterial({ side: T.BackSide, roughness: 0.58, metalness: 0.17, envMapIntensity: 0.4 });
-  add(foil, foilGeo, rear, 0, 0, -0.006);
+  const foilBackGeo = foilGeo.clone();
+  foilBackGeo.rotateY(Math.PI);
+  add(foil, foilBackGeo, pouchBack, 0, 0, -0.004);
   const blend = { value: 1 };
-  const prints = { ...panels, pouch };
+  const prints = { ...panels, pouch, pouchBack };
   const layers = {};
   // Move one narrow band of reflected light over all the printed surfaces at the changeover.
   // Each side keeps its original UVs, including the rotated underside.
@@ -146,7 +156,7 @@ function carton(canvas, variant, onMissing) {
         diffuseColor*=currentInk;
       `);
     };
-    material.customProgramCacheKey = () => name === 'pouch' ? 'sachet' : 'soft-touch';
+    material.customProgramCacheKey = () => (name === 'pouch' || name === 'pouchBack') ? 'sachet' : 'soft-touch';
   }
   const filmMat = new T.MeshPhysicalMaterial({
     color: 0xffc879,
@@ -191,7 +201,7 @@ function carton(canvas, variant, onMissing) {
     held = null, opened = reduce.matches ? 1 : 0, openTo = 1, openSpeed = 0;
   const abort = new AbortController();
   const opts = { signal: abort.signal };
-  const oldTone = new T.Color(), newTone = new T.Color(), lightEdge = new T.Color(0xfff3df);
+  const oldTone = new T.Color(), newTone = new T.Color(), curTone = new T.Color(), lightEdge = new T.Color(0xfff3df);
   let requested = null, shown = null, changingAt = null;
   assembly.visible = false;
   async function set(v) {
@@ -199,7 +209,7 @@ function carton(canvas, variant, onMissing) {
     requested = v;
     const art = sachetArt(v.id);
     const images = await Promise.all(Object.keys(prints).map(name =>
-      r.ready(name === 'pouch' ? art.source : asset('./press/' + v.id + '-' + name + '.jpg'))));
+      r.ready(name === 'pouch' ? art.source : name === 'pouchBack' ? art.back : asset('./press/' + v.id + '-' + name + '.jpg'))));
     if (abort.signal.aborted || requested !== v) return;
     if (images.some(img => !img)) {
       onMissing();
@@ -210,9 +220,7 @@ function carton(canvas, variant, onMissing) {
       if (name === 'base') { map.center.set(0.5, 0.5); map.rotation = Math.PI; }
       layer.lastInk.value = mat.map || map;
       layer.lastRect.value.copy(layer.inkRect.value);
-      if (name === 'pouch') {
-        layer.inkRect.value.set(art.left, 1 - art.top - art.height, art.width, art.height);
-      }
+      layer.inkRect.value.set(0, 0, 1, 1);
       mat.map = map;
       if (!shown) mat.needsUpdate = true;
     }
@@ -281,9 +289,9 @@ function carton(canvas, variant, onMissing) {
     start ??= now;
     const progress = changingAt === null || still ? 1 : clamp((now - changingAt) / 970, 0, 1);
     blend.value = progress * progress * (3 - 2 * progress);
-    rear.color.lerpColors(oldTone, newTone, blend.value);
-    flapInk.color.copy(rear.color);
-    edge.color.copy(rear.color).lerp(lightEdge, 0.14);
+    curTone.lerpColors(oldTone, newTone, blend.value);
+    flapInk.color.copy(curTone);
+    edge.color.copy(curTone).lerp(lightEdge, 0.14);
     const swing = sin(progress * Math.PI);
     if (progress === 1) changingAt = null;
     const intro = still ? 0 : Math.pow(Math.max(0, 1 - (now - start) / 950), 3);

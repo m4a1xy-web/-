@@ -22,15 +22,14 @@ const rectangles = {
 };
 
 export function sachetArt(id, base = './novohope/') {
-  const [x, y, w, h] = rectangles[id], six = id === 'heart';
-  const [width, height] = six ? [1672, 941] : [4242, 2368];
   return {
-    source: base + (six ? 'works/inner.jpg' : 'works/sachet-series.jpg'),
-    left: x / width,
-    top: y / height,
-    width: w / width,
-    height: h / height,
-    ratio: w / h
+    source: base + 'sachet/' + id + '-front.jpg',
+    back: base + 'sachet/' + id + '-back.jpg',
+    left: 0,
+    top: 0,
+    width: 1,
+    height: 1,
+    ratio: 44 / 83
   };
 }
 
@@ -265,20 +264,30 @@ export function mountCarton(canvas, variant, base = './novohope/', onMissing = (
   }
   foilGeo.computeVertexNormals();
   const pouch = new T.MeshPhysicalMaterial({
-    roughness: 0.48,
-    metalness: 0.11,
-    color: 0xdddbea,
-    clearcoat: 0.13,
-    clearcoatRoughness: 0.44,
-    envMapIntensity: 0.23,
+    roughness: 0.44,
+    metalness: 0.08,
+    color: 0xffffff,
+    clearcoat: 0.16,
+    clearcoatRoughness: 0.42,
+    envMapIntensity: 0.22,
+    side: T.FrontSide
+  });
+  const pouchBack = new T.MeshPhysicalMaterial({
+    roughness: 0.44,
+    metalness: 0.08,
+    color: 0xffffff,
+    clearcoat: 0.16,
+    clearcoatRoughness: 0.42,
+    envMapIntensity: 0.22,
     side: T.FrontSide
   });
   const foil = add(body, foilGeo, pouch, 0, 0, 0);
-  const rear = new T.MeshStandardMaterial({ side: T.BackSide, roughness: 0.58, metalness: 0.17, envMapIntensity: 0.4 });
-  add(foil, foilGeo, rear, 0, 0, -0.006);
+  const foilBackGeo = foilGeo.clone();
+  foilBackGeo.rotateY(Math.PI);
+  add(foil, foilBackGeo, pouchBack, 0, 0, -0.004);
 
   const blend = { value: 1 };
-  const prints = { ...panels, pouch };
+  const prints = { ...panels, pouch, pouchBack };
   const layers = {};
   for (const [name, material] of Object.entries(prints)) {
     const maps = layers[name] = {
@@ -305,7 +314,7 @@ export function mountCarton(canvas, variant, base = './novohope/', onMissing = (
         diffuseColor*=currentInk;
       `);
     };
-    material.customProgramCacheKey = () => name === 'pouch' ? 'sachet' : 'soft-touch';
+    material.customProgramCacheKey = () => (name === 'pouch' || name === 'pouchBack') ? 'sachet' : 'soft-touch';
   }
 
   const filmMat = new T.MeshPhysicalMaterial({
@@ -352,7 +361,7 @@ export function mountCarton(canvas, variant, base = './novohope/', onMissing = (
     held = null, opened = reduce.matches ? 1 : 0, openTo = 1, openSpeed = 0;
   const abort = new AbortController();
   const opts = { signal: abort.signal };
-  const oldTone = new T.Color(), newTone = new T.Color(), lightEdge = new T.Color(0xfff3df);
+  const oldTone = new T.Color(), newTone = new T.Color(), curTone = new T.Color(), lightEdge = new T.Color(0xfff3df);
   let requested = null, shown = null, changingAt = null;
   assembly.visible = false;
 
@@ -361,7 +370,7 @@ export function mountCarton(canvas, variant, base = './novohope/', onMissing = (
     requested = v;
     const art = sachetArt(v.id, base);
     const images = await Promise.all(Object.keys(prints).map(name =>
-      r.ready(name === 'pouch' ? art.source : base + 'press/' + v.id + '-' + name + '.jpg')));
+      r.ready(name === 'pouch' ? art.source : name === 'pouchBack' ? art.back : base + 'press/' + v.id + '-' + name + '.jpg')));
     if (abort.signal.aborted || requested !== v) return;
     if (images.some(img => !img)) {
       onMissing();
@@ -372,9 +381,7 @@ export function mountCarton(canvas, variant, base = './novohope/', onMissing = (
       if (name === 'base') { map.center.set(0.5, 0.5); map.rotation = Math.PI; }
       layer.lastInk.value = mat.map || map;
       layer.lastRect.value.copy(layer.inkRect.value);
-      if (name === 'pouch') {
-        layer.inkRect.value.set(art.left, 1 - art.top - art.height, art.width, art.height);
-      }
+      layer.inkRect.value.set(0, 0, 1, 1);
       mat.map = map;
       if (!shown) mat.needsUpdate = true;
     }
@@ -444,9 +451,9 @@ export function mountCarton(canvas, variant, base = './novohope/', onMissing = (
     start ??= now;
     const progress = changingAt === null || still ? 1 : clamp((now - changingAt) / 970, 0, 1);
     blend.value = progress * progress * (3 - 2 * progress);
-    rear.color.lerpColors(oldTone, newTone, blend.value);
-    flapInk.color.copy(rear.color);
-    edge.color.copy(rear.color).lerp(lightEdge, 0.14);
+    curTone.lerpColors(oldTone, newTone, blend.value);
+    flapInk.color.copy(curTone);
+    edge.color.copy(curTone).lerp(lightEdge, 0.14);
     const swing = sin(progress * Math.PI);
     if (progress === 1) changingAt = null;
     const intro = still ? 0 : Math.pow(Math.max(0, 1 - (now - start) / 950), 3);

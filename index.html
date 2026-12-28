@@ -8246,9 +8246,7 @@ const NH_HUES={
 };
 const NH_CYCLE=8500;
 function nhSachetArt(id){
-  const [x,y,w,h]=NH_RECTS[id],six=id==="heart";
-  const [W,H]=six?[1672,941]:[4242,2368];
-  return {source:NH_BASE+(six?"works/inner.jpg":"works/sachet-series.jpg"),left:x/W,top:y/H,width:w/W,height:h/H,ratio:w/h};
+  return {source:NH_BASE+"sachet/"+id+"-front.jpg",back:NH_BASE+"sachet/"+id+"-back.jpg",left:0,top:0,width:1,height:1,ratio:44/83};
 }
 function nhLighting(id){
   const [n,s,l,p]=NH_HUES[id];
@@ -8296,7 +8294,7 @@ function NHCarton({variant,en,controller,onHoldChange}){
   const variantRef=b.useRef(variant);variantRef.current=variant;
   b.useEffect(()=>{
     let cancelled=false;
-    import("./novohope/src/carton-engine.js?v=float3").then(mod=>{
+    import("./novohope/src/carton-engine.js?v=sachet1").then(mod=>{
       if(cancelled||!canvas.current)return;
       try{
         const ctrl=mod.mountCarton(canvas.current,variantRef.current,NH_BASE,()=>setFailed(true));

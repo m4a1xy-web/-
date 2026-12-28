@@ -13,15 +13,14 @@ const rectangles = {
 };
 
 export function sachetArt(id) {
-  const [x, y, w, h] = rectangles[id], six = id === 'heart';
-  const [width, height] = six ? [1672, 941] : [4242, 2368];
   return {
-    source: asset(six ? './works/inner.jpg' : './works/sachet-series.jpg'),
-    left: x / width,
-    top: y / height,
-    width: w / width,
-    height: h / height,
-    ratio: w / h
+    source: asset('./sachet/' + id + '-front.jpg'),
+    back: asset('./sachet/' + id + '-back.jpg'),
+    left: 0,
+    top: 0,
+    width: 1,
+    height: 1,
+    ratio: 44 / 83
   };
 }
 
