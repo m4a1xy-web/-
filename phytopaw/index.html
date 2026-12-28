@@ -1,0 +1,2174 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#09231b"><title>PhytoPaw 植爪 · 陈晓奕</title>
+<style>
+@font-face{font-family:Man;src:url(../assets/a79767a1f076.ttf) format('truetype');font-display:swap}
+*{box-sizing:border-box}html,body{margin:0;background:#041912;color:#fffdf3;font:15px/1.5 var(--sans)}body{overflow-x:clip}a,button{font:inherit;cursor:pointer;color:inherit;text-decoration:none;background:none;border:0;padding:0;-webkit-tap-highlight-color:transparent}button:focus-visible,a:focus-visible{outline:2px solid #e8f3b3;outline-offset:6px}svg{display:block}#hero{height:100vh;height:100svh;width:100%;position:sticky;top:0;overflow:hidden;isolation:isolate;touch-action:pan-y pinch-zoom;--edge:clamp(26px,5vw,120px);--ease:cubic-bezier(.22,.74,.14,1)}
+#frame{position:absolute;inset:0;overflow:hidden;z-index:-2;background:#061c16}
+#set{position:absolute;aspect-ratio:1840/855;transform-origin:58% 75%;will-change:transform}
+#sky{display:none}#forest,#glass{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
+#glass{opacity:0;transition:opacity .32s}#glass.on{opacity:1}
+#frame:after{position:absolute;inset:0;content:'';background:linear-gradient(180deg,#0117108c,transparent 19%,transparent 76%,#00110dc7),linear-gradient(90deg,#00181140,transparent 52%);pointer-events:none;transition:background-color 1s}
+.night #frame:after{background-color:#02182b2e}.night #sky,.night #forest{filter:saturate(.77) hue-rotate(34deg) brightness(.56)}.night #glass{filter:saturate(.84) hue-rotate(14deg) brightness(.76)}
+#goods{position:absolute;inset:0;pointer-events:none;transform-origin:57% 79%;will-change:transform}
+#goods{transition:opacity .2s}#glass.on+#goods{opacity:0}#goods img{position:absolute;transform:translateX(-50%);filter:drop-shadow(-8px 10px 8px #031c14a0) brightness(.85)}
+@keyframes rise{0%{opacity:0;transform:translateY(7%) scale(.97)}100%{opacity:1;transform:none}}
+header{position:absolute;top:0;left:var(--edge);right:var(--edge);height:clamp(82px,11vh,130px);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;z-index:6}
+.home,.utils,nav,.cta,.switch,.caption,.eyebrow,.number{display:flex;align-items:center}
+.home{gap:13px;width:max-content;font-size:13px;letter-spacing:.16em;text-transform:uppercase}.home svg{width:40px}.home strong{font-weight:700}
+nav{gap:clamp(25px,3.1vw,75px)}nav a{font-size:15px;letter-spacing:.105em;position:relative;padding:10px 0;}
+nav a:after{content:'';position:absolute;left:0;right:0;bottom:2px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .45s var(--ease)}nav a:hover:after,nav a.current:after{transform:scaleX(1)}
+.utils{justify-self:end;gap:20px;font-size:13px;letter-spacing:.1em;}.utils button{display:grid;place-items:center;min-width:33px;height:44px}.utils #menu{display:none}.utils svg{width:22px}
+.copy{position:absolute;left:clamp(70px,9vw,225px);width:min(35vw,670px);top:49%;transform:translateY(-50%);;pointer-events:none}
+.eyebrow{gap:14px;font-size:clamp(10px,.8vw,16px);letter-spacing:.21em;line-height:1.3}.eyebrow i{height:1px;width:36px;display:inline-block;background:#f4ffedd4}
+h1{font-weight:400;margin:clamp(25px,3.9vh,62px) 0 clamp(17px,3.5vh,52px);width:min(27vw,57vh,600px);position:relative;aspect-ratio:1060/318;overflow:hidden}h1 img{position:absolute;width:178.31%;top:-247.17%;left:-39.15%}
+.subtitle{font:normal clamp(17px,1.42vw,34px)/1.45 var(--sans);letter-spacing:.16em;margin:0;white-space:nowrap}body.en .subtitle{font:normal clamp(17px,1.65vw,32px)/1.25 var(--sans);letter-spacing:.015em;white-space:normal}
+.cta{gap:16px;font-size:14px;letter-spacing:.11em;pointer-events:auto;width:max-content;margin-top:clamp(29px,6vh,80px)}
+.round{border-radius:50%;width:46px;aspect-ratio:1;display:grid;place-items:center;border:1px solid #fffd;transition:background-color .4s,color .4s,transform .55s var(--ease)}
+.round svg{width:19px}.cta:hover .round,.switch button:hover{color:#102f1d;background:#fffff2}.cta:hover .round{transform:rotate(45deg)}.cta .round{width:43px}
+.copy>*{animation:arrive 1.2s .12s var(--ease) both}.copy h1{animation-delay:.21s}.copy p{animation-delay:.3s}.copy .cta{animation-delay:.37s}
+@keyframes arrive{0%{opacity:0;transform:translateY(24px);filter:blur(5px)}100%{opacity:1;transform:translateY(0);filter:blur(0)}}
+footer{position:absolute;left:var(--edge);right:var(--edge);bottom:clamp(22px,5vh,75px);display:flex;justify-content:space-between;align-items:center;gap:18px}
+.caption{gap:16px;letter-spacing:.12em;font-size:13px}.caption svg{width:18px;transition:transform .4s}.caption:hover svg{transform:translateX(-6px)}
+.switch{gap:11px}.switch .round{width:45px;border-color:#fffa}.number{gap:14px;letter-spacing:.12em;font-size:13px;margin-right:18px}.track{height:1px;width:clamp(50px,6.8vw,154px);background:#fff5;position:relative}.track i{position:absolute;top:-.5px;height:2px;background:#fff;left:0;width:11.111%;transform:translateX(var(--pos,0%));transition:transform .95s var(--ease)}
+#name{letter-spacing:.15em;margin-right:24px;font-size:14px}.end{opacity:.7}#hint{position:absolute;left:50%;transform:translateX(-50%);display:flex;gap:12px;align-items:center;font-size:11px;letter-spacing:.17em;color:#fffdf0de;white-space:nowrap;min-height:42px}
+#hint svg{width:16px;animation:dip 2.3s infinite ease-in-out}@keyframes dip{50%{transform:translateY(5px)}}
+@media(max-width:1000px){.home span,#hint{display:none}.copy{left:6.6vw}.eyebrow{letter-spacing:.12em}.subtitle{letter-spacing:.1em}nav{gap:25px}}
+@media(max-aspect-ratio: 6/5){
+#hero{--edge:6vw}header{height:77px;display:flex;justify-content:space-between}.home span{display:block;font-size:10px}.home svg{width:31px}.home{gap:9px}.utils{gap:6px;font-size:12px}.utils #menu{display:grid}.utils svg{width:19px}nav{display:none;position:absolute;top:94%;right:0;flex-direction:column;gap:4px;align-items:start;padding:20px 42px 24px 30px;background:#0a261ef5;backdrop-filter:blur(20px)}nav.show{display:flex}
+.copy{top:clamp(83px,12.2svh,175px);width:90vw;left:8vw;transform:none}.eyebrow{font-size:10px;gap:10px;letter-spacing:.15em}.eyebrow i{width:24px}h1{width:min(52vw,30svh);margin:2.3svh 0 1.7svh}.subtitle{font-size:clamp(14px,3.7vw,21px);letter-spacing:.13em}body.en .subtitle{font-size:15px}.cta{position:absolute;left:0;top:100%;font-size:12px;gap:10px;margin-top:2.4svh}.cta .round{width:31px}.cta svg{width:15px}
+#sky{display:block;position:absolute;inset:-5%;width:110%;height:110%;object-fit:cover;object-position:23% center;filter:blur(12px) brightness(.63);opacity:.92}#set{mask-image:linear-gradient(transparent,black 22%,black 89%,transparent 100%)}#frame:after{background:linear-gradient(180deg,#001b1240 20%,transparent 45%,transparent 72%,#00140fe0)}
+footer{bottom:max(3.4svh,env(safe-area-inset-bottom));gap:4px}.caption{font-size:12px;gap:8px}.switch{gap:8px}.switch .round{width:37px}.switch svg{width:16px}.number{margin-right:5px;gap:8px;font-size:11px}.track{width:38px}#name{position:absolute;right:0;bottom:calc(100% + 9px);font-size:11px;margin:0;letter-spacing:.085em}}
+@media(max-height:540px) and (min-aspect-ratio:6/5){header{height:54px}.copy{transform:translateY(-50%);top:48%;width:38vw}h1{width:22vw;margin:14px 0}.subtitle{font-size:14px}.cta{margin-top:16px;font-size:12px}.cta .round,.switch .round{width:31px}footer{bottom:15px}.eyebrow{font-size:9px}nav a{font-size:12px}}
+@media(max-width:740px) and (min-aspect-ratio:6/5){nav{gap:12px}.utils{gap:3px}.home svg{width:28px}.eyebrow{font-size:8px;gap:6px}.eyebrow i{width:15px}.number{margin-right:7px;gap:7px}#name{margin-right:9px}.caption{font-size:11px}.copy{left:5vw}}@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+@font-face{font-family:Man;src:url(../assets/38d6c98baade.ttf) format('truetype');font-weight:700;font-display:swap}
+
+:root{--sans:Man,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC","Heiti SC",Arial,sans-serif;--hue:#007b70;--ink:#103c36;--muted:#48635a;--sheet:#f8faf5;--mist:#e8efe6;--easing:cubic-bezier(.18,.75,.15,1);--edge:clamp(28px,7.5vw,170px);--pad:clamp(84px,9vw,192px);--rail:72px;scroll-behavior:smooth}
+select,button,a,input,dialog{font-family:inherit}h2,h3,p{margin:0}h2,h3{font-weight:500;text-wrap:balance}p{text-wrap:pretty}h2{font-size:clamp(36px,3.75vw,86px);line-height:1.32;letter-spacing:-.035em}h3{font-size:clamp(26px,2.6vw,65px);letter-spacing:-.025em}
+body.en h2{letter-spacing:-.053em;line-height:1.15}
+#case p,.story p{font-size:clamp(15px,1.12vw,22px);line-height:2.05;letter-spacing:.046em;max-width:33em}
+body.en :is(#case,.story) p{letter-spacing:.003em;line-height:1.78}
+.smalltitle{display:flex;align-items:center;gap:13px;color:var(--hue);font-size:clamp(13px,.99vw,20px);letter-spacing:.04em;font-weight:700;margin-bottom:clamp(18px,2vw,42px)}
+.smalltitle:before{content:'';width:12px;height:12px;border-radius:85% 0;background:currentColor;transform:rotate(-8deg)}
+.inline{display:inline-flex;gap:18px;align-items:center;justify-content:space-between;font-size:clamp(14px,1.05vw,21px);padding:.65em 0;border:0;letter-spacing:.04em;transition:color .24s}
+.inline:hover{color:var(--hue)}
+#opening{height:203vh;height:203svh;position:relative;--phase:0;--fade:1;--emerge:0;--slide:0px}
+#intro{position:absolute;top:100vh;top:100svh;left:0;width:0;height:0}
+#hero{background:#06231c}#hero .copy,#hero footer{opacity:var(--fade);translate:0 calc(var(--phase)*-80px)}
+#hero .cta:hover .round{transform:translateY(3px)}
+#hero #frame{filter:blur(var(--softness,0px));transform:scale(calc(1 + var(--phase)*.14));transform-origin:70% 45%}
+#bridge{position:absolute;inset:0;overflow:hidden;opacity:var(--phase);pointer-events:none;isolation:isolate}
+.wood{position:absolute;inset:-4%;z-index:-1;background-size:194% 144%;background-position:1% 19%;transform:scale(calc(1.1 - var(--phase)*.1));filter:blur(3px)}
+ .wood:after{content:'';position:absolute;inset:0;background:#032b23ba}
+.story{position:absolute;inset:9% 9% 4% 7%;display:grid;grid-template-columns:50% 42%;justify-content:space-between;align-items:center;opacity:var(--emerge)}
+.story-copy{translate:0 var(--slide);max-width:630px}
+.story .smalltitle{color:#bed9c2;font-weight:400;letter-spacing:.15em}
+.story h2{font-size:clamp(34px,min(3.64vw,7vh),80px);line-height:1.43;letter-spacing:.008em}
+.story p{margin-top:3vh;color:#e5eee7;max-width:27em}
+.credit{display:flex;flex-wrap:wrap;gap:4px 1.75em;font-size:clamp(13px,1vw,19px);letter-spacing:.08em;color:#c1d6cc;margin:2.2vh 0 4.2vh}
+.story-go{border-bottom-color:#fffb;gap:48px}.story-go:hover{color:#b7e69e}.story-go .downarrow{font-size:19px;transition:transform .3s}.story-go:hover .downarrow{transform:translateY(5px)}
+.orb-shell{width:min(40vw,68svh);aspect-ratio:1;position:relative;justify-self:center;transform:translate(calc(var(--slide)*-.4),var(--slide)) scale(calc(.75 + var(--emerge)*.25))}
+.globe,.globe img,.globe canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:50%}
+.globe{animation:suspend 9s ease-in-out infinite;}
+.orb-shell>i{position:absolute;width:12%;aspect-ratio:1;border-radius:50%;box-shadow:inset 3px -3px 8px #d8ffd350,inset -1px 1px 2px #fff8;animation:suspend 6.6s infinite ease-in-out;background:radial-gradient(ellipse at 72% 19%,#fff9,transparent 10%),radial-gradient(circle at 32% 85%,#c3ffa226,transparent 47%)} /* taste-skill-ignore: retained specular reflections of the water droplets in the original botanical scene */
+.orb-shell>i:nth-of-type(1){top:7%;right:0}.orb-shell>i:nth-of-type(2){width:7%;left:9%;bottom:7%;animation-delay:-3.2s}.orb-shell>i:nth-of-type(3){width:4%;top:26%;left:-8%;animation-delay:-1.5s}
+@keyframes suspend{0%,100%{translate:0 0}49%{translate:4px -13px}}
+#case{position:relative;color:var(--ink);background:var(--sheet);--panel:#eaf2eb;--line:#123e3430;--warm:#f2ede2;--brown:#614e39}
+body.dusk #case{--sheet:#0c2823;--ink:#f1f6ed;--hue:#98dfc8;--muted:#c9d9d3;--line:#fffa;--panel:#14362e;--mist:#21473d;--warm:#2f2b22;--brown:#f9ecd7}
+#case img,#viewer img{display:block;width:100%}#case p{color:var(--muted)}#case :focus-visible{outline-color:var(--hue);outline-offset:3px}
+#rail{position:sticky;top:0;height:var(--rail);z-index:10;display:flex;justify-content:space-between;padding:0 5vw;align-items:center;background:var(--sheet);}
+.brandmark{display:block;width:105px;aspect-ratio:1060/320;overflow:hidden;position:relative}
+#rail .brandmark img{position:absolute;width:178.31%;top:-246%;left:-39.15%;filter:brightness(0) saturate(100%) invert(34%) sepia(80%) saturate(685%) hue-rotate(130deg) brightness(85%)}
+.dusk #rail .brandmark img{filter:none}
+.chapters,.minitools{display:flex;gap:clamp(24px,3.3vw,84px);align-items:center;font-size:clamp(13px,.95vw,18px);letter-spacing:.04em}
+.chapters a{position:relative;padding:12px 0;white-space:nowrap;transition:color .35s}
+.chapters a:after{content:'';background:currentColor;position:absolute;left:0;bottom:4px;height:3px;width:100%;transform:scaleX(0);transition:transform .4s}
+.chapters a:is(:hover,[aria-current]){color:var(--hue)}.chapters a[aria-current]:after{transform:scaleX(1)}.minitools{gap:22px}.minitools button{padding:10px 2px}
+.top{display:grid;place-items:center;width:34px;height:34px;background:var(--mist);border-radius:50%;font-size:18px}
+.reading{position:absolute;bottom:-1px;height:2px;background:var(--hue);left:0;right:0;transform-origin:0 50%;transform:scaleX(0)}
+.chapter{scroll-margin-top:var(--rail)}
+.pack{display:grid;grid-template-columns:43% 57%;align-items:center;min-height:min(90vh,56.7vw)}
+.packtext{padding:6vw 4.8vw 6vw var(--edge)}
+.details{margin-top:4vw;border:0;width:96%}
+.details button{padding:1.42em 0;width:100%;display:grid;align-items:center;grid-template-columns:1fr 25px;text-align:left;border:0;font-size:clamp(15px,1.19vw,23px)}
+.details b{font-weight:500;letter-spacing:.04em}.details i{height:18px;width:18px;display:grid;place-items:center;position:relative;justify-self:end}
+.details i:after,.details i:before{position:absolute;content:'';background:currentColor;width:100%;height:1.25px;transition:transform .38s}
+.details i:after{transform:rotate(90deg)}.details button[aria-expanded=true] i:after{transform:rotate(0)}
+.details button:is(:hover,[aria-expanded=true]){color:var(--hue)}
+.details span{grid-column:1/-1;line-height:1.9;color:var(--muted);font-size:clamp(14px,1vw,20px);max-height:0;opacity:0;overflow:hidden;transition:max-height .55s var(--easing),opacity .4s,padding .5s}
+.details button[aria-expanded=true] span{padding-top:1.1em;opacity:1;max-height:13em}
+.folio-photo{width:100%;position:relative;align-self:stretch;overflow:hidden;background:#bbc4a7}
+#inspection{position:absolute;top:50%;left:50%;width:100%;transform:translate(-50%,-50%);aspect-ratio:1;cursor:zoom-in;touch-action:pan-y}
+#inspection>img{height:100%;object-fit:cover}
+#loupe{position:absolute;border-radius:50%;width:32%;aspect-ratio:1;transform:translate(-50%,-50%);overflow:hidden;box-shadow:0 9px 23px #072b1836,0 0 0 1px #fff8;pointer-events:none;background:#d7d9b7} /* taste-skill-ignore: raised glass lens, visible only while magnifying packaging details */
+#loupe:after{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:inset 1px 2px 4px #ffffffe8,inset -7px -5px 11px #06392d50,inset 7px 5px 14px #fffa} /* taste-skill-ignore: raised glass lens, visible only while magnifying packaging details */
+#inspection #loupe img{position:absolute;width:625%;max-width:none}
+.enlarge{position:absolute;width:44px;height:44px;right:22px;bottom:22px;border-radius:50%;background:#fffffff0;color:#0b382d;display:grid;place-items:center;transition:scale .35s}
+.enlarge:before,.enlarge:after{content:'';width:16px;height:1.4px;background:currentColor;position:absolute}.enlarge:after{transform:rotate(90deg)}
+.enlarge:hover,.picture:hover .enlarge{scale:1.09}
+.scenes{padding:var(--pad) 0;overflow:hidden}
+.scene-top,.commerce-head,.show-copy{display:flex;justify-content:space-between;align-items:flex-end;gap:35px}
+.scene-top{margin:0 14vw 2.6vw}.scene-top .smalltitle{margin-bottom:10px}
+.arrows{display:flex;gap:12px;align-items:center}.arrows>span{letter-spacing:.09em;margin-right:12px;font-size:14px;font-variant-numeric:tabular-nums}
+.arrows button,#vPrev,#vNext{display:grid;place-items:center;background:var(--mist);width:clamp(44px,3.5vw,70px);height:auto;aspect-ratio:1;border-radius:50%;font-size:clamp(21px,1.6vw,30px);transition:background .3s,color .3s}
+.arrows button:hover,.top:hover{background:var(--ink);color:var(--sheet)}
+.panorama{display:flex;gap:2vw;align-items:center;justify-content:center;touch-action:pan-y;user-select:none}
+.panorama button{flex:0 0 72vw;aspect-ratio:1.9;overflow:hidden;position:relative;cursor:zoom-in}
+.panorama button:not(:nth-child(3)){opacity:.65;cursor:pointer}
+.panorama button img{width:100%;height:100%;object-fit:cover;object-position:50% 53%;pointer-events:none;transition:transform 1.4s var(--easing)}
+.panorama button:hover img{transform:scale(1.035)}
+.panorama button img[data-art="20"]{object-position:12% 50%}
+.panorama button img[data-art="18"]{object-position:50% 55%}
+.panorama button:focus-visible{outline-offset:-3px!important}
+@media (min-width:851px) and (min-aspect-ratio:6/5){.folio-photo{max-height:57vw;align-self:center;height:100%}}
+.scrub{display:flex;width:72vw;margin:24px auto 0}
+.scrub button{height:24px;flex:1;position:relative}
+.scrub button:after{content:'';position:absolute;width:100%;height:3px;left:0;background:var(--line);transition:background .32s}
+.scrub button[aria-pressed=true]:after{background:var(--hue);height:2px}
+
+#gift{background:var(--warm);color:var(--brown);--hue:var(--brown)}
+.giftwide{display:grid;grid-template-columns:52% 38%;gap:9%;padding:0 var(--edge);align-items:center}
+.giftcopy{padding:7vw 0}.giftcopy h2{margin-bottom:1.7vw}#case .giftcopy p{color:inherit;max-width:30em}
+.picture{position:relative;overflow:hidden;display:block;width:100%;cursor:zoom-in}
+.picture>img{height:100%;object-fit:cover;transition:scale 1.3s var(--easing)}
+.picture:hover>img{scale:1.035}
+.still-life{height:100%;max-height:76vw;min-height:56vw}
+.still-life img{object-position:50% 55%;transform:scale(1.11) translateY(var(--travel,0%))}
+.cover-detail{margin:3vw 0 1.6vw;aspect-ratio:1.86}
+.cover-detail>img{object-position:center 56%;transform:scale(1.19)}
+.open-gifts,.channel,.web-tabs{display:flex;gap:clamp(20px,3vw,64px)}
+
+.commerce-head,.show-copy{align-items:center;gap:5vw}.commerce-head h2{font-size:clamp(34px,3.05vw,74px);letter-spacing:-.045em}
+.commerce-head p,.show-copy p{width:38%;flex-shrink:0}
+
+.channel button,.web-tabs button{font-size:clamp(17px,1.5vw,29px);position:relative;padding:16px 0;opacity:.6}
+.channel button[aria-pressed=true],.web-tabs button[aria-pressed=true]{color:var(--hue);opacity:1}
+.channel button[aria-pressed=true]:after,.web-tabs button[aria-pressed=true]:after{position:absolute;content:'';inset:auto 0 -1px;height:2px;background:currentColor}
+.pick{position:relative}.pick:after{position:absolute;right:6px;top:40%;width:7px;height:7px;content:'';border-bottom:2px solid;border-right:2px solid;transform:rotate(45deg);pointer-events:none}
+.pick select{appearance:none;outline-offset:3px;cursor:pointer;padding:12px 34px 12px 12px;min-width:140px;font:inherit;font-size:clamp(15px,1.1vw,22px);background:var(--sheet);color:var(--ink);border:none;text-align:right}
+
+.board{aspect-ratio:1;background:var(--panel);touch-action:pan-y}
+.board #artboard{object-fit:contain;pointer-events:none}
+
+
+
+
+
+
+#case [hidden],#viewer [hidden]{display:none}
+#phytopaw-website{background:var(--panel);height:189vh;height:189svh}
+.web-stage{height:calc(100svh - var(--rail));position:sticky;top:var(--rail);display:grid;grid-template-columns:31% 60%;align-items:center;justify-content:space-between;padding:0 var(--edge)}
+.web-copy p{margin:1.6vw 0 2.2vw}
+.web-tabs{gap:36px;border:0;margin:0 0 2.5vw}
+.web-tabs button{font-size:clamp(16px,1.22vw,26px)}
+.devices{position:relative;width:100%;height:min(60vh,37vw);--site:0}
+
+.desktop{width:91%;height:92%;left:0;top:0;border-radius:12px}
+.browserbar{display:flex;gap:5px;height:25px;align-items:center;padding-left:14px}
+.browserbar i{display:block;border-radius:50%;width:6px;height:6px;background:#bed3c9}
+.screen{display:block;overflow:hidden;width:100%;height:100%;position:relative}
+.desktop .screen{height:calc(100% - 25px)}
+.screen img{transform:translateY(calc(-1 * var(--site) * var(--overflow,0px)))}
+.phone{bottom:-7%;width:24%;aspect-ratio:.49;right:0;border:5px solid #143e38;border-radius:2.3vw}
+.phone .screen{border-radius:1.8vw}
+.booth{display:grid;grid-template-columns:65fr 34fr;gap:1.5vw;margin-top:4.5vw}
+.booth>.picture{aspect-ratio:1.30}.booth>.picture img{transform:scale(1.07) translateY(var(--travel,0%))}
+.moments{display:grid;grid-template-rows:1fr 1fr;gap:1.5vw}
+.moments .picture img{position:absolute;inset:0}
+.endcap{padding:0 var(--edge);background:#082f27;color:#fafcf5}
+.nextcase{display:flex;justify-content:space-between;align-items:center;min-height:32vw;position:relative;overflow:hidden;padding:4vw 0}
+.nextcase>div{z-index:1}.nextcase span{letter-spacing:.09em;font-size:clamp(15px,1.3vw,25px)}
+.nextcase strong{display:block;font-size:7.8vw;letter-spacing:-.068em;line-height:1.12;margin-top:.2em;font-weight:400}
+.nextcase i{font-style:normal;font-size:.75em;display:inline-block;transition:transform .6s}
+#case .nextcase img{width:27%;aspect-ratio:1;object-fit:cover;border-radius:50%;transition:transform 1s var(--easing)}
+.nextcase:hover img{transform:rotate(-6deg) scale(1.07)}.nextcase:hover i{transform:translate(10%,-10%)}
+.endline{display:flex;justify-content:space-between;border:0;font-size:clamp(13px,1vw,18px);letter-spacing:.075em;padding:2.5em 0}
+#viewer{padding:0;background:#051d19f7;color:#fff;border:none;width:100%;height:100%;max-width:none;max-height:none;overflow:hidden;font-size:15px}
+#viewer::backdrop{background:#09251f}body.viewing{overflow:hidden}
+.viewerbar{display:flex;height:64px;align-items:center;justify-content:space-between;padding:0 3vw;border:0}
+.viewerbar>div{display:flex;align-items:center;gap:4px}.viewerbar button{font-size:23px;width:42px;height:44px}#close{font-size:28px}
+.viewscroll{height:calc(100% - 64px);overflow:auto;overscroll-behavior:contain}.viewscroll:focus{outline:none}
+.viewcontent{display:flex;flex-direction:column;min-height:100%;align-items:center;justify-content:center;margin:auto}
+.viewcontent img{flex-shrink:0}
+#vPrev,#vNext{position:absolute;top:50%;color:white;background:#04221dd4;border:0}
+#vPrev{left:2.4vw}#vNext{right:2.4vw}
+@media(max-width:1100px){.packtext{padding:3.3vw 4.5vw}.packtext .details{margin-top:2vw}.details button{padding:1em 0}.details button{font-size:15px}.pack h2{font-size:3.3vw}.web-stage{grid-template-columns:34% 60%}.open-gifts{gap:18px}.inline{gap:9px}.story-go{gap:26px}.giftwide{grid-template-columns:50% 44%;gap:6%}.story h2{font-size:3.6vw}}
+@media(max-width:850px),(max-aspect-ratio:6/5){
+ :root{--rail:59px;--edge:6vw;--pad:clamp(62px,10vw,102px)}
+ .story{inset:10% 8% 4%;display:flex;flex-direction:column;justify-content:center;gap:4.4svh}
+ .orb-shell{width:min(70vw,35svh)}.story-copy{width:100%;max-width:550px}
+ .story .smalltitle{margin-bottom:1.6svh;font-size:11px}.story h2{font-size:clamp(26px,min(7vw,4.2svh),46px);line-height:1.32}
+ .story p{margin-top:1.6svh;max-width:none}.credit{font-size:12px;margin:1.6svh 0}.story-go{font-size:13px;padding:.25em 0}
+ #case p,.story p{font-size:clamp(14px,2vw,18px);line-height:1.9}
+ .smalltitle{font-size:12px;margin-bottom:16px;gap:9px}.smalltitle:before{width:10px;height:10px}
+ #rail{padding:0 4.5vw}.brandmark{display:none}.chapters{gap:3.3vw;font-size:clamp(11px,2.87vw,15px);letter-spacing:0}
+ .minitools{gap:12px;font-size:12px}.minitools .top{width:28px;height:28px;font-size:15px}
+ body.en .chapters{font-size:clamp(10px,2.53vw,14px);gap:2.32vw}
+ .pack{display:flex;flex-direction:column;min-height:0}
+ .packtext{padding:var(--pad) var(--edge) 6vw;width:100%}
+ .pack h2,.giftcopy h2,h2,.commerce-head h2{font-size:clamp(29px,6.9vw,48px)}
+ .details{margin-top:6vw;width:100%}.details button{padding:1.1em 0}.details span{font-size:14px}
+ .folio-photo{aspect-ratio:1.22}.enlarge{width:36px;height:36px;right:16px;bottom:16px}
+ .scene-top{margin:0 var(--edge) 22px;gap:10px}h3{font-size:clamp(22px,5.1vw,35px)}
+ .arrows{gap:8px}.arrows button{width:37px}.arrows>span{margin-right:4px;font-size:12px}
+ .panorama{gap:3vw}.panorama button{flex-basis:88vw;aspect-ratio:1.45}.scrub{width:88vw;margin-top:9px}
+ .giftwide{display:flex;flex-direction:column;padding:0}.giftcopy{padding:10vw var(--edge) var(--pad);width:100%}.giftcopy h2{margin-bottom:20px}
+ .giftcopy h2 br{display:none}body.en .giftcopy h2 span:last-child:before{content:' '}
+ .still-life{height:109vw;max-height:105svh}.cover-detail{margin:7vw 0 4vw;max-width:540px}
+ .open-gifts{gap:8vw}
+ .commerce-head,.show-copy{align-items:start;flex-direction:column;gap:20px}.commerce-head p,.show-copy p{width:100%}
+
+
+
+ #phytopaw-website{height:174svh}.web-stage{display:flex;flex-direction:column;justify-content:center;gap:min(7svh,9vw);align-items:flex-start}
+ .web-copy p{margin:16px 0 10px}.web-tabs{margin:0 0 12px}.web-tabs button{padding:9px 0;font-size:15px}
+ .devices{height:min(62vw,41svh)}.phone{width:26%;border-radius:4.5vw;border-width:3px;max-height:102%}.phone .screen{border-radius:3.4vw}
+ .browserbar{height:14px;gap:3px;padding-left:8px}.browserbar i{width:4px;height:4px}.desktop{border-radius:6px}.desktop .screen{height:calc(100% - 14px)}
+ .booth{grid-template-columns:1fr;gap:3vw;margin-top:7vw}.moments{grid-template:1fr / 1fr 1fr;gap:3vw}.moments button{aspect-ratio:1.3}
+ .nextcase{min-height:50vw}.nextcase span{font-size:12px}.endline{font-size:12px;padding:24px 0}.endline>span{display:none}
+ #vPrev,#vNext{top:auto;bottom:4svh}#vPrev{left:6vw}#vNext{right:6vw}.viewerbar{font-size:13px;padding-left:5vw}
+}
+@media(max-height:710px) and (max-width:850px){.story{gap:2.6svh}.orb-shell{width:31svh}.story .smalltitle,.story-go,.web-copy .smalltitle{display:none}.web-stage{gap:23px}.devices{height:min(55vw,38svh)}.story p{font-size:13px}}
+@media(max-height:590px) and (min-aspect-ratio:6/5){.story{display:grid;inset:14% 7% 2%;grid-template-columns:44% 51%;gap:5%}.story .smalltitle,.story-go,.web-copy .smalltitle{display:none}.story h2{font-size:min(4.2vw,6.6vh)}.story p{font-size:13px}.orb-shell{width:32vw;max-width:70svh}#phytopaw-website{height:auto}.web-stage{height:auto;padding-block:52px;display:grid;grid-template-columns:44% 51%;gap:5%}.devices{height:28vw}}
+@media(max-width:480px){.minitools .top{display:none}.chapters{gap:3.4vw}.viewerbar button{width:35px}.minitools button{font-size:11px}.story p{font-size:14px}}
+@media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}.still-life img,.booth>.picture img{transform:none}#phytopaw-website{height:auto}.web-stage{position:relative;top:auto;height:auto;padding-block:var(--pad)}}
+
+
+/* Material highlights are confined to the requested titanium phone, not the page UI. */
+.device {
+  --device-metal: #a49d92;
+  --device-metal-light: #e3dfd5;
+  --device-metal-dark: #5c574f;
+  --device-radius: clamp(30px, 9vw, 44px);
+  --device-pointer-x: 0deg;
+  --device-pointer-y: 0deg;
+  position: relative;
+  display: grid;
+  justify-items: center;
+  padding: 32px 26px 46px;
+  perspective: 1400px;
+  isolation: isolate;
+}
+.device__float { position: relative; width: min(340px, 100%, calc(78svh * .485)); z-index: 1; }
+.device__body {
+  position: relative;
+  width: 100%;
+  aspect-ratio: .485;
+  transform: rotateX(calc(var(--device-x) + var(--device-pointer-x))) rotateY(calc(var(--device-y) + var(--device-pointer-y)));
+  transform-style: preserve-3d;
+  transition: transform 500ms cubic-bezier(.22, 1, .36, 1);
+}
+.device__rear { position: absolute; inset: 0; border-radius: var(--device-radius); background: var(--device-metal-dark); transform: translateZ(-9px); box-shadow: -1px 0 0 var(--device-metal), -3px 0 0 var(--device-metal-dark), -5px 0 0 var(--device-metal); } /* taste-skill-ignore: titanium chassis depth requested by the user */
+.device__frame {
+  position: absolute;
+  inset: 0;
+  padding: 4px;
+  border-radius: var(--device-radius);
+  background: linear-gradient(115deg, var(--device-metal-light) 0%, var(--device-metal) 15%, var(--device-metal-dark) 43%, var(--device-metal-light) 72%, var(--device-metal) 100%); /* taste-skill-ignore: titanium metal highlights requested by the user */
+  box-shadow: inset 0 0 0 1px var(--device-metal-light), inset -2px 0 2px var(--device-metal-dark), -3px 2px 0 var(--device-metal-dark), -5px 2px 0 var(--device-metal), 12px 16px 28px rgb(0 0 0 / .12); /* taste-skill-ignore: physical rim and floating device shadow requested by the user */
+}
+.device__glass { position: relative; display: flex; flex-direction: column; height: 100%; overflow: hidden; border: 5px solid #151515; border-radius: calc(var(--device-radius) - 4px); background: #fff; color: #171717; }
+.device__button { position: absolute; width: 3px; border-radius: 2px; background: linear-gradient(90deg, var(--device-metal-dark), var(--device-metal-light), var(--device-metal)); } /* taste-skill-ignore: titanium side button material requested by the user */
+.device__button--action { left: -3px; top: 16%; height: 4%; }
+.device__button--volume-up { left: -3px; top: 24%; height: 7%; }
+.device__button--volume-down { left: -3px; top: 33%; height: 7%; }
+.device__button--power { right: -3px; top: 27%; height: 11%; }
+.device__status { display: flex; align-items: center; justify-content: space-between; height: 40px; flex-shrink: 0; padding: 0 19px; font-size: 11px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.device__status-icons { display: flex; align-items: center; gap: 5px; }
+.device__status-icons svg { width: 13px; height: 11px; fill: currentColor; }
+.device__status-icons svg:nth-child(2) { fill: none; stroke: currentColor; stroke-width: 1.7; }
+.device__status-icons svg circle { fill: currentColor; stroke: none; }
+.device__battery { position: relative; width: 19px; height: 9px; border: 1px solid #737373; border-radius: 3px; } /* taste-skill-ignore: real phone status indicator within data-ui */
+.device__battery::before { content: ""; position: absolute; inset: 1px; border-radius: 1px; background: #171717; }
+.device__battery::after { content: ""; position: absolute; right: -3px; top: 2px; width: 1px; height: 3px; background: #737373; }
+.device__island { position: absolute; z-index: 3; top: 9px; left: 50%; width: 28%; height: 22px; transform: translateX(-50%); border-radius: 20px; background: #080808; pointer-events: none; }
+.device__island i { position: absolute; top: 7px; right: 8px; width: 8px; height: 8px; border-radius: 50%; background: radial-gradient(circle at 65% 35%, #334c6d, #0e1522 50%, #050505 75%); box-shadow: inset 0 0 0 1px #1a1b21; } /* taste-skill-ignore: physical camera lens within the requested device */
+.device__screen { position: relative; flex: 1; min-height: 0; overflow: hidden; }
+.device__home { display: grid; place-items: end center; padding-bottom: 6px; height: 20px; flex-shrink: 0; background: #fff; }
+.device__home span { width: 34%; height: 4px; border-radius: 4px; background: #171717; }
+.device__reflection { position: absolute; z-index: 4; inset: 0; border-radius: inherit; pointer-events: none; background: linear-gradient(110deg, rgb(255 255 255 / .12), transparent 32%, transparent 75%, rgb(255 255 255 / .04)); } /* taste-skill-ignore: subtle screen glass on the requested phone mockup */
+.device__shadow { position: absolute; bottom: 16px; left: 50%; width: min(250px, 62%); height: 18px; border-radius: 50%; background: rgb(0 0 0 / .2); filter: blur(15px); transform: translateX(-50%); pointer-events: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .device__float { animation: device-float 6s ease-in-out infinite; }
+  .device:hover .device__float, .device:focus-within .device__float { animation-play-state: paused; }
+}
+@keyframes device-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+@media (prefers-reduced-motion: reduce) { .device__body { transition: none; transform: rotateX(var(--device-x)) rotateY(var(--device-y)); } }
+@media (max-width: 640px) {
+  .device { padding: 25px 18px 34px; }
+  .device__status { padding-inline: 14px; font-size: 10px; height: 36px; }
+  .device__status-icons { gap: 4px; }
+  .device__island { height: 20px; top: 8px; }
+  .device__island i { top: 6px; }
+  .device__shadow { bottom: 11px; }
+}
+
+/* PhytoPaw chapters */
+#phytopaw-products,#brief,#gift,#detailPair{scroll-margin-top:var(--rail)}
+#rail{padding-inline:4vw}.chapters{gap:clamp(14px,2.35vw,74px);font-size:clamp(13px,.96vw,18px)}
+.chapters a[aria-current]{font-weight:700}.chapters a{padding:11px 0}
+.brief{padding:0 var(--edge) var(--pad)}
+.facts{display:grid;grid-template-columns:1.13fr .82fr 1.15fr 1.38fr;gap:3vw;margin:0;padding:4.3vw 0;border:0}
+.facts dt,.postCopy small,#webHint{color:var(--muted);font-size:clamp(13px,.94vw,18px);letter-spacing:.025em}
+.facts dd{margin:12px 0 0;font-size:clamp(16px,1.26vw,25px)}
+.intent{display:grid;grid-template-columns:47% 43%;gap:10%;margin-top:6vw}
+.intent h2,.retail h2{font-size:clamp(34px,3.45vw,80px)}#case p+p{margin-top:1em}
+.pair{display:grid;grid-template-columns:36% 55%;align-items:center;justify-content:space-between;padding:var(--pad) var(--edge)}
+.storytelling{background:var(--panel)}
+.narrative h2{margin-bottom:1.6vw}
+.narrative .inline,.production .inline,.shop .inline{margin-top:2.1vw}
+#panels{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(5px,.62vw,12px)}
+#panels button{aspect-ratio:1;background:var(--sheet)}
+#panels button img{transition:scale .7s var(--easing)}
+#panels button:hover img{scale:1.08}
+.packtext h2{font-size:clamp(30px,3vw,71px);margin-bottom:1.7vw}
+#case .packtext p{font-size:clamp(14px,1.03vw,20px)}
+.packtext{padding-block:4.2vw}.packtext .details{margin-top:2.2vw}
+.packtext .details button{padding:1.15em 0}
+.brand-colors{display:flex;gap:4vw;align-items:center;margin:4.8vw var(--edge) 0}
+#case .brand-colors>img{width:14%;filter:brightness(0) saturate(100%) invert(27%) sepia(10%) saturate(1684%) hue-rotate(113deg)}
+.dusk #case .brand-colors>img{filter:brightness(0) invert(1)}
+.brand-colors>div{display:flex;flex:1;gap:4px}
+.brand-colors i{height:clamp(26px,3.9vw,75px);background:var(--tone);flex:1}
+.brand-colors i:first-child{flex:1.75}
+#careIcons,#seriesList{display:flex;justify-content:space-between;gap:12px;align-items:start;--icon-bg:var(--sheet)}
+#careIcons{margin:0 auto 4.8vw;width:72vw;max-width:1450px}
+#careIcons button,#seriesList button{display:flex;flex-direction:column;align-items:center;gap:.86em;min-width:0;flex:1;color:var(--hue);opacity:.61;transition:opacity .35s}
+#careIcons button{font-size:clamp(15px,1.24vw,24px);letter-spacing:.04em}
+#careIcons button[aria-pressed=true],#seriesList button[aria-pressed=true],#careIcons button:hover,#seriesList button:hover{opacity:1}
+#careIcons svg,#seriesList svg{width:min(6.15vw,107px);aspect-ratio:1;transition:transform .42s var(--easing)}
+#careIcons button:hover svg,#seriesList button:hover svg{transform:translateY(-4px)}
+#careIcons button[aria-pressed=true] span,#seriesList button[aria-pressed=true] span{font-weight:700}
+#seriesList{margin-top:3vw}#seriesList svg{width:min(3.45vw,70px)}
+#seriesList button{font-size:clamp(13px,.99vw,20px)}
+#panorama img[data-art="dental"]{object-position:12% 50%}
+#panorama img[data-art="outdoor"]{object-position:50% 49%}
+#panorama img[data-art="ear"]{object-position:50% 68%}
+@media(min-width:851px) and (min-aspect-ratio:6/5){#panorama button{aspect-ratio:1.775}}
+.winter{grid-template-columns:48% 39%;background:#3a1312;color:#f8edda;--hue:#eabf85;overflow:hidden;position:relative;isolation:isolate;padding-block:6.5vw}
+
+.winter .narrative{padding-right:2vw}#case .winter p{color:#ecd9c8}
+.winter .xmasArt{width:90%;justify-self:center;aspect-ratio:3520/4744;max-width:min(580px,65vh);}
+.xmasArt:hover img{scale:1.012}
+#phytopaw-website{height:auto;padding-block:5.2vw}
+#phytopaw-website.both{height:189svh;padding:0}
+#phytopaw-website:not(.both) .web-stage{position:relative;height:auto;min-height:70svh;top:0}
+.web-stage{grid-template-columns:34% 60%}
+.web-copy h2{font-size:clamp(36px,3.2vw,78px)}
+.web-tabs{margin-bottom:1.6vw}
+.switch-view{display:flex;align-items:center;gap:1.6vw}
+.switch-view button{display:flex;align-items:center;gap:7px;opacity:.65;padding:8px 0;font-size:clamp(15px,1.05vw,23px)}
+.switch-view button[aria-pressed=true]{color:var(--hue);opacity:1;font-weight:bold}
+.switch-view button:before{content:'';border:2px solid currentColor;height:10px;width:10px;border-radius:50%}
+.switch-view button[aria-pressed=true]:before{background:var(--hue);}
+#webHint{display:block;margin:14px 0 1.9vw}
+.web-copy .open-gifts{gap:2vw;flex-wrap:wrap}
+.devices{display:grid;align-items:center;justify-items:center}
+.devices .desktop{position:absolute;background:#fff;overflow:hidden}
+.devices .desktop .browserbar{height:34px;color:#24564c;font-size:12px}.browserbar a{margin:0 auto;padding-right:42px}
+.devices .desktop .screen{height:calc(100% - 34px)}
+.devices:not([data-mode="2"]) .screen,.devices.manual .screen{overflow:auto;touch-action:pan-y;scrollbar-width:thin;scrollbar-color:#007e735c transparent}
+.devices:not([data-mode="2"]) .screen img,.devices.manual .screen img{transform:none}
+.devices[data-mode="2"]:not(.manual) .screen{cursor:zoom-in}
+.devices .device{position:absolute;inset:auto -4% -12% auto;width:37%;padding:12px 15px 24px;--device-radius:clamp(18px,2.57vw,45px);color:#171717}
+.devices .device__float{width:100%;max-width:min(21.3vh,300px)}
+.devices .device__float{container-type:inline-size}
+/* Keep the tilted shell and the scrolling surface in one hit-testing plane. */
+.devices[data-mode="1"] .device__body,.devices.manual .device__body{transform-style:flat}
+.devices[data-mode="1"] .device__rear,.devices.manual .device__rear{transform:translate(2px,1px)}
+.devices .screen img{user-select:none;-webkit-user-drag:none}
+
+.devices .device__status{padding-inline:6cqi;height:12cqi;font-size:3.9cqi}
+.devices .device__island{top:2.6cqi;height:6.7cqi}
+.devices .device__island i{top:1.95cqi;width:2.7cqi;height:2.7cqi;right:2.4cqi}
+.devices .device__status-icons{gap:1.3cqi}
+.devices .device__status-icons svg{width:4.4cqi;height:4cqi}
+.devices .device__battery{width:6cqi;height:3.1cqi}
+.devices .device__home{height:6cqi;padding-bottom:2.1cqi}
+.devices .device__frame{--device-radius:14cqi;padding:1.3cqi}
+.devices .device__rear{--device-radius:14cqi}
+.devices .device__glass{border-width:1.65cqi}
+.devices .device__home span{height:1.25cqi}
+.devices[data-mode="1"] .desktop,.devices[data-mode="0"] .device{display:none}
+.devices[data-mode="1"]{height:auto;min-height:0}
+.devices[data-mode="1"] .device{position:relative;inset:auto;width:100%;padding:20px 0 40px}
+.devices[data-mode="1"] .device__float{max-width:min(356px,35svh,82vw)}
+.devices[data-mode="0"]{height:min(66svh,42vw)}
+.devices[data-mode="0"] .desktop{width:100%;height:100%}
+#mobileScreen{scrollbar-width:none}
+#mobileScreen::-webkit-scrollbar{display:none}
+.device__shadow{bottom:9px;width:55%;max-width:235px}
+
+#phytopaw-social,.retail,#phytopaw-booth{padding:var(--pad) var(--edge)}
+#phytopaw-social:focus-visible{outline-offset:-5px}
+.socialHead{display:flex;align-items:end;justify-content:space-between;gap:2vw}
+.socialHead h2{font-size:clamp(32px,3vw,76px)}
+#socialTabs{display:flex;gap:2vw;border:0}
+#socialTabs button{white-space:pre;font-size:clamp(14px,1.08vw,22px);padding:12px 0;color:var(--muted)}
+#socialTabs button[aria-pressed=true]{color:var(--hue);font-weight:600}
+.feed{display:grid;grid-template-columns:28% 66%;justify-content:space-between;align-items:center;gap:3vw;margin:4vw 0 3vw}
+.postCopy h3{font-size:clamp(21px,1.9vw,50px);line-height:1.44;margin-bottom:1em}
+#postTitle{text-align:left}#postTitle:hover{color:var(--hue)}
+#postIndex{font-size:clamp(13px,1vw,22px);color:var(--hue);letter-spacing:.13em;margin-bottom:1vw}
+.postCopy .arrows{margin:2.4vw 0 1.7vw}.postCopy small{display:block;line-height:1.7}
+#postStage{display:flex;min-height:min(68svh,36vw);justify-content:center;gap:1.2vw;touch-action:pan-y;user-select:none}
+#postStage .picture{width:auto;overflow:visible;align-self:center;max-width:100%}
+#postStage.paired .picture{max-width:calc(50% - .6vw)}
+#case #postStage img{width:auto;max-width:100%;height:auto;max-height:min(68svh,42vw);margin-inline:auto;object-fit:contain;pointer-events:none}
+#postStage button:hover img{scale:1.017}
+#postStrip{display:flex;justify-content:flex-end;gap:1.15vw}
+#postStrip button{width:7.25%;aspect-ratio:1;opacity:.56;transition:opacity .3s}
+#postStrip button:hover,#postStrip button[aria-pressed=true]{opacity:1}
+#postStrip button[aria-pressed=true]{outline:2px solid var(--hue);outline-offset:3px}
+.retail{background:var(--panel)}
+.shop{display:grid;grid-template-columns:54% 40%;gap:6%;margin-top:4vw;align-items:end}
+#priceCards{display:grid;gap:1.3vw}
+#priceCards .picture,#priceCards img,.shop .picture,.shop .picture img{height:auto;object-fit:contain}
+#priceCards .picture:hover img{scale:1.012}
+#phytopaw-booth{padding-bottom:3vw}
+.production{display:flex;align-items:center;justify-content:space-between;gap:5vw;margin:0 var(--edge);padding-bottom:6vw;border:0}
+.production .inline{margin:0}.production p{width:48%}
+.reflect{margin:0 var(--edge);padding:6vw 0 var(--pad);display:grid;grid-template-columns:23% auto;align-items:start}
+#case .reflect p{font-size:clamp(19px,1.75vw,40px);color:var(--ink);line-height:1.8}
+.reflect a{grid-column:2;justify-self:start;margin-top:2.3vw}
+#actual{font-size:14px;width:auto;padding-inline:10px}
+#viewTitle{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.viewerbar>div{flex-shrink:0}
+@media(max-width:1050px){
+ #rail .brandmark{display:none}.chapters{gap:2.2vw}
+ .switch-view{gap:18px}.postCopy small{font-size:12px}
+ #socialTabs button{font-size:13px}
+}
+@media(max-width:850px),(max-aspect-ratio:6/5){
+ :root{--rail:82px}
+ #rail{padding-inline:3vw;gap:3vw}
+ #rail .chapters{display:grid;grid-template-columns:repeat(4,auto);flex:1;justify-content:space-between;gap:0 1.3vw;font-size:clamp(12px,3.24vw,15px);letter-spacing:0}
+ #rail .chapters a{padding:9px 0;text-align:center}
+ .en #rail .chapters{font-size:clamp(10px,2.85vw,14px)}
+ #rail .top{display:none}
+ .facts{grid-template-columns:1fr 1fr;gap:26px 4vw;padding:40px 0}
+ .facts dd{font-size:clamp(13px,3.5vw,18px);margin-top:6px}
+ .intent,.pair,.shop{display:flex;flex-direction:column;gap:30px;align-items:stretch}
+ .intent{margin-top:48px}
+ .intent h2,.retail h2,.pair h2,.packtext h2,.socialHead h2,.web-copy h2{font-size:clamp(27px,7.4vw,48px)}
+ .pair h2,.packtext h2{margin-bottom:18px}
+ .narrative .inline,.shop .inline{margin-top:16px}
+ .packtext{padding-block:var(--pad)}
+ .brand-colors{flex-wrap:wrap;margin-top:7vw;gap:18px}
+ #case .brand-colors>img{width:25%}.brand-colors .inline{margin-right:20vw}
+ #careIcons,#seriesList{width:88vw;gap:23px 7px}
+ #careIcons{margin-bottom:42px}
+ #careIcons svg{width:min(11vw,76px)}
+ #careIcons button{font-size:14px;gap:.6em}
+ #seriesList{margin-top:28px;display:grid;grid-template-columns:repeat(3,1fr)}
+ #seriesList[data-set=amazon]{grid-template-columns:repeat(4,1fr)}
+ #seriesList svg{width:min(10vw,60px)}
+ #seriesList button{font-size:clamp(12px,2.68vw,16px);line-height:1.48;gap:.5em}
+ .winter{padding-block:var(--pad)}.winter .narrative{order:-1;padding:0}
+ .winter .xmasArt{width:100%;align-self:center;max-width:510px}
+
+
+
+
+
+
+ #phytopaw-website .web-copy .smalltitle{display:flex}
+ #phytopaw-website,#phytopaw-website.both{height:auto;padding:var(--pad) 0}
+ #phytopaw-website .web-stage{min-height:0;height:auto;position:relative;top:0;gap:30px;padding-block:0;display:flex}
+ .web-copy{width:100%}.switch-view{gap:7vw}.web-copy .open-gifts{gap:7vw}
+ #webHint{margin:8px 0 16px}.devices[data-mode="0"]{height:63vw}
+ .devices[data-mode="1"] .device{padding:8px 0 26px}
+ .devices[data-mode="1"] .device__float{max-width:min(330px,37svh,74vw)}
+ .devices[data-mode="2"] .device{padding:0;width:31%;right:0;bottom:-4%}
+ .devices .desktop .browserbar{height:25px;font-size:11px}.devices .desktop .screen{height:calc(100% - 25px)}
+ .socialHead,.production{align-items:stretch;flex-direction:column}
+ #socialTabs{gap:3vw;justify-content:space-between;margin-top:18px}
+ #socialTabs button{font-size:clamp(12px,3vw,15px)}
+ .feed{display:flex;flex-direction:column-reverse;align-items:stretch;gap:24px;margin:32px 0 25px}
+ #postStage{gap:2vw;min-height:auto}#case #postStage img{max-height:65svh}
+ #postStage.paired .picture{max-width:calc(50% - 1vw)}
+ .postCopy{position:relative}
+ .postCopy h3{margin-top:10px;margin-bottom:12px;font-size:21px}
+ .postCopy .arrows{position:absolute;top:-9px;right:0;margin:0}
+ .postCopy small{display:none}#postStrip{gap:2vw;justify-content:start}
+ #postStrip button{width:calc((100% - 14vw)/8)}
+ #postStrip button[aria-pressed=true]{outline-width:1px;outline-offset:2px}
+ .shop{margin-top:32px;gap:46px}#priceCards{gap:15px}
+ .shop .inline{font-size:13px}
+ #phytopaw-booth{padding-bottom:28px}
+ .production{align-items:start;gap:20px;padding-bottom:45px}.production p{width:auto}
+ .reflect{display:block;padding-top:50px}.reflect .inline{margin-top:28px}
+ #actual{padding:0 6px;font-size:12px}
+}
+@media(max-width:620px){
+ #careIcons{display:grid;grid-template-columns:repeat(3,1fr)}
+ #careIcons svg{width:clamp(54px,15vw,75px)}
+ .en #socialTabs button{white-space:normal}
+ #rail .minitools button{font-size:11px}
+}
+@media(max-width:365px){
+ #rail .chapters{font-size:11px}#rail{gap:2vw}
+
+ .shop .inline{letter-spacing:0;font-size:12px}
+}
+@media(prefers-reduced-motion:reduce){
+ #phytopaw-website.both{height:auto}
+ .devices .screen{overflow-y:auto}
+}
+
+
+/* PhytoPaw — covers, text and proofs. The forest is the opening spread. */
+:root{
+ --paper:#f9fbf8;--sheet:var(--paper);--ink:#103d37;--muted:#47665c;--hue:#00786b;
+ --edge:clamp(22px,6.55vw,180px);--pad:clamp(86px,9.3vw,222px);
+ --text:clamp(16px,1.16vw,21px);--note:clamp(14px,1vw,18px);
+ --lead:clamp(23px,2.16vw,44px);--display:clamp(45px,4.9vw,116px);
+ --title:clamp(36px,3.65vw,90px);--rail:clamp(62px,7.4svh,84px)
+}
+#case{--panel:#e6efeb;--warm:#f0efeb;--brown:#4d4635;--mist:#e2eee8}
+body.dusk{--paper:#0c2823}
+#opening{background:var(--paper)}
+#hero{transform-origin:50% 55%;transform:scale(var(--retreat,1))}
+#bridge{visibility:hidden}
+#opening.reading-story #bridge{visibility:visible}
+.story h2{font-size:min(var(--display),7.6svh);line-height:1.21;letter-spacing:-.008em;font-weight:400}
+#case p,.story p,#case .packtext p{font-size:var(--text);line-height:1.84;letter-spacing:.018em;text-wrap:pretty}
+#case p,#case .packtext p{color:inherit}
+#case h2{font-weight:400;letter-spacing:-.013em;line-height:1.22;font-size:var(--display);text-wrap:balance}
+.en #case h2{line-height:1.07;letter-spacing:-.054em}
+#case h3{font-size:var(--lead);font-weight:500}
+#case .inline,.gift-caption,.credit,.facts dt,#postIndex,.postCopy small,#webHint,#case .endline,.chapters,.minitools{font-size:var(--note);letter-spacing:.02em}
+#case .inline,.story-go,.gift-caption{gap:.85em;align-items:center;padding:.7em 0;font-weight:600;min-height:44px}
+#case .inline,.gift-caption{position:relative}
+#case .inline:after,.gift-caption:after{content:'';position:absolute;inset:auto 0 4px;height:2px;background:currentColor;transform-origin:left;transform:scaleX(0);transition:transform .5s var(--easing)}
+#case .inline:is(:hover,:focus-visible):after,.gift-caption:hover:after{transform:scaleX(1)}
+#case button,#case a{transition:color .32s,opacity .32s,scale .32s var(--easing),background-color .32s}
+#case button:active,#case a:active{scale:.974}
+#case .arrows button,.minitools .top{background:var(--mist);width:clamp(42px,3.45vw,66px);height:auto;aspect-ratio:1}
+#case .arrows button:hover,#case .top:hover{background:var(--ink);color:var(--sheet)}
+#rail{padding-inline:var(--edge)}
+#rail .chapters{gap:clamp(12px,2.45vw,62px)}
+.chapters a{letter-spacing:.01em}
+.chapters a:after{left:50%;bottom:0;width:7px;height:9px;border-radius:100% 0;rotate:24deg}
+.reading{height:2px;bottom:0}
+#case .brief{padding-block:var(--pad) calc(var(--pad)*.8)}
+.intent{grid-template-columns:53% 41%;gap:6%;margin-top:0;align-items:start}
+#brief h2{font-size:min(var(--display),5.36vw)}
+body.en #brief h2{font-size:3.75vw}
+.facts{padding:0;margin-top:5.8vw;grid-template-columns:1fr .75fr 1.18fr 1.38fr}
+.facts dt{color:var(--hue);font-weight:600}
+.facts dd{font-size:var(--text);margin-top:.52em}
+.storytelling{background:var(--sheet);padding-top:3vw;padding-bottom:calc(var(--pad)*1.18);grid-template-columns:35% 57%;position:relative}
+#case .storytelling h2{font-size:clamp(53px,6.6vw,137px);line-height:1.03;margin-bottom:3.25vw}
+#panels{gap:clamp(4px,.55vw,12px)}
+#panels button{transform-origin:center}
+#case .pack{--ink:#f5faf2;--muted:#c8e6da;--hue:#a6ead3;color:var(--ink);background:#0c3c33;grid-template-columns:43% 57%;overflow:clip;position:relative}
+.packtext{position:relative;padding:clamp(54px,6.4vw,136px) 5vw clamp(54px,6.4vw,136px) var(--edge)}
+#case .pack h2{font-size:var(--display);margin-bottom:.56em;max-width:6em}
+#case .details{margin-top:2.2vw;width:100%}
+#case .details button{font-size:var(--text);padding:.93em 0;text-wrap:pretty;gap:0 8px}
+#case .details button b{letter-spacing:.015em}
+#case .details span{font-size:var(--text);line-height:1.7}
+#case .details button[aria-expanded=true] span{padding-top:.8em}
+#case .folio-photo{position:relative;align-self:center}
+#inspection{transform-origin:50% 50%}
+.brand-colors{margin:3.2vw var(--edge) 0;gap:3.6vw}
+#case .brand-colors>img{width:12%}
+.brand-colors i{height:clamp(26px,3.3vw,72px)}
+#careIcons{margin-bottom:3.1vw;width:76vw}
+#careIcons button{font-size:var(--text)}
+#careIcons svg{width:clamp(64px,5.75vw,124px)}
+#careIcons button,#seriesList button{opacity:1;color:color-mix(in srgb,var(--hue) 65%,var(--sheet))}
+#careIcons button:is(:hover,[aria-pressed=true]),#seriesList button:is(:hover,[aria-pressed=true]){color:var(--hue)}
+#case #sceneTitle{font-size:var(--title)}
+.scene-top{margin-bottom:2vw}
+#gift{position:relative;overflow:clip}
+.giftwide{grid-template-columns:50% 39%;gap:11%;padding-right:var(--edge)}
+.giftcopy{padding-block:5.2vw}
+.giftcopy h2{margin-bottom:2vw}
+.cover-detail{margin:2.7vw 0 .6vw;width:84%}
+.gift-caption{display:block;font-weight:400;color:inherit}
+.giftcopy .open-gifts{margin-top:.7em}
+.winter{background:#411713;grid-template-columns:46% 43%;padding-block:5vw}
+#case .winter h2{font-size:clamp(55px,6.85vw,144px);margin-bottom:.42em}
+#case .winter .narrative{padding:0}
+#case .winter p{color:#fff2e2}
+#case .winter .xmasArt{width:min(100%,60svh);max-width:none;justify-self:center}
+#case .web-copy h2{font-size:var(--title);margin-bottom:.55em}
+.web-stage{grid-template-columns:34% 59%}
+#case .web-copy p{font-size:var(--text)}
+.web-tabs button,.channel button{font-size:var(--text);opacity:.78;padding:.5em 0}
+.switch-view button{font-size:var(--note);min-height:44px;opacity:.85}
+.devices .desktop{border-radius:8px}
+.devices .desktop .browserbar{font-size:13px}
+#case .socialHead h2,#case .retail h2,#case #phytopaw-booth h2{font-size:var(--display)}
+#case .show-copy p{width:42%}
+#socialTabs{gap:2.3vw}
+#socialTabs button{font-size:var(--text)}
+#socialTabs button[aria-pressed=true]{font-weight:700}
+#socialTabs button:is(:hover,:focus-visible){color:var(--hue)}
+.feed{grid-template-columns:29% 64%;gap:7%;margin-top:4.6vw}
+#postStage{gap:1.6vw}
+#postStage.paired .picture{max-width:calc(50% - .8vw)}
+#postStage.paired .picture:nth-child(2){translate:0 4%}
+#postIndex{margin:0 auto 0 0;letter-spacing:.05em;order:3}
+.postCopy .arrows{margin:2.4vw 0 1.4vw}
+#postTitle{font-size:var(--lead)}
+#postStrip{margin-top:4.6vw}
+#postStrip button{width:7%}
+#case .retail{background:var(--panel)}
+.shop{grid-template-columns:52% 38%;gap:10%;align-items:center}
+#priceCards{gap:1.8vw}
+#phytopaw-booth{padding-top:var(--pad)}
+.booth{grid-template-columns:65% 31%;column-gap:4%;align-items:stretch}
+.booth>.picture{aspect-ratio:1.42}
+.booth .moments{margin-top:4vw;gap:2vw}
+.production{padding-bottom:var(--pad)}
+.reflect{margin:0;padding:var(--pad) var(--edge);background:#0e4239;color:var(--paper);grid-template-columns:25% 70%;gap:5%}
+#case .reflect p{color:#eff7eb;line-height:1.68;font-size:clamp(22px,2.04vw,36px)}
+.reflect .smalltitle,.reflect .inline{color:#b6e1ce}
+.reflect .smalltitle{font-weight:500;font-size:var(--text)}
+.reflect .smalltitle:before{display:none}
+#case .endcap{background:#0e4239}
+#case .endline{font-size:var(--note)}
+#case .nextcase img{width:24%}
+#case .nextcase strong{font-size:8.65vw}
+
+/* One screen shows the main image and every piece of the detail artwork. */
+#phytopaw-commerce{
+ --desk:min(54svh,34vw);--market-gap:clamp(14px,2.65svh,46px);
+ padding:clamp(24px,5svh,82px) var(--edge);
+ min-height:calc(100svh - var(--rail));position:relative;isolation:isolate;background:var(--sheet);
+ display:flex;flex-direction:column;justify-content:center;gap:var(--market-gap);
+}
+.commerce-head{display:grid;grid-template-columns:1fr 1.05fr auto;gap:3.3vw;align-items:center}
+#case .commerce-head h2{font-size:min(3.67vw,6svh);white-space:nowrap}
+#case .commerce-head p{width:auto;line-height:1.6}
+.channel{gap:1.7vw;white-space:nowrap}
+.channel button[aria-pressed=true],.web-tabs button[aria-pressed=true]{font-weight:700}
+#case #seriesList{margin:0;width:100%;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:1.1vw;align-items:stretch}
+#case #seriesList[data-set=amazon]{grid-template-columns:repeat(8,minmax(0,1fr))}
+#case #seriesList button{font-size:var(--note);flex-direction:row;align-items:center;gap:.65em;line-height:1.35;padding:.7em .1em;justify-content:center;text-align:left;min-height:44px}
+#seriesList svg{width:clamp(32px,min(5.3svh,3.1vw),66px);flex:none}
+#case #seriesList button[aria-pressed=true]{background:var(--panel);--icon-bg:var(--panel)}
+#case #seriesList button:hover{background:var(--mist)}
+#seriesList button:not(:hover,[aria-pressed=true]) span{color:var(--muted)}
+.market{display:grid;grid-template-columns:var(--desk) 25% minmax(0,1fr);gap:3.3vw;align-items:center;min-height:var(--desk)}
+.market.amazon{grid-template-columns:var(--desk) minmax(0,1fr);gap:6vw}
+#feature{width:100%;height:auto}
+#choices{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(7px,.76vw,20px)}
+#choices button{aspect-ratio:1;overflow:hidden}
+#choices button img{height:100%;object-fit:contain}
+#choices button[aria-pressed=true]{outline:2px solid var(--hue);outline-offset:2px}
+#choices button:hover{scale:1.04}
+.pickline,.marketlist .arrows{display:flex;align-items:center;justify-content:space-between;gap:.7vw}
+.pickline{flex-wrap:wrap;margin-bottom:1.55vw}
+.marketlist .arrows{margin-left:auto}
+.pick select{padding:6px 23px 6px 0;text-align:left;width:auto;min-width:auto;max-width:100%;font-size:var(--text);font-weight:700;background:transparent}
+.pick select option{color:var(--ink);background:var(--sheet)}
+#case .marketlist .arrows button{width:clamp(35px,2.6vw,52px);font-size:20px}
+#pageCount{margin:0 .5vw 0 0;font-size:var(--note);white-space:nowrap}
+.excerpt{display:grid;grid-template-columns:31% 1fr;align-items:center;gap:7%;margin-top:min(5.2svh,3.25vw)}
+#highlight{position:relative;height:min(24svh,15vw)}
+#case #highlightArt{object-fit:contain}
+#excerptLink{display:block;font-size:var(--text);font-weight:700;text-align:left;text-wrap:balance}
+#case #highlightNote{font-size:var(--note);margin-top:.5em;line-height:1.65}
+#case #openLong{margin-top:.6em;color:var(--hue)}
+#detailPair{height:var(--desk);display:grid;grid-template-rows:minmax(0,1fr) 42px;justify-items:center;gap:8px}
+#sheets{display:flex;align-items:stretch;justify-content:center;gap:clamp(5px,.7vw,18px);width:100%;height:100%;min-height:0}
+#sheets button{flex:0 1 auto;display:flex;align-items:center;min-width:0;cursor:zoom-in;overflow:visible;transition:transform .5s var(--easing)}
+#case #sheets img{display:block;height:100%;max-width:100%;width:auto;object-fit:contain}
+#case #sheets button:hover{transform:translateY(-7px)}
+#case #longpage{margin:0;min-height:38px;padding:.4em 0}
+.market.amazon #choices{grid-template-columns:repeat(6,minmax(0,1fr));gap:.95vw}
+.market.amazon #choices button{background:transparent}
+.market.amazon .marketlist{width:min(100%,109svh)}
+.market.amazon #choices button:nth-child(n+6){grid-column:span 2;aspect-ratio:1200/492}
+.market.amazon #choices button:nth-child(-n+5){grid-column:span 1}
+.market.amazon #choices button:nth-child(5){grid-column:5/6}
+.market.amazon #choices button:nth-child(6){grid-column:1/3}
+@media(min-width:851px) and (max-width:1200px){
+ #case .commerce-head p{font-size:14px}
+ #case #seriesList button{font-size:13px}
+ #case #seriesList[data-set=amazon] button{flex-direction:column;text-align:center}
+ #case .marketlist .arrows button{width:32px}
+ .pickline{margin-bottom:1.5vw}.pick select{font-size:14px}
+ .market{grid-template-columns:var(--desk) 27% minmax(0,1fr);gap:2.5vw}
+}
+@media(min-width:851px) and (max-height:700px){
+ #phytopaw-commerce{--market-gap:2svh;--desk:min(53svh,32vw);padding-block:3svh}
+ #case .commerce-head p{font-size:14px}
+ #case #seriesList button{font-size:13px;padding-block:4px}
+ .excerpt{margin-top:3svh}
+ #case #openLong{margin-top:0}
+ #case #highlightNote{font-size:13px}
+}
+@media(max-width:850px),(max-aspect-ratio:6/5){
+ :root{--rail:78px;--edge:6vw;--pad:clamp(68px,11vw,116px);--display:clamp(36px,8.95vw,62px);--title:clamp(28px,7.5vw,53px);--note:14px;--text:16px}
+ .story h2{font-size:clamp(26px,min(7.6vw,4.4svh),48px);line-height:1.21}
+ .story p{font-size:clamp(14px,min(4.1vw,2.05svh),17px);line-height:1.7}
+ .credit,.story-go{font-size:13px}
+ #rail{padding-inline:3vw;gap:2.3vw}
+ #case #rail .chapters{font-size:clamp(13px,3.34vw,15px);gap:0 .9vw}
+ .en #case #rail .chapters{font-size:clamp(11px,3.1vw,15px)}
+ #rail .minitools button{font-size:13px}
+ #brief h2,body.en #brief h2{font-size:min(9.1vw,64px)}
+ body.en #brief h2{font-size:min(6.96vw,54px)}
+ #case .brief{padding-top:var(--pad)}
+ .intent{gap:28px}
+ .facts{grid-template-columns:1fr 1fr;gap:25px 5vw;margin-top:38px}
+ .facts dd{font-size:15px}
+ .storytelling{padding-top:7vw;gap:42px}
+ #case .storytelling h2{font-size:min(14.5vw,84px);margin-bottom:24px}
+ .packtext{padding:var(--pad) var(--edge) 7vw}
+ #case .pack h2{max-width:none}
+ #case .packtext p{margin-bottom:24px}
+ #case .details button{font-size:15px}
+ #case .brand-colors{margin-top:6vw;gap:14px}
+ #case .brand-colors>img{width:25%}
+ #careIcons{width:88vw;margin-bottom:7vw}
+ #careIcons svg{width:min(14vw,77px)}
+ #case #careIcons button{font-size:15px}
+ .scene-top{margin-bottom:5vw}
+ .giftwide{padding:0}
+ .giftcopy{padding-block:var(--pad)}
+ .giftcopy h2{margin-bottom:22px}
+ .cover-detail{margin-top:28px;width:100%}
+ .winter{padding-block:var(--pad)}
+ #case .winter .xmasArt{width:100%}
+ #case .winter h2{font-size:var(--display)}
+ .web-stage{padding-inline:var(--edge)}
+ #case .show-copy p{width:auto}
+ #case #socialTabs button{font-size:clamp(13px,3.5vw,16px)}
+ .postCopy .arrows{position:static;margin-top:18px;gap:12px}
+ .postCopy h3{margin:0 0 10px}
+ #postStrip{margin-top:25px}
+ .booth{grid-template-columns:1fr}
+ .booth .moments{margin-top:0;gap:3vw}
+ #case .reflect p{font-size:18px}
+ .reflect{padding-block:var(--pad)}
+ .production{padding-bottom:var(--pad)}
+ #phytopaw-commerce{--desk:min(43vw,28svh);padding-block:clamp(22px,4svh,50px);--market-gap:clamp(12px,2.2svh,28px);justify-content:flex-start;min-height:auto}
+ .commerce-head{display:grid;grid-template-columns:1fr auto;gap:14px}
+ #case .commerce-head h2{font-size:min(4.9vw,44px)}
+ #case .commerce-head p{grid-column:1/-1;grid-row:2;font-size:15px}
+ #case .channel{gap:3vw}.channel button{font-size:14px}
+ #case #seriesList,#case #seriesList[data-set=amazon]{gap:8px 4px}
+ #case #seriesList button{flex-direction:column;gap:5px;text-align:center;font-size:13px;padding:6px 0}
+ .market,.market.amazon{display:grid;grid-template-columns:var(--desk) 1fr;gap:2.7vw;align-items:start;min-height:0}
+ .marketlist{grid-column:1/-1;grid-row:2}
+ .marketlist .arrows{gap:10px}
+ #case .marketlist .arrows button{width:38px}
+ .pickline{margin-bottom:12px}
+ #choices{gap:12px;max-width:420px}
+ .excerpt{margin-top:22px;grid-template-columns:19% 76%;gap:5%}
+ #highlight{height:clamp(95px,15svh,220px)}
+ #case #openLong{margin-top:0}
+ #detailPair{grid-row:1;grid-column:2;height:var(--desk);grid-template-rows:minmax(0,1fr) 30px;gap:5px}
+ #case #longpage{min-height:30px;font-size:13px;padding:0}
+ .market.amazon #feature{width:var(--desk)}
+ .market.amazon .marketlist{grid-column:2;grid-row:1}
+ .market.amazon #choices{gap:1.8vw}
+ .market.amazon .pickline{flex-wrap:wrap}
+}
+@media(max-width:650px){
+ #case #seriesList{grid-template-columns:repeat(3,minmax(0,1fr))}
+ #case #seriesList[data-set=amazon]{grid-template-columns:repeat(4,minmax(0,1fr))}
+ #case #seriesList button{flex-direction:row;gap:4px;padding:4px 0;justify-content:center;text-align:left}
+ #case #seriesList svg{width:clamp(24px,7vw,36px)}
+ #case #seriesList[data-set=amazon] button{flex-direction:column;text-align:center}
+ .commerce-head{grid-template-columns:1fr;gap:8px}
+ #case .commerce-head h2{font-size:var(--title)}
+ #case .commerce-head p{font-size:14px}
+ .channel{grid-column:1;grid-row:3}
+ #case .channel{gap:6vw}
+ .channel button{min-height:36px}
+ #phytopaw-commerce{--market-gap:12px}
+ .market.amazon{grid-template-columns:min(54vw,32svh) minmax(0,1fr)}
+ .market.amazon #feature{width:100%}
+ .market.amazon .marketlist{display:contents}
+ .market.amazon #choices{grid-area:1/2;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+ .market.amazon #choices button:nth-child(n){grid-column:auto;aspect-ratio:1}
+ .market.amazon .pickline{grid-column:1/-1;grid-row:2}
+ #choices{gap:9px}
+ .pickline{margin-bottom:9px}
+ .marketlist .arrows{gap:6px}
+ #case #seriesList[data-set=amazon] span{font-size:12px}
+ #case .postCopy small{font-size:13px}
+}
+@media(max-width:364px){
+ #case #rail .chapters{font-size:12px}
+ #case #seriesList button{font-size:12px}
+ .pick select{font-size:14px}
+ #case .marketlist .arrows button{width:32px}
+}
+@media(max-height:700px) and (max-width:650px){
+ #phytopaw-commerce{--market-gap:8px;padding-top:16px}
+ #case .commerce-head p{font-size:13px;line-height:1.45}
+ #case #seriesList button{min-height:36px}
+ .story{gap:2svh}
+ .orb-shell{width:28svh}
+ .credit{margin-block:1svh}
+}
+
+/* The same paper margin closes a photograph and opens the next field. */
+#opening{height:232svh}
+#brief,.scenes,#phytopaw-social,.retail,#phytopaw-website,.reflect,.endcap{position:relative}
+#brief,.storytelling,.pack,#gift,.winter,.web-stage,#phytopaw-social,.retail,.reflect{isolation:isolate}
+#case .bough{position:absolute;inset:0;pointer-events:none;overflow:clip;color:#214f34;z-index:-1}
+.bough svg{position:absolute;width:min(39vw,830px);top:-20%;right:-11%;opacity:.098;filter:blur(clamp(6px,.8vw,18px));transform:translate3d(calc(var(--wind,0)*-4vw),calc(var(--wind,0)*-8vw),0);transform-origin:90% 5%}
+.bough svg+svg{width:min(30vw,680px);right:-8%;top:5%;rotate:22deg;opacity:.062;filter:blur(clamp(9px,1.2vw,24px))}
+.storytelling .bough,.web-stage .bough,.retail .bough{transform:scale(-1,-1)}
+.storytelling .bough svg{right:-7%;top:-12%}
+#case .pack .bough,#case .reflect .bough{color:#021f19;transform:scaleX(-1)}
+#case .winter .bough{color:#200400}
+#case :not(.on-paper)>.bough svg,#case #phytopaw-website:not(.on-paper) .bough svg{animation-play-state:paused}
+#case #phytopaw-website.on-paper .bough svg{animation-play-state:running}
+.pack .bough svg,.winter .bough svg,.reflect .bough svg{opacity:.26}
+.winter .bough{transform:scaleY(-1)}
+#phytopaw-social .bough{transform:scaleX(-1)}
+#phytopaw-social .bough svg{right:-16%}
+.dusk .bough{opacity:.45}
+.mat{position:absolute;inset:0;pointer-events:none;z-index:3}
+.mat:before,.mat:after{content:'';position:absolute;top:0;bottom:0;left:0;width:6.55vw;background:var(--sheet);transform-origin:left;transform:scaleX(var(--frame,0))}
+.mat:after{left:auto;right:0;transform-origin:right}
+.shutter{position:absolute;inset:-1px;pointer-events:none;background:#0c3c33;transform:translateX(101%)}
+#inspection>img{transform:scale(var(--magnification,1));transition:scale .4s}
+#inspection:has(#loupe:not([hidden]))>img{transform:none}
+#case .pack .details i{width:16px}
+#case .pack .details i:after,#case .pack .details i:before{height:2px}
+#case .panorama button:nth-child(3) img{scale:calc(1 + .055 * max(var(--wind,0), calc(-1 * var(--wind,0))))}
+#careIcons button{transition:color .4s,translate .6s var(--easing)}
+#careIcons button[aria-pressed=true]{translate:0 -5px}
+#case .scrub button:after,#case .chapters a:after{height:3px}
+#case .chapters a:after{height:9px}
+#gift .cover-detail{translate:0 calc(-1.3vw * var(--wind,0))}
+#case .winter .xmasArt{translate:0 calc(-4.3vw * var(--wind,0));rotate:calc(2.5deg * var(--wind,0))}
+#case .winter h2{transform:translateY(calc(var(--wind,0) * 1.3vw))}
+#case .devices[data-mode="2"] .device{translate:0 calc(-2.8vw * var(--wind,0))}
+#case .devices[data-mode="2"] .desktop{translate:0 calc(1.3vw * var(--wind,0))}
+#postStage.paired .picture:first-child{translate:0 calc(3vw * var(--wind,0))}
+#postStage.paired .picture:nth-child(2){translate:0 calc(4% - 3vw * var(--wind,0))}
+.shop>div:nth-child(2){transform:translate3d(0,calc(-3vw * var(--wind,0)),0)}
+#priceCards button{transform:translate3d(calc(var(--shift,1) * var(--frame,0) * -7vw),0,0)}
+#priceCards button:nth-child(2){--shift:2}
+#priceCards button:nth-child(3){--shift:3}
+.moments{transform:translate3d(0,calc(-3.4vw * var(--wind,0)),0)}
+.endcap .nextcase img{rotate:calc(-18deg + 18deg * var(--wind,0))}
+#case .nextcase strong{transform:translateY(calc((1 - var(--wind,0))* .6vw))}
+@media(prefers-reduced-motion:no-preference){
+ .bough svg{animation:sway 10s ease-in-out infinite alternate}
+ .bough svg+svg{animation:sway-near 8s ease-in-out infinite alternate}
+ @keyframes sway{from{rotate:-3deg}to{rotate:4deg}}
+ @keyframes sway-near{from{rotate:22deg}to{rotate:13deg}}
+ #phytopaw-website.both{height:220svh}
+}
+@media(max-width:850px),(max-aspect-ratio:6/5){
+ #opening{height:223svh}
+ #phytopaw-website.both{height:auto}
+ .bough svg{width:68vw;right:-23%;top:-6%}
+ .bough svg+svg{width:50vw;right:-22%}
+ #case .winter .xmasArt{rotate:0deg}
+ #case .web-stage{isolation:isolate}
+ #case .marketlist .arrows{margin-block:0}
+ .postCopy #postIndex{font-size:13px}
+}
+@media(max-width:650px){
+ #case #seriesList[data-set=tmall]{grid-template-columns:repeat(6,minmax(0,1fr));gap:2px}
+ #case #seriesList[data-set=tmall] button{flex-direction:column;text-align:center;padding:5px 0 4px;gap:3px}
+ #case #seriesList[data-set=tmall] button span{font-size:13px;text-wrap:balance;line-height:1.45}
+ #case #seriesList[data-set=tmall] button span{display:none}
+ #case #seriesList[data-set=tmall] button:after{content:attr(data-short);font-size:13px;line-height:1.2}
+ #case #seriesList[data-set=tmall] button[aria-pressed=true]:after{font-weight:700}
+ #case #seriesList svg{width:30px}
+ .excerpt{margin-top:16px}
+ #case .marketlist .arrows button{width:36px}
+ #case #highlightNote{font-size:14px}
+ #case #openLong{min-height:33px;padding:4px 0}
+ #case #marketTitle{font-size:15px}
+ .en #case .socialHead h2{font-size:8vw}
+ #case .shop .inline{font-size:13px}
+}
+@media(max-width:650px) and (max-height:745px){
+ #phytopaw-commerce{--desk:min(40vw,22svh);--market-gap:7px;padding-block:15px}
+ #case .commerce-head{gap:4px}
+ #case .commerce-head h2{font-size:26px}
+ #case .commerce-head p{font-size:13px;line-height:1.4}
+ #case #seriesList svg{width:25px}
+ #case .excerpt{grid-template-columns:16% 1fr;gap:4%;margin-top:12px}
+ #case #highlight{height:77px}
+ #case #highlightNote{font-size:13px;line-height:1.45;margin-top:3px}
+ #case #excerptLink{font-size:14px}
+ #case #openLong{min-height:27px;font-size:13px}
+ #case .pickline{margin-bottom:6px}
+ #case .marketlist .arrows button{width:32px}
+}
+@media(prefers-reduced-motion:reduce){
+ #opening{height:203svh}
+ #case *{animation:none!important;transition:none!important}
+ #case .mat,#case .shutter{display:none}
+}
+/* Quiet display weights, with the brand's Manrope for Latin headings. */
+#case h2,.story h2{font-family:Man,"PingFang SC","Microsoft YaHei Light","Microsoft YaHei","Noto Sans CJK SC",sans-serif;font-weight:300}
+#case .storytelling h2{letter-spacing:-.035em;line-height:1.09}
+#case .nextcase span{display:block;margin-top:1.2em;font-size:var(--text)}
+#case .nextcase strong{letter-spacing:-.057em}
+#case #careIcons button:not(:hover,[aria-pressed=true]) span,#case #seriesList button:not(:hover,[aria-pressed=true]):after{color:var(--muted)}
+#case .chapters a:after{bottom:1px}
+#case .web-copy .switch-view button[aria-pressed=false]{opacity:1;color:var(--muted)}
+#case .web-tabs button,#case .channel button{opacity:1}
+#case .web-tabs button[aria-pressed=false],#case .channel button[aria-pressed=false]{color:var(--muted)}
+#case .marketlist #excerptLink:hover{color:var(--hue)}
+#case .marketlist #excerptLink{min-height:32px}
+#case .marketlist .arrows{flex:none}
+#case .postCopy .arrows span{font-size:var(--note)}
+#case #seriesList button{letter-spacing:0}
+#case #phytopaw-website{isolation:isolate}
+@media(min-width:851px) and (min-aspect-ratio:6/5){
+ .en #case .winter h2{font-size:5vw}
+ #case .storytelling .narrative{align-self:start;position:sticky;top:calc(var(--rail) + 6svh);margin-top:3vw}
+ #case .storytelling #panels{padding-block:1.8vw}
+ #case .web-copy h2{font-size:min(3.7vw,7svh)}
+}
+@media(max-width:850px),(max-aspect-ratio:6/5){
+ .feed{gap:clamp(32px,6vw,55px);margin-top:32px}
+ #postStrip button{width:10.7%}
+ #case .postCopy .arrows,#case .postCopy h3{margin-bottom:12px}
+ #case #postStrip{margin-top:16px}
+ #case .storytelling h2{font-size:min(13vw,74px)}
+ #case .storytelling .narrative p{line-height:1.72}
+ .storytelling{gap:27px}
+ #case .storytelling .inline{margin-top:6px}
+ #case .shop .inline{font-size:13px}
+ .shop{gap:38px}
+ #case .web-tabs{gap:24px}
+}
+@media(max-width:650px){
+ .en #case .winter h2{font-size:9vw}
+ #case .socialHead h2{font-size:8.76vw}
+ #case .shop .inline{letter-spacing:0}
+ #case .storytelling .narrative{padding-top:12px}
+ #case .packtext h2{font-size:min(9.28vw,46px)}
+}
+@media(max-height:745px) and (max-width:650px){
+ #case #openLong{position:static}
+ #case .excerpt{margin-top:9px}
+ #case .marketlist #excerptLink{min-height:18px}
+ #case #phytopaw-commerce{padding-block:12px}
+}
+@media(max-height:610px) and (max-width:650px){
+ #case .commerce-head p{line-height:1.33}
+ #case .marketlist #highlightNote{line-height:1.32}
+ #case .marketlist .excerpt{grid-template-columns:14% 82%}
+ #case #phytopaw-commerce{--market-gap:5px;--desk:20svh}
+ #case .marketlist .excerpt #highlight{height:70px}
+ #case .marketlist .pickline{margin-bottom:4px}
+}
+/* Keep the full title and the channel selector together on short screens. */
+@media(max-width:650px) and (max-height:800px){
+ #case #phytopaw-commerce{padding-block:12px;--market-gap:8px}
+ #case .marketlist .excerpt{margin-top:10px}
+ #case .commerce-head p,.en #case .commerce-head p{line-height:1.42}
+ #case .excerpt #highlight{height:min(13svh,106px)}
+}
+@media(max-width:650px) and (max-height:675px){
+ :root{--rail:68px}
+ #case #rail .chapters a{padding-block:6px}
+ #case #rail .chapters a:after{bottom:-1px;left:47%;width:5px;height:7px}
+ #case #phytopaw-commerce{--market-gap:6px;padding-block:9px}
+ #case .marketlist #highlightNote,.en #case .marketlist #highlightNote{line-height:1.35}
+ .en #case .commerce-head{grid-template-columns:minmax(0,1fr) auto;gap:6px;align-items:center}
+ .en #case .commerce-head h2{font-size:clamp(18px,5.6vw,24px);letter-spacing:-.05em}
+ .en #case .channel{grid-area:1/2;gap:12px}
+ .en #case .channel button{font-size:13px}
+ #case .commerce-head p,.en #case .commerce-head p{font-size:13px;line-height:1.33}
+ #case .marketlist .arrows{gap:4px}
+ #case .marketlist .arrows button{width:32px}
+}
+@media(max-width:650px) and (max-height:610px){
+ #case #phytopaw-commerce{--market-gap:5px;--desk:20svh}
+ #case .marketlist .excerpt{margin-top:7px}
+ #case .marketlist .excerpt #highlight{height:70px}
+ #case .marketlist .pickline{margin-bottom:4px}
+ #case .marketlist .excerpt .inline{padding-block:2px}
+}
+
+</style></head>
+<body><main><div id="opening"><div id="intro"></div><section id="hero" data-i="0">
+<div id="frame"><img id="sky" alt=""><div id="set"><img id="forest" alt="" src="media/hero-forest-3e8d884e31.webp" draggable="false"><canvas id="glass" aria-hidden="true"></canvas><div id="goods" aria-hidden="true"></div></div></div>
+<header><a class="home" aria-label="Xiaoyi Chen" href="https://m4a1xy-web.github.io/-/"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 47.33 47.33" aria-hidden="true">
+  <path fill="currentColor" d="M23.67,0C10.6,0,0,10.6,0,23.67s10.6,23.67,23.67,23.67,23.67-10.6,23.67-23.67S36.73,0,23.67,0ZM40.75,15.23l-3.84.02c-.33,0-.62.24-.7.54l-.64,2.29c-.07.25.12.5.37.5h2.11s.24-.83.24-.83h-.84s.39-1.21.39-1.21c.03-.09.11-.17.21-.2h3.2s-1.12,3.91-1.12,3.91h-5.84c-.51-.07-.93-.28-1.15-.74-.13-.35-.13-.72-.03-1.08l.79-2.85c.42-1.51,1.6-2.27,3.12-2.38h2.59s1.14,2.02,1.14,2.02ZM15.22,13.36v-.12s.08-.07.12-.07h2.3c.12.01.21.07.25.16l.87,1.87,1.77-1.84c.11-.11.26-.19.43-.19h2.17c.05,0,.14.05.16.08.02.03-.01.11-.04.15l-3.65,3.83-.76,2.93c-.04.06-.13.11-.2.11h-2.28s.77-2.98.77-2.98l-1.91-3.93ZM22.88,15.71l.63-2.4c.02-.07.14-.14.22-.14h2.11c.06,0,.15.09.13.17l-1.85,6.82s-.11.11-.15.11h-2.32s1.23-4.55,1.23-4.55ZM26.47,13.42c.04-.14.09-.25.24-.25h2.07c.09,0,.2.08.24.16l1.71,3.18.85-3.07c.04-.15.09-.27.27-.27h2.06c.07,0,.15.08.13.16l-1.87,6.67c-.02.14-.09.27-.21.27h-2.21s-1.74-3.45-1.74-3.45l-.92,3.34s-.11.1-.14.11h-2.3s1.83-6.85,1.83-6.85ZM10.66,9.65c5.66-5.32,14.13-6.75,21.16-3.38,1.85.88,3.53,2.06,5.02,3.47.7.71,1.38,1.43,1.99,2.32H8.52c.65-.9,1.36-1.68,2.14-2.41ZM7.98,15.91l1.8-2.5c.08-.15.21-.23.39-.23h2.93c.18,0,.22.11.27.27l1.79,6.64s0,.1,0,.12c-.01.03-.08.06-.12.06h-2.42s-.13-.06-.14-.1l-1.22-4.56-2.01,2.61-.39.52h2.48s.4,1.37.4,1.37c0,.07-.05.17-.13.17h-6.7s3.08-4.35,3.08-4.35ZM9.51,36.37c-1.23-1.34-2.24-2.83-3.05-4.46-1.63-3.29-2.27-7-1.77-10.64h1.84c-.6,4.59.34,9.45,2.65,13.49.88,1.55,1.96,2.89,3.18,4.17-1.06-.75-1.98-1.62-2.86-2.57ZM32.77,40.52c-1.39.77-2.83,1.36-4.36,1.77-1.35.34-2.69.57-4.11.58l1.5-4.35c1.6-.2,3.12-.68,4.59-1.4l1.4-1.01-1.24-.29c1.01-1.51,1.85-3.02,2.53-4.66.6-1.44,1.34-3.47,1.21-5.05l-4.28.61-1.92.27-.66-1.81-.07,1.97-4.81.74c-.37.06-.71.08-1.08.06l-.34-.34c-.46.3-.92.55-1.5.66l.29,1.38c-.5-.42-.9-.83-1.35-1.31-.77-.04-1.51-.17-2.25-.4l1.82-.09c-1.03-1.22-1.82-2.52-2.56-3.97l.16,6.78-.89-1.75c-.34-.67-.89-1.66-1.51-2.08-.37-.25-.82-.12-1.02.28-.37.75-.15,1.88.14,2.65.54,1.43,1.87,4.27,3.03,5.26,2.07,1.75,3.32,2.14,5.84,3.09.47.18,1.73.49,2.27.49l-.44,1.29-1.08,2.91c-1.07-.12-2.12-.32-3.17-.63-.99-.29-1.86-.74-2.74-1.28-2.13-1.37-3.94-3.17-5.37-5.26-2.28-3.35-3.42-7.25-3.49-11.29-.02-1.03.05-2.04.19-3.05h20.09s12.36-.01,12.36-.01c.42,2.9-.03,5.54-.66,8.35-.65,2.71-1.47,5.35-2.46,7.94-1.25,1.14-2.59,2.12-4.05,2.95ZM31.51,30.75c-.96.64-2.91.97-3.57-.18-.17-.31-.2-.62-.24-.99l-.27.02c-.16.01-.31-.05-.36-.19-.05-.15,0-.38.19-.41l5.5-1.1c.2-.04.36.06.4.23.05.19-.08.34-.28.38l-.61.13c.25.82-.04,1.63-.76,2.11ZM32.19,32l-1.78.67c-.13.05-.28-.05-.3-.14-.04-.11,0-.26.13-.31l1.76-.67c.12-.05.26,0,.32.1.06.11.02.29-.12.34ZM21.07,32.63c-.64.21-1.35.25-2-.03-.68-.28-1.04-.91-1.13-1.63l-.71.08c-.14.02-.29-.11-.32-.22-.04-.13.03-.36.21-.38l5.45-.71c.15-.02.27.13.29.24.03.12-.05.32-.19.35l-.35.09c.2.96-.32,1.9-1.26,2.21ZM20.49,33.95c0,.08-.11.24-.22.22l-1.76-.31c-.12-.02-.22-.12-.22-.23,0-.12.13-.25.27-.22l1.75.32c.1.02.18.13.18.23ZM38.31,35.91c1.03-3.14,1.94-6.16,2.44-9.42.25-1.73.32-3.42.1-5.2h1.8c.28,2.1.18,4.2-.26,6.27-.62,3-2.1,6.01-4.08,8.36ZM19.47,27.7c.52-.03,1.02-.09,1.56-.19-.89-1.03-1.56-2.1-2.25-3.27l.69,3.46Z"/>
+</svg>
+<span><strong>Xiaoyi</strong> Chen</span></a><nav id="nav"><a class="current" href="https://m4a1xy-web.github.io/-/#/works" data-en="Work">作品</a><a href="https://m4a1xy-web.github.io/-/#/#approach" data-en="Approach">方法</a><a href="https://m4a1xy-web.github.io/-/#/profile" data-en="Profile">关于</a><a href="https://m4a1xy-web.github.io/-/#/archive" data-en="Archive">档案</a><a href="https://m4a1xy-web.github.io/-/#/contact" data-en="Contact">聊聊</a></nav>
+<div class="utils"><button id="lang" aria-label="切换语言">EN</button><button id="mode" aria-label="切换日夜" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M20.8 15A9.1 9.1 0 0 1 9 3a9.1 9.1 0 1 0 11.8 12Z"/></svg></button><button id="menu" aria-label="菜单" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6"><path d="M1 8h22M1 16h22"/></svg></button></div></header>
+<section class="copy"><div class="eyebrow">01 <i></i> BRAND IDENTITY &amp; PACKAGING</div>
+<h1><img alt="PhytoPaw" src="media/hero-mark-59f2e91cdc.png"></h1><p class="subtitle" data-en="Botanical care for cats and dogs">植爪 · 宠物护理系列</p>
+<a class="cta" href="#intro"><span class="round"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" fill="none"><path d="M12 3v18M4 13l8 8 8-8"/></svg></span><span data-en="View case study">查看完整案例</span></a></section>
+<footer><a class="caption" href="https://m4a1xy-web.github.io/-/#/works"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" fill="none"><path d="M21 12H3m7-7-7 7 7 7"/></svg><span data-en="All projects">全部项目</span></a>
+<button id="hint"><svg viewBox="0 0 18 24" stroke="currentColor" fill="none"><path d="M9 1v21m-7-7 7 7 7-7"/></svg><span data-en="SCROLL TO EXPLORE">下滑查看案例</span></button>
+<div class="switch"><span id="name" aria-live="polite"></span><span class="number"><span id="count">1</span><span class="track"><i></i></span><span class="end">9</span></span><button class="round" id="prev" aria-label="上一组"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M21 12H3m7-7-7 7 7 7"/></svg></button><button class="round" id="next" aria-label="下一组"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></button></div></footer>
+<div id="bridge" aria-labelledby="story-head">
+ <div class="wood"></div>
+ <div class="story">
+  <div class="orb-shell">
+   <div class="globe"><img data-art="5" alt="PhytoPaw 湿巾与猫狗"><canvas id="drop" aria-hidden="true"></canvas></div>
+   <i></i><i></i><i></i>
+  </div>
+  <div class="story-copy">
+   <h2 id="story-head"><span data-en="A drop, a wipe,">一滴，一擦，</span><br><span data-en="a daily ritual.">每天的照顾。</span></h2>
+   <p data-en="Eye drops and ear drops often sit side by side. For PhytoPaw, I paired a common green header with bold names and small care icons so owners can quickly tell them apart.">滴眼液和洁耳液，常常就放在同一层架子上。我为植爪设计了一套包装，让人远看认得品牌，走近就能分清哪一支用在哪里。</p>
+   <div class="credit"><span data-en="Lead brand visual designer">品牌视觉主设计师</span><span data-en="Xiaoyi Chen">陈晓奕</span></div>
+   <a class="story-go inline" href="#brief"><span data-en="Explore the work">浏览设计</span><span class="downarrow">↓</span></a>
+  </div>
+ </div>
+</div>
+</section></div>
+<div id="case">
+ <div id="rail">
+  <a class="brandmark" href="#opening" aria-label="PhytoPaw"><img alt="PhytoPaw"></a>
+  <div class="chapters" role="navigation" aria-label="项目章节">
+   <a href="#phytopaw-story" data-en="Story">品牌故事</a>
+   <a href="#phytopaw-system" data-en="Packaging">系列包装</a>
+   <a href="#phytopaw-christmas" data-en="Christmas">圣诞礼盒</a>
+   <a href="#phytopaw-commerce" data-en="Commerce">电商设计</a>
+   <a href="#phytopaw-website" data-en="Website">品牌官网</a>
+   <a href="#phytopaw-social" data-en="Social">社媒视觉</a>
+   <a href="#phytopaw-retail" data-en="Retail">门店价签卡</a>
+   <a href="#phytopaw-booth" data-en="Exhibition">展会现场</a>
+  </div>
+  <div class="minitools"><button id="caseLang">EN</button><a class="top" href="#opening" aria-label="回到顶部">↑</a></div>
+  <div class="reading"></div>
+ </div>
+ <section id="brief" class="brief">
+  <div class="intent"><h2><span data-en="One green range.">同一排绿盒子，</span><br><span data-en="Which one do you need?">怎样一眼分清用途？</span></h2>
+  <div><p data-en="With eye, ear, dental and skin care side by side, people need to recognise PhytoPaw and quickly pick out the right box.">眼部、耳部、口腔和皮肤护理产品摆在一起，顾客要能认出它们来自植爪，也要能迅速找到需要的那一盒。</p>
+  <p data-en="I kept the tops botanical green and used large names, bands of colour and icons to distinguish each use. The illustrations have more room to play on the gift sets and social posts.">我用草本绿统一盒顶，用大字、色带和图标区分用途。到了礼盒和社媒画面里，猫狗和植物插画有了更多空间。</p></div></div>
+  <dl class="facts">
+   <div><dt data-en="Project">项目类型</dt><dd data-en="Brand identity & packaging">品牌视觉与包装设计</dd></div>
+   <div><dt data-en="Period">时间</dt><dd>2025 — 2026</dd></div>
+   <div><dt data-en="Role">我的角色</dt><dd data-en="Lead brand visual designer">主导品牌视觉与包装设计</dd></div>
+   <div><dt data-en="Scope">设计范围</dt><dd data-en="Packaging, illustration, digital & retail">包装、插画、电商与线下物料</dd></div>
+  </dl>
+ </section>
+ <section id="phytopaw-story" class="chapter pair storytelling">
+  <div class="narrative">
+   <h2><span data-en="Seven and">Seven 和</span><br><span data-en="her 14 cats">14 只猫</span></h2>
+   <p data-en="The story opens on a sofa crowded with cats. A ginger cat leads us into Seven’s lab, introduces the people behind PhytoPaw and brings us back home.">故事从一张挤满猫的沙发开始。跟着橘猫，我们走进 Seven 的实验室，认识植爪的团队，最后又回到那张沙发。</p>
+   <p data-en="Mint green carries through from the sofa to the lab bench. In panel six, a paw meets a leaf and the brand name takes shape.">这组九宫格插画里，薄荷绿从沙发一路延伸到实验台。翻到第六幅，叶尖碰上猫爪，品牌的名字也有了画面。</p>
+   <button class="inline" id="readStory"><span data-en="Read from the first panel">从第一幅读起</span> ↗</button>
+  </div>
+  <div id="panels" aria-label="品牌故事插画"></div>
+ </section>
+ <section id="phytopaw-system" class="chapter">
+  <div class="pack">
+   <div class="packtext">
+    <h2 data-en="What it does, at a glance">先看用途，再看细节</h2>
+    <p data-en="The wordmark sits in a green band at the top. Large names occupy the centre, while a coloured strip and icon at the base distinguish the care areas.">我把品牌标志固定在盒顶的绿色色块里，把中间最醒目的位置留给英文品名。盒底的色带与图标成对出现，方便对照不同的护理部位。</p>
+    <div class="details">
+     <button data-pos="22,42" aria-expanded="false"><b data-en="A green header">草本绿统一品牌色</b><i></i><span data-en="A strip of botanical green keeps the logo in the same position across different box sizes.">高矮不同的盒型，都把白色字标放在植爪绿里。陈列在一起时，先看到的是一整排绿色。</span></button>
+     <button data-pos="35,52" aria-expanded="false"><b data-en="Names you can read at a glance">固定标志、品名与规格的位置</b><i></i><span data-en="The largest type on the front tells you what is inside. The small animal illustration sits just off to the side.">盒面把最大的字号留给品名，猫狗线稿从色块边缘探出头，避开中间的文字。</span></button>
+     <button data-pos="71.2,70.2" aria-expanded="false"><b data-en="Icons for each care area">用图标区分眼、耳、口腔与皮肤护理</b><i></i><span data-en="An eye, an ear or a muzzle gives a second clue. Colour at the base helps distinguish each family on the shelf.">眼睛、耳朵和口鼻画成一组圆形图标，与盒底的分色搭配，拿取时可以再确认一次。</span></button>
+     <button data-pos="46,67" aria-expanded="false"><b data-en="Pets and botanical patterns">猫狗线稿与植物纹样</b><i></i><span data-en="The cat and dog move from the corners of the carton to the centre of the wipes pack and the illustrated gift box.">纸盒边角的猫狗，到了湿巾袋和礼盒上，走进了画面中央。</span></button>
+    </div>
+   </div>
+   <div class="folio-photo">
+    <div id="inspection"><img data-art="23" alt="植爪系列产品正面陈列"><div id="loupe" hidden><img data-art="23" alt=""></div></div>
+    <button class="enlarge" data-open="23" aria-label="查看系列包装大图"></button>
+   </div>
+  </div>
+  <div class="brand-colors"><img data-art="wordmark" alt="PhytoPaw"><div><i style="--tone:#08756c"></i><i style="--tone:#d8ece7"></i><i style="--tone:#f0eee4"></i><i style="--tone:#d99338"></i></div><button class="inline" data-gallery="range"><span data-en="See the full range">查看全系列包装</span> ↗</button></div>
+  <div class="scenes" id="phytopaw-products">
+   <div id="careIcons" role="group" aria-label="护理分类"></div>
+   <div class="scene-top"><div>
+    <h3 id="sceneTitle" aria-live="polite"></h3></div>
+    <div class="arrows"><span id="sceneCount"></span><button id="sPrev" aria-label="上一张">←</button><button id="sNext" aria-label="下一张">→</button></div>
+   </div>
+   <div class="panorama" id="panorama" aria-label="产品场景图"></div>
+   <div class="scrub" id="sceneScrub"></div>
+  </div>
+ </section>
+ <section id="gift">
+  <div class="giftwide">
+   <button class="picture still-life" data-open="49"><img data-art="49" alt="礼盒、包装及收纳包俯拍"></button>
+   <div class="giftcopy">
+    <h2><span data-en="A garden">打开一座</span><br><span data-en="in a box.">小花园。</span></h2>
+    <p data-en="The box opens on a botanical illustration of a cat and a dog. The same pair reappears in line drawings on the products inside, alongside a patterned travel pouch.">礼盒上，一只小狗和一只猫坐在花草之间。打开盒盖，又能在每件包装上找到它们的线稿。配套的收纳包把散放的小支装收在一起。</p>
+    <button class="picture cover-detail" data-open="31"><img data-art="31" alt="礼盒上的植物与猫狗插画"></button>
+    <button class="gift-caption" data-gallery="giftTop" data-en="Gift box and individual products ↗">护理礼盒与系列单品 ↗</button>
+    <div class="open-gifts"><button class="inline" data-open="48"><span data-en="Cat gift set">猫咪礼盒</span> ↗</button><button class="inline" data-open="47"><span data-en="Dog gift set">狗狗礼盒</span> ↗</button></div>
+   </div>
+  </div>
+ </section>
+ <section id="phytopaw-christmas" class="chapter pair winter">
+  <button class="picture xmasArt" data-gallery="xmas"><img data-art="xmas" alt="汪汪植萃柔净礼盒圣诞海报"></button>
+  <div class="narrative">
+   <h2 data-en="Christmas gifts">一盒备齐</h2>
+   <p data-en="A pool of light traces a Christmas tree on a deep red backdrop, leaving the centre of the poster to the dog in a knitted hat and the open gift box.">这张圣诞礼盒海报里，我用一束暖光在深红背景上勾出圣诞树，把画面中央留给戴着毛线帽的小狗和打开的礼盒。</p>
+   <p data-en="The upright lid shows the botanical print. Angling the tray towards the camera brings the eye, ear, dental and skin care products into view.">立起的盒盖展示植物纹样，内盒朝向镜头，眼、耳、口腔和皮肤护理用品一目了然。</p>
+   <button class="inline" data-gallery="xmas"><span data-en="View full poster">查看高清圣诞海报</span> ↗</button>
+  </div>
+ </section>
+ <section id="phytopaw-commerce" class="chapter">
+  <div class="commerce-head">
+   <h2 data-en="From image to detail">从主图到详情页</h2>
+   <p data-en="The first image pairs the pack with its use. The detail page follows with the formula, instructions and everyday care.">主图用包装、品名和使用场景说明产品用途。详情页再按配方、使用方法和日常护理场景展开。</p>
+   <div class="channel"><button data-channel="tmall" aria-pressed="true" data-en="Tmall">天猫主图＋详情</button><button data-channel="amazon" aria-pressed="false" data-en="Amazon">亚马逊主图</button></div>
+  </div>
+  <div id="seriesList" role="group" aria-label="产品系列"></div>
+  <div class="market">
+   <button class="board picture" id="feature"><img id="artboard" alt=""><span class="enlarge"></span></button>
+   <div class="marketlist">
+    <div class="pickline"><label class="pick"><select id="productList" aria-label="选择产品"></select></label>
+    <div class="arrows"><span id="pageCount" aria-live="polite"></span><button id="aPrev" aria-label="上一张图">←</button><button id="aNext" aria-label="下一张图">→</button></div></div>
+    <div id="choices"></div>
+    <div class="excerpt">
+     <button class="picture" id="highlight"><img alt="详情页选段" id="highlightArt"></button>
+     <div class="narrative"><button id="excerptLink"><span id="highlightTitle"></span> ↗</button>
+      <p id="highlightNote"></p>
+      <button class="inline" id="openLong"><span data-en="Read full detail">阅读完整详情</span> ↗</button></div>
+    </div>
+   </div>
+   <div id="detailPair">
+    <div id="sheets" role="group" aria-label="完整详情页分段预览"></div>
+    <button class="inline" id="longpage"><span id="highlightLabel"></span> ↗</button>
+   </div>
+  </div>
+ </section>
+ <section id="phytopaw-website" class="chapter">
+  <div class="web-stage">
+   <div class="web-copy">
+    <h2 data-en="The PhytoPaw website">把包装上的绿色带到官网</h2>
+    <p data-en="The home page groups products by care area. Product pages keep the packaging in view, with details and instructions further down.">首页用场景图介绍护理系列，产品页把配方和使用信息排在一起。</p>
+    <div class="web-tabs"><button aria-pressed="true" data-site="0" data-en="Home">官网首页</button><button aria-pressed="false" data-site="1" data-en="Product">产品内页</button></div>
+    <div class="switch-view"><button data-device="0" data-en="Desktop">桌面</button><button data-device="1" data-en="Mobile">手机</button><button data-device="2" data-en="Both">双端</button></div>
+    <small id="webHint" data-en="Scroll inside the device to read the page">在设备内滚动浏览完整页面</small>
+    <div class="open-gifts"><button class="inline" id="viewSite"><span data-en="Full screenshot">查看完整长图</span> ↗</button><a class="inline external" id="siteLink" target="_blank" rel="noopener noreferrer"><span data-en="Live page">访问官网页面</span> ↗</a></div>
+   </div>
+   <div class="devices" data-ui>
+    <div class="desktop"><div class="browserbar"><i></i><i></i><i></i><a class="external" target="_blank" rel="noopener noreferrer">www.phytopaw.pet ↗</a></div><div id="computerScreen" class="screen" tabindex="0" role="region" aria-label="滚动浏览桌面版官网"><img data-art="55" alt="官网桌面版预览"></div></div>
+    <div class="device device--titanium" style="--device-x:4deg;--device-y:-12deg">
+    <div class="device__float">
+      <div class="device__body">
+        <div class="device__rear" aria-hidden="true"></div>
+        <div class="device__frame">
+          <span class="device__button device__button--action" aria-hidden="true"></span>
+          <span class="device__button device__button--volume-up" aria-hidden="true"></span>
+          <span class="device__button device__button--volume-down" aria-hidden="true"></span>
+          <span class="device__button device__button--power" aria-hidden="true"></span>
+          <div class="device__glass">
+            <div class="device__status" aria-hidden="true">
+              <span>9:41</span>
+              <div class="device__status-icons">
+                <svg viewBox="0 0 18 14"><path d="M1 13V9h3v4zm4.5 0V6h3v7zm4.5 0V3h3v10zm4.5 0V0h3v13z" /></svg>
+                <svg viewBox="0 0 18 14" fill="none"><path d="M1 4.5a12 12 0 0 1 16 0M4 7.5a7.5 7.5 0 0 1 10 0M7 10.5a3 3 0 0 1 4 0" /><circle cx="9" cy="13" r="1" /></svg>
+                <span class="device__battery"></span>
+              </div>
+            </div>
+            <span class="device__island" aria-hidden="true"><i></i></span>
+            <div class="device__screen"><div id="mobileScreen" class="screen" tabindex="0" role="region" aria-label="滚动浏览手机版官网"><img data-art="56" alt="官网移动版预览"></div></div>
+            <div class="device__home" aria-hidden="true"><span></span></div>
+            <div class="device__reflection" aria-hidden="true"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <span class="device__shadow" aria-hidden="true"></span>
+  </div>
+   </div>
+  </div>
+ </section>
+ <section id="phytopaw-social" class="chapter" tabindex="0" aria-label="社媒作品">
+  <div class="socialHead">
+   <div><h2 data-en="Everyday life and holidays">猫狗的节日与日常</h2></div>
+   <div id="socialTabs" role="group" aria-label="社媒分类"></div>
+  </div>
+  <div class="feed">
+   <div class="postCopy">
+    <h3><button id="postTitle"></button></h3>
+    <p id="postNote"></p>
+    <div class="arrows"><span id="postIndex"></span><button id="postBack" aria-label="上一组社媒作品">←</button><button id="postNext" aria-label="下一组社媒作品">→</button></div>
+    <small data-en="Swipe or use the arrow keys. Select an image to enlarge.">拖动或按左右方向键切换，点击图片放大。</small>
+   </div>
+   <div id="postStage"></div>
+  </div>
+  <div id="postStrip"></div>
+ </section>
+ <section id="phytopaw-retail" class="chapter retail">
+  <div class="show-copy"><div><h2 data-en="Shelf talkers for retail partners">分销门店价签卡</h2></div>
+  <p data-en="At retail partners’ stores, PhytoPaw shares shelf space with other brands. Yellow lettering frames each dark green card. The centres feature the full range, a single-dose ear care product and a brand portrait.">分销门店里，植爪和其他品牌共用一面货架。三款价签卡都用深绿底和暖黄大字，两端点出主题，中间分别留给全系列产品、洁耳次抛和品牌人物。</p></div>
+  <div class="shop">
+   <div><div id="priceCards"></div><button class="inline" data-gallery="card0"><span data-en="Full range / Single-dose ear care / Research">全线呵护　/　洁耳次抛　/　科学派</span> ↗</button></div>
+   <div><button class="picture" data-gallery="retail"><img data-art="retail" width="1198" height="1142" alt="三款深绿配暖黄的异形价签卡分布在三层货架上"></button><button class="inline" data-gallery="retail"><span data-en="On the shelf">货架陈列效果</span> ↗</button></div>
+  </div>
+ </section>
+ <section id="phytopaw-booth" class="chapter">
+  <div class="show-copy">
+   <div><h2 data-en="From box to booth">从包装到展台</h2></div>
+   <p data-en="At the exhibition, the botanical artwork filled the wall and the products came to the front of the counter. I worked with suppliers on proofs, materials, finishes and final production files.">展墙放大了包装上的护理图标和植物图案，台面则按系列陈列实物。远处先看见护理分类，走到展台前就能对照手里的产品。</p>
+  </div>
+  <div class="booth"><button class="picture" data-open="52"><img data-art="52" alt="植爪品牌展位全景"></button>
+   <div class="moments"><button class="picture" data-open="50"><img data-art="50" alt="产品陈列和展台"></button><button class="picture" data-open="53"><img data-art="53" alt="参展观众与展位"></button></div>
+  </div>
+ </section>
+ <div class="production"><button class="inline" data-gallery="exhibit"><span data-en="Booth · On site">品牌展台 · 现场实拍</span> ↗</button><p data-en="I worked on quotes and proofs, checked materials, finishes and print files with suppliers, and revised the designs after sampling.">制作阶段，我参与询价和打样，与供应商核对材质、工艺和印刷文件，再根据样品调整设计。</p></div>
+ <div class="reflect"><div class="smalltitle" data-en="Reflection">项目回顾</div><p data-en="I kept returning to viewing distance. The booth icons need to be legible across the aisle, shelf graphics from a step away and fine details when the box is in hand.">这次设计里，我最在意的是观看距离。展墙上的图标要隔着过道认得出，价签上的字要站在货架前读得清，盒身上的细节则留给拿起产品的人。</p>
+ <a class="inline" href="https://m4a1xy-web.github.io/-/#/works"><span data-en="All projects">浏览全部项目</span> →</a></div>
+ <section class="endcap">
+  <a class="nextcase" href="https://m4a1xy-web.github.io/-/#/works/novohope">
+   <div><strong>NOVOHOPE <i>↗</i></strong><span data-en="Next project">下一个项目</span></div>
+   <img data-art="next" alt="NOVOHOPE">
+  </a>
+  <div class="endline"><a href="https://m4a1xy-web.github.io/-/#/works">← <span data-en="All projects">全部项目</span></a><span>Xiaoyi Chen © 2026　<span data-en="Brand visual design">品牌视觉设计</span></span><a href="#opening"><span data-en="Back to top">回到顶部</span> ↑</a></div>
+ </section>
+</div></main>
+<dialog id="viewer" aria-label="查看作品">
+ <div class="viewerbar"><span id="viewTitle"></span><div><button id="actual" data-en="Actual size">原尺寸</button><button id="smaller" aria-label="缩小">−</button><button id="larger" aria-label="放大">＋</button><button id="close" aria-label="关闭">×</button></div></div>
+ <div class="viewscroll" tabindex="0"><div class="viewcontent"></div></div>
+ <button id="vPrev" aria-label="上一件">←</button><button id="vNext" aria-label="下一件">→</button>
+</dialog>
+
+<script id="media" type="application/json">{"5":"media/5-b65b50d910.webp","23":"media/23-78cdfc31f7.webp","24":"media/24-60706f6a1c.webp","25":"media/25-76cc9cdd2b.webp","26":"media/26-340f63599c.webp","31":"media/31-0c2bcd89c4.webp","45":"media/45-61bdb1423f.webp","47":"media/47-0e5436568f.webp","48":"media/48-d9aac7ccef.webp","49":"media/49-0345a439f1.webp","50":"media/50-0e15654514.webp","52":"media/52-2681ff958f.webp","53":"media/53-afdb5611f1.webp","55":"../assets/4d0f475a2c7a.webp","56":"../assets/1d6b82e47d4d.webp","57":"../assets/dadc62b60c01.webp","58":"../assets/aa2161f80db9.webp","59":"../assets/47c9b6142871.webp","60":"../assets/1822fdc14510.webp","61":"../assets/751e74c47533.webp","62":"../assets/5b2f74136c14.webp","63":"../assets/98e2a32a0275.webp","64":"../assets/b7143f98e6ff.webp","65":"../assets/f24c0a3c034e.webp","66":"../assets/54f57711c28f.webp","67":"../assets/6f2b4fdc65ec.webp","68":"../assets/f0c35b240190.webp","69":"../assets/0d90d8a74337.webp","70":"../assets/5f8241a05e10.webp","71":"../assets/4d23c8ade4d1.webp","72":"../assets/e327e3c16a3f.webp","73":"../assets/03452a8ac83c.webp","74":"../assets/b9a2a19b7347.webp","75":"../assets/47168f9086b6.webp","76":"../assets/3cce938abe4a.webp","77":"../assets/cf7b3986a7cf.webp","78":"../assets/25c4f38a2d52.webp","79":"../assets/9c58f2f8e6bb.webp","80":"../assets/146fb954f746.webp","81":"../assets/3a685d516835.webp","82":"../assets/e0b94084dec1.webp","83":"../assets/0f7ff53084b9.webp","84":"../assets/1ff27432ce73.webp","85":"../assets/2c7c9601ffce.webp","86":"../assets/c5e97a395b53.webp","87":"../assets/32fe7572e0a8.webp","88":"../assets/f6a4b8308f09.webp","89":"../assets/01895cb8c18a.webp","90":"../assets/4a88f0ed10b9.webp","91":"../assets/11b700b4da6b.webp","92":"../assets/83d15ce3688e.webp","93":"../assets/145ea5d32df6.webp","94":"../assets/4a2d6c93c338.webp","95":"../assets/0910bf882e28.webp","96":"../assets/a04c72fbb8ca.webp","97":"../assets/46a69345f11f.webp","98":"../assets/e3e4d64648d5.webp","99":"../assets/8e03e88559fa.webp","100":"../assets/5b2c1af2f137.webp","101":"../assets/419ae9a81fc6.webp","102":"../assets/188efa48c0fd.webp","103":"../assets/4993c275ba5d.webp","104":"../assets/2feab26e4c24.webp","105":"../assets/0b4471578767.webp","106":"../assets/dcb9927364ae.webp","107":"../assets/cb5ae11adaad.webp","108":"../assets/8bc6e12510a3.webp","109":"../assets/7bd6ca66efa8.webp","110":"../assets/4e03907d8822.webp","111":"../assets/219dcfd306dd.webp","112":"../assets/f93887df410d.webp","113":"../assets/c6b0cdd09c2b.webp","114":"../assets/02d609efd931.webp","115":"../assets/0fd918be466e.webp","116":"../assets/df5953a5dddc.webp","117":"../assets/a6a8d4059f03.webp","118":"../assets/8285e9145511.webp","119":"../assets/163e344614c3.webp","120":"../assets/433c25e03bb3.webp","121":"../assets/3dfa5699e8b3.webp","122":"../assets/d63613454394.webp","123":"../assets/a261ca8709f4.webp","124":"../assets/673b3b622036.webp","125":"../assets/be0370a4a5c8.webp","126":"../assets/6e80d1d82234.webp","ads1":"../assets/d44381ba9d54.webp","ads2":"../assets/c66f758078b9.webp","ads3":"../assets/590fad92f9f3.webp","ads4":"../assets/94ad9d3c9f78.webp","ads5":"../assets/47667f45f821.webp","scenes1":"../assets/5d05b32f0248.webp","scenes2":"../assets/c96b41e624b1.webp","scenes3":"../assets/3556a9116a1f.webp","scenes4":"../assets/0b71ab636a3c.webp","detail1":"../assets/367a587bc372.webp","detail2":"../assets/df270fdfed67.webp","detail3":"../assets/7c015fc0352a.webp","detail4":"../assets/08c18d4252d8.webp","detail5":"../assets/c69db7577d1e.webp","eye1":"media/eye1-a461115e5c.webp","eye2":"media/eye2-2a099dacd1.webp","eye3":"media/eye3-b38b4656a9.webp","eye4":"media/eye4-ffceeefb8d.webp","eye5":"media/eye5-8f654b26c7.webp","eye6":"media/eye6-73a5c64f6c.webp","eye7":"media/eye7-663b427b91.webp","eye8":"media/eye8-219ecbd7cb.webp","eye9":"media/eye9-20e4dc3a06.webp","eye10":"media/eye10-b99a21a1e8.webp","eye11":"media/eye11-65b87d4940.webp","oral1":"media/oral1-350bef8fa2.webp","oral2":"media/oral2-30c0cf5101.webp","oral3":"media/oral3-2df6c18e04.webp","oral4":"media/oral4-d520a6c753.webp","oral5":"media/oral5-15b844fb1d.webp","oral6":"media/oral6-840ff20cd8.webp","oral7":"media/oral7-eb1885acac.webp","oral8":"media/oral8-283a0724c4.webp","oral9":"media/oral9-b68836804b.webp","oral10":"media/oral10-eebff3fdda.webp","oral11":"media/oral11-7abd6f6dbf.webp","foam1":"media/foam1-f47c90c4dc.webp","foam2":"media/foam2-4baf834fea.webp","foam3":"media/foam3-ef4a14c146.webp","foam4":"media/foam4-fee04cd259.webp","foam5":"media/foam5-fb3c3b4a68.webp","foam6":"media/foam6-3aa774978f.webp","foam7":"media/foam7-e554b33baa.webp","foam8":"media/foam8-6665053866.webp","foam9":"media/foam9-d3f2cba33e.webp","foam10":"media/foam10-5bab3fb7d0.webp","foam11":"media/foam11-9cb7c81e8a.webp","skin1":"media/skin1-e74acd3e97.webp","skin2":"media/skin2-2b83f9ad3c.webp","skin3":"media/skin3-bf016ee096.webp","skin4":"media/skin4-d096f4740c.webp","skin5":"media/skin5-89c1e8d908.webp","skin6":"media/skin6-cd947fca26.webp","skin7":"media/skin7-4b5fe048b5.webp","skin8":"media/skin8-368e62bc8e.webp","skin9":"media/skin9-6c8616c0e2.webp","skin10":"media/skin10-59e6ad2cca.webp","skin11":"media/skin11-ffad4ea908.webp","tear1":"media/tear1-76b3c4b180.webp","tear2":"media/tear2-29441ea15e.webp","tear3":"media/tear3-cb739b7143.webp","tear4":"media/tear4-c3e45b3a15.webp","tear5":"media/tear5-f7250dd986.webp","tear6":"media/tear6-0617a70b11.webp","tear7":"media/tear7-e523ae8667.webp","tear8":"media/tear8-9f027a2cea.webp","tear9":"media/tear9-a65a66e680.webp","tear10":"media/tear10-2cc8a1efac.webp","next":"media/next-dbcd1abf20.webp","panel0":"../assets/2add9d876baa.webp","panel1":"../assets/fef24b54d712.webp","panel2":"../assets/6ca99c36ceb4.webp","panel3":"../assets/3303eb92534a.webp","panel4":"../assets/2f506d5b808a.webp","panel5":"../assets/b9210782f7ea.webp","panel6":"../assets/834319e60ebe.webp","panel7":"../assets/bcaf7cb6793e.webp","panel8":"../assets/7f312ccd7fb5.webp","xmas":"../assets/639bccf6aede.webp","retail":"../assets/1d3dc198261f.webp","card0":"../assets/c56fc6f6126e.webp","card1":"../assets/69ebf5354b6c.webp","card2":"../assets/a6e3ab18c292.webp","snacksCover":"../assets/608433d4d3bb.webp","snacksSteps":"../assets/8c54791fca55.webp","boxCover":"../assets/ecd8717fccb7.webp","boxSteps":"../assets/824d005160f8.webp","toysCover":"../assets/aceebcbdf071.webp","toysSteps":"../assets/7a38132926ca.webp","bowlsCover":"../assets/016c847c87b8.webp","bowlsSteps":"../assets/b5d35777520e.webp","eid":"../assets/b1893b62d090.webp","qingming":"../assets/e94a8fd30093.webp","children":"../assets/771082553640.webp","moon":"../assets/4c3d2a968a13.webp","christmas":"../assets/7b717a513a4f.webp","lantern":"../assets/881c91fdd121.webp","easter":"../assets/4ae31034d0d8.webp","eyes1":"../assets/96655baa5d0a.webp","eyes2":"../assets/02ab7f0cf692.webp","eyes3":"../assets/ca724125eeaa.webp","range":"../assets/3ba7ac5f814d.webp","wordmark":"../assets/bd16d9161eb9.png","giftTop":"../assets/7b8bcfc10863.webp","dental":"../assets/ee271b695160.webp","ear":"../assets/5ae208f5ccc4.webp","outdoor":"../assets/548a560577ef.webp","wipes":"../assets/ae52949336e7.webp","catDay":"../assets/86b2b677526d.webp","exhibit":"../assets/e6fa7b5a890c.jpg","formula":"../assets/d2642de53f69.webp"}</script><script>
+const $=s=>document.querySelector(s),hero=$('#hero'),world=$('#set'),base=$('#forest'),cv=$('#glass'),items=$('#goods'),mq=matchMedia('(prefers-reduced-motion: reduce)')
+let index=0,en=false,px=0,py=0,mx=0,my=0,mobile=false,scale=1,offset=0,step=0,changeAt=-2500
+const titles=[["系列组合","Collection"],["眼部护理","ClearSight"],["户外喷雾","Outdoor spray"],["洁牙套组","Dental kit"],["口腔凝胶","Oral gel"],["耳部护理","Ear kit"],["皮肤护理慕斯","Skin foam"],["皮肤喷雾","Skin spray"],["泪痕护理套组","Tear-stain kit"]], srcs=["media/hero-clearsight-a635884ed6.webp","media/hero-outdoor-c9f3e54d5b.webp","media/hero-dental-1ad7597d3d.webp","media/hero-oral-c4836f1f17.webp","media/hero-ear-bd84802c96.webp","media/hero-foam-d8da2b06ad.webp","media/hero-skin-00281fba8a.webp","media/hero-tear-5fa36210b4.webp"], masks={"out":[1200,"233 23 382 1120","M236 25 L485 25 Q489 26 489 33 L489 195 L557 195 L609 206 L612 210 V1114 L610 1116 L349 1138 L238 1099 L238 211 L241 208 Z M311 87 Q298 87 296 101 Q295 119 309 119 H421 Q436 118 434 101 Q432 88 416 87 H384 L371 76 Q364 70 354 77 L342 87Z"],"bottle":[1200,"661 229 292 922","M666 603 L670 596 L676 341 C679 262 722 233 803 233 C889 233 935 263 937 344 L941 594 Q948 596 948 603 L949 1031 Q949 1100 904 1135 C887 1149 726 1149 705 1135 Q665 1098 665 1030Z"],"eye":[1000,"193 158 627 698","M330 161 H605 L607 164 V349 L634 350 L686 359 L688 361 V485 Q740 481 794 488 V517 L798 519 V523 L789 525 V575 Q806 576 808 584 L811 656 L816 663 V674 L809 677 Q817 683 816 703 V822 Q816 848 791 849 Q725 854 678 848 Q661 846 657 832 L404 848 L333 829 Q329 847 266 848 Q197 848 196 832 L196 604 L204 588 L214 582 L200 578 V559 L206 546 L206 540 L198 538 V533 L206 530 L213 455 Q231 433 243 377 Q263 372 284 377 Q296 430 316 452 L323 531 L330 531 L331 362 L334 358Z M397 248 Q397 265 414 265 H532 C554 265 553 230 532 230 H494 L481 217 Q472 210 461 217 L445 230 H410 Q397 231 397 248Z"],"dental":[1200,"157 106 910 1004","M161 110 L559 130 L562 260 L646 264 L646 752 Q700 751 721 793 L727 324 Q770 311 815 323 L819 600 L821 926 L818 929 L818 1059 Q778 1066 734 1060 L732 1079 L741 1085 V1097 Q669 1114 573 1098 L573 1085 L584 1079 L230 1092 L160 1063 L161 260 L164 249Z M313 181 Q314 192 329 192 L405 195 Q420 191 419 181 Q416 168 405 169 H383 L374 160 Q366 153 356 161 L349 167 L325 166 Q314 166 313 181 Z M846 324 Q890 312 935 324 L941 921 L938 929 L939 1059 Q891 1067 846 1059 L844 932 L843 915 Z M968 324 Q1010 312 1056 324 L1061 919 L1060 1059 Q1012 1066 967 1059 L964 932 L962 916Z"],"oral":[560,"","M184 9 H278 V73 H300 V537 L205 546 L185 536 Z M207 39 Q207 44 212 44 H251 Q259 44 258 38 L252 32 H239 Q232 20 224 32 H212 Q205 32 207 39 Z M351 99 Q357 91 363 99 L364 126 H367 V130 H363 L364 163 Q376 163 379 166 V352 H384 V358 H375 V511 L382 516 V539 Q359 545 333 539 V516 L340 512 V358 H331 V353 H336 V166 L352 163 V131 H347 V127 H350Z"]}
+function update(){
+$('#name').textContent=titles[index][+en];$('#count').textContent=index+1;hero.style.setProperty('--pos',(100*index)+'%');hero.dataset.i=index
+}
+function choose(n){requestShot((n+titles.length)%titles.length);update();if(!mq.matches)$('#name').animate([{opacity:.2,transform:'translateY(5px)'},{opacity:1,transform:'translateY(0)'}],{duration:500})}
+$('#prev').onclick=()=>choose(index-1);$('#next').onclick=()=>choose(index+1);$('#hint').onclick=()=>$('#intro').scrollIntoView()
+$('#lang').onclick=()=>{en=!en;document.body.classList.toggle('en',en);document.documentElement.lang=en?'en':'zh-CN';$('#lang').textContent=en?'中':'EN';for(let e of document.querySelectorAll('[data-en]')){e.dataset.cn??=e.textContent;e.textContent=en?e.dataset.en:e.dataset.cn}update();syncCase()}
+const moon=$('#mode').innerHTML
+$('#mode').onclick=()=>{let on=hero.classList.toggle('night');document.body.classList.toggle('dusk',on);$('#mode').setAttribute('aria-pressed',String(on));$('#mode').innerHTML=on?'<svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" fill="none"><circle cx="12" cy="12" r="4"/><path d="M12 1v4m0 14v4M1 12h4m14 0h4M4 4l3 3m10 10 3 3M4 20l3-3M17 7l3-3"/></svg>':moon}
+function menu(on){$('#nav').classList.toggle('show',on);$('#menu').setAttribute('aria-expanded',String(on))}
+$('#menu').onclick=()=>menu(!$('#nav').classList.contains('show'));hero.addEventListener('click',e=>{if(!e.target.closest('header'))menu(false)})
+document.addEventListener('keydown',e=>{if(e.key==='Escape')menu(false);if(e.repeat||scrollY>hero.offsetHeight*.26||$('#viewer').open)return;if(e.key==='ArrowRight')choose(index+1);if(e.key==='ArrowLeft')choose(index-1)})
+let total=0,when=-1000,lastWheel=0,origin=null
+hero.addEventListener('wheel',e=>{if(e.ctrlKey||scrollY>hero.offsetHeight*.26||Math.abs(e.deltaY)>=Math.abs(e.deltaX)&&!e.shiftKey)return;e.preventDefault();let time=performance.now(),dy=(Math.abs(e.deltaY)>Math.abs(e.deltaX)?e.deltaY:e.deltaX)*(e.deltaMode?15:1);if(time-lastWheel>170)total=0;total+=dy;lastWheel=time;if(time-when>880&&Math.abs(total)>30){choose(index+Math.sign(total));when=time;total=0}},{passive:false})
+hero.onpointermove=e=>{mx=e.x/innerWidth-.5;my=e.y/innerHeight-.5}
+hero.onpointerleave=()=>{mx=my=0}
+hero.onpointerdown=e=>{if(!e.target.closest('button,a,header'))origin=[e.x,e.y]}
+hero.onpointercancel=()=>origin=null
+hero.onpointerup=e=>{if(!origin)return;let x=origin[0]-e.x,y=origin[1]-e.y;origin=null;if(scrollY<hero.offsetHeight*.26&&Math.abs(x)>Math.max(38,Math.abs(y)*1.35))choose(index+Math.sign(x))}
+function fit(){
+let w=hero.clientWidth,h=hero.clientHeight;mobile=matchMedia('(max-aspect-ratio:6/5)').matches
+let width=mobile?Math.min(2.74*w,h*1.48):Math.max(w*1.021,h*2.18),height=width*855/1840
+let x=mobile?w*.742-width*.771:(w-width)*.642,y=mobile?h*.82-height*.805:(h-height)*.59
+if(mobile&&height<.55*h){width=h*1.18;height=width*855/1840;x=w*.742-width*.771;y=h*.81-height*.805}
+scale=mobile?Math.min(1,w*.8/(width*.298),h*.43/(width*.267)):Math.min(1,w*.305/(width*.28));offset=mobile?(w*.487-x-width*.576):Math.max(0,.579*w-x-width*.577)
+Object.assign(world.style,{width:width+'px',height:height+'px',left:x+'px',top:y+'px'});items.style.transform='translateX('+offset+'px) scale('+scale+')'
+menu(false)
+}
+addEventListener('resize',fit);fit();update()
+let inView=true
+
+// Crop in the texture coordinate system of the user's square pack shots.
+const crop=[[.095,.042,.905,.956],[.195,.020,.792,.956],[.132,.090,.886,.923],[.327,.015,.686,.976],[.038,.074,.945,.954],[.222,.019,.780,.959],[.19,.02,.788,.959],[.062,.101,.926,.85]]
+// id, horizontal offset from optical centre, floor, visible height, depth
+const stills=[
+[[1,103,681,455,0],[0,-122,701,296,1]],
+[[0,0,695,406,0]],[[1,0,691,488,0]],[[2,0,693,403,0]],[[3,-21,690,481,0]],[[4,0,693,400,0]],[[5,0,692,470,0]],[[6,0,692,470,0]],[[7,0,694,357,0]]]
+const images=srcs.map(url=>{let a=new Image;a.src=url;return a})
+const seen=[],tex=[],maskIds={1:['out','bottle'],2:['dental'],3:['oral']}
+function sprite(k){
+ let a=document.createElement('canvas'),ctx=a.getContext('2d',{willReadFrequently:true}),n=a.width=a.height=1024
+ if(maskIds[k]){
+  const path=new Path2D();for(let name of maskIds[k]){let [size,,d]=masks[name];path.addPath(new Path2D(d),new DOMMatrix().scale(n/size))}ctx.clip(path,'evenodd')
+ }
+ ctx.drawImage(images[k],0,0,n,n)
+ let pic=ctx.getImageData(0,0,n,n),data=pic.data
+ // Profile texture. Preserve the staggered points of contact of each object.
+ const feet=new Uint8Array(n*4),raw=new Float32Array(n)
+ for(let x=0;x<n;x++){for(let y=n-1;y>n*.57;y--){if(data[(x+n*y)*4+3]>140){raw[x]=y/n;break}}}
+ for(let x=0;x<n;x++){
+ let baseY=raw[x],px=0,num=0
+ for(let j=-27;j<=27;j++){let v=raw[x+j];if(v){let weight=28-Math.abs(j);px+=v*weight;num+=weight}}
+ feet[4*x]=Math.round(Math.max(0,baseY-.55)*550);feet[4*x+1]=num?Math.round(Math.max(0,px/num-.55)*550):0;feet[4*x+2]=Math.min(255,num*.35);feet[4*x+3]=255
+ }
+ return {a,feet}
+}
+let before=0,goal=0,rendered=-1,since=0,init=false,drawFrame,paused=false
+function requestShot(n){if(n===index)return;before=goal;goal=index=n;since=performance.now();if(!drawFrame&&init)fallback();rendered=-1}
+function fallback(){
+ const els=stills[goal].map(([id,x,y,h])=>{let [l,t,r,b]=crop[id],sz=h/(b-t),im=new Image();im.alt=titles[id+1][0];im.src=seen[id].a.toDataURL('image/png');im.style.left=(1059+x+sz*(.5-(l+r)/2))/18.4+'%';im.style.width=sz/18.4+'%';im.style.top=(y-sz*b)/8.55+'%';return im})
+ items.replaceChildren(...els)
+}
+const vert=`attribute vec2 a;varying vec2 uv;void main(){uv=a*vec2(.5,-.5)+.5;gl_Position=vec4(a,0.,1.);}`
+const helpers=`precision highp float;
+varying vec2 uv;
+uniform sampler2D scene;
+uniform float time, blend, focus;
+uniform vec3 wave;
+float lens(vec2 p){
+ return (p.x-wave.x+.43*(p.y-476.)+.00048*(p.y-476.)*(p.y-476.))*wave.z;
+}
+uniform vec2 gaze;
+const vec2 frame=vec2(1840.,855.);
+float sat(float x){return clamp(x,0.,1.);}
+float sq(float x){return x*x;}
+float bell(float a){return exp(-a*a);}
+float hash(vec2 p){vec3 a=fract(vec3(p.xyx)*vec3(.1031,.1030,.0973));a+=dot(a,a.yzx+33.33);return fract((a.x+a.y)*a.z);}
+float noise(vec2 p){vec2 f=fract(p),i=floor(p);f=f*f*(3.-2.*f);return mix(mix(hash(i),hash(i+vec2(1.,0.)),f.x),mix(hash(i+vec2(0.,1.)),hash(i+1.),f.x),f.y);}
+float canopy(vec2 p){
+ p.x+=p.y*.7; p.x+=17.*sin(.49*time+.003*p.y)+7.*sin(.88*time);p.y+=10.*cos(.68*time+p.x*.004);
+ return smoothstep(.32,.74,noise(p*vec2(.009,.006))*.61+noise(p*.024)*.27+noise(p*.052)*.12);
+}
+`
+const forestShader=helpers+`
+vec3 dew(vec3 rgb,vec2 ctr,float r,float speed,float phase){
+ float life=fract(time*speed+phase);
+ ctr.y+=.58-life*1.28;ctr.x+=.016*sin(7.4*life+phase*11.)+.005*cos(16.*life+phase*13.)+gaze.x*.015;
+ vec2 p=(uv-ctr)*frame/r;float d=length(p);if(d>=1.07)return rgb;
+ p.x*=1.+.015*sin(2.4*time+phase*11.);p.y*=1.+.013*cos(2.*time+phase*10.);
+ d=length(p);
+ float z=sqrt(max(0.,1.-d*d));vec3 n=vec3(p,z);
+ vec3 sky=texture2D(scene,vec2(.62,.275)-p*vec2(.105,.19)).rgb;
+ vec3 dark=texture2D(scene,ctr+(.012+z*.054)*p).rgb;
+ float rim=pow(1.-z,1.8), spec=pow(max(0.,dot(n,normalize(vec3(.6,-.8,.66)))),64.);
+ float glint=smoothstep(.79,.98,d)*(.3+.28*cos(atan(p.y,p.x)+1.1));
+ vec3 shine=mix(rgb,dark,.52)*vec3(.86,.966,.996)+sky*(.032+rim*.51)+vec3(.67,.88,1.)*(spec*.56+.14*rim+glint*.57);
+ shine+=vec3(.82,.95,.47)*.14*bell((d-.84)/.068)*max(0.,p.y-p.x);
+ float strength=smoothstep(0.,.24,life)*smoothstep(.0,.2,1.-life);
+ float textMask=(1.-smoothstep(.365,.47,uv.x))*smoothstep(.2,.36,uv.y)*(1.-smoothstep(.6,.69,uv.y));
+ return mix(rgb,shine,strength*(1.-.8*textMask)*(1.-smoothstep(.95,1.,d))*(1.-smoothstep(.68,.78,uv.y)));
+}
+void main(){
+ vec2 motion=vec2(.005*sin(time*.64)+.003*cos(time*.31),.014*cos(time*.81)+.004*sin(time*1.21))+gaze*vec2(.024,.023);
+ vec2 q=uv;
+ vec2 center=vec2(.742,.346);vec2 v=(uv-center-motion)*frame;
+ float r=length(v)/246.,skin=1.-smoothstep(1.025,1.28,r);
+ float satellite=1.-smoothstep(14.,44.,length(uv*frame-vec2(1169.,112.)));
+ q-=mix(skin,.52,satellite)*motion;
+ vec2 n=v/246.;float z=sqrt(max(0.,1.-dot(n,n)));
+ vec2 turn=vec2(.019*sin(time*.56)+gaze.x*.067,.013*cos(time*.71)+gaze.y*.052);
+ q-=(1.-smoothstep(.76,.97,r))*(turn*z+vec2(-n.y,n.x)*.01*sin(time*.7))*vec2(.53,1.);
+ q+=vec2(.003,.002)*sin(time*.91+n.x*4.+n.y*3.)*(1.-smoothstep(.5,.875,r));
+ q+=vec2(.0045,.0022)*sin(time*.79+q.y*8.)*smoothstep(.87,1.,uv.x)*(1.-smoothstep(.28,.65,uv.y));
+ q+=gaze*.009*(1.-skin)*(1.-smoothstep(.51,.73,uv.y));
+ float along=lens(uv*frame);
+ float veil=bell(along/115.)*wave.y;
+ q+=veil*vec2(.008,.004)*sin(along*.015);
+ vec3 color=texture2D(scene,q).rgb;
+ color+=vec3(1.,.99,.78)*veil*(.115+.07*bell(along/21.));
+ float spec=skin*pow(sat(dot(vec3(n,z),normalize(vec3(.45+.38*sin(time*.45),-.63,.53)))),72.)*(1.-smoothstep(.9,1.,r));
+ float arc=pow(max(dot(n/max(.001,r),vec2(cos(time*.43),sin(time*.43))),0.),30.);
+ color+=vec3(.88,1.,.85)*(spec*.42+arc*bell((r-.971)/.037)*.48);
+ float beam=uv.x+.31*uv.y+.009*sin(time*.38);
+ float windowLight=bell((beam-.93)/.116);
+ color*=1.+(sin(time*.53+uv.x*7.)*.04+windowLight*.04);
+ color+=vec3(1.,1.,.69)*windowLight*(.02+.029*pow(abs(sin(beam*71.+.5*cos(time*.48))),5.));
+ if(uv.y>.61){color*=mix(1.,.91+.22*canopy(uv*frame+vec2(16.,-46.)),smoothstep(.61,.74,uv.y));}
+ color=dew(color,vec2(.472,.32),33.,.037,.37);
+ color=dew(color,vec2(.904,.32),58.,.029,.14);
+ color=dew(color,vec2(.56,.36),17.,.048,.54);
+ color=dew(color,vec2(.24,.44),73.,.022,.50);
+ color=dew(color,vec2(.39,.46),19.,.045,.04);
+ color=dew(color,vec2(.829,.43),25.,.044,.66);
+ color=dew(color,vec2(.112,.46),47.,.024,.16);
+ color*=1.-focus*.05;
+ gl_FragColor=vec4(color,1.);
+}`
+
+const productShader=helpers+`
+uniform sampler2D packMap,feetMap;
+uniform vec3 square;
+uniform float kind,grouped,softness,side;
+float contact(vec2 u,float dx,float spread){
+ vec3 profile=texture2D(feetMap,vec2(u.x+dx,.5)).rgb;
+ float dy=(u.y-.55-profile.g*(255./550.)-dx*.24);
+ return profile.b*bell(dy/spread);
+}
+void main(){
+ vec2 p=uv*frame,q=(p-square.xy)/square.z;
+ float along=lens(p);
+ float veil=bell(along/101.)*wave.y;
+ float opacity=blend*(side==0.?1.:smoothstep(-65.,64.,side*along));
+ if(opacity<.002)discard;
+ float defocus=softness+veil;
+ q+=vec2(15.,4.)/square.z*veil*sin(along*.015);
+ vec3 foot=texture2D(feetMap,vec2(q.x,.5)).rgb;
+ float ground=(.55+foot.r*(255./550.)-q.y)*square.z;
+ float under=0.;
+ if(q.y>.50){
+  float closeShadow=bell((ground+1.)/5.5)*smoothstep(.0,.02,foot.r);
+  float diffuse=contact(q,0.,.033)*.40+contact(q,.02,.037)*.26+contact(q,-.017,.025)*.13;
+  float trail=contact(q,.058,.044)*.42+contact(q,.106,.052)*.36+contact(q,.171,.062)*.28+contact(q,.25,.066)*.18+contact(q,.325,.073)*.09;
+  under=min(.72,closeShadow*.33+diffuse*.52+trail*.37)*smoothstep(603.,638.,p.y);
+ }
+ float blur=4.55*defocus;
+ vec4 ink=texture2D(packMap,q,blur);
+ vec3 abyss=vec3(.006,.052,.031);
+ float alpha=ink.a;
+ if(alpha<.005){gl_FragColor=vec4(abyss,under*opacity);return;}
+ vec3 paper=ink.rgb/max(.001,alpha);
+ vec2 s=1./vec2(square.z);
+ float above=texture2D(packMap,q-s*vec2(-.9,1.8),blur).a;
+ float right=texture2D(packMap,q+s*vec2(1.35,-.7),blur).a;
+ float farEdge=texture2D(packMap,q+s*vec2(4.7,-3.9),blur).a;
+ float edge=sat(1.-min(above,right));
+ float rim=1.-farEdge;
+ // Ear and tear-stain kits (4, 7) use the photographed surface detail.
+ // Keep their diffuse lighting, without imposing a cylinder on the whole set.
+ float box=1.,plane=0.,x=0.,clear=0.,cap=0.,castShadow=0.,lip=0.;
+ float sun=canopy(p+vec2(16.,-46.));
+ float blocked=0.;
+ if(kind<.5){
+  float vial=smoothstep(.683,.70,q.x)*smoothstep(.46,.5,q.y);
+  float left=1.-smoothstep(.26,.28,q.x);
+  box=1.-max(vial,left);x=mix((q.x-.186)/(.091-.046*(1.-smoothstep(.35,.443,q.y))),(q.x-.797)/.109,vial);
+  plane=1.-smoothstep(.362,.369,q.x);
+  castShadow=.29*vial*bell((q.y-.73)/.018)+.18*left*bell((q.y-.55)/.021);
+  blocked=.25*bell((q.x-.274)/.039)*smoothstep(.41,.65,q.y)+.24*bell((q.x-.689)/.055)*smoothstep(.47,.57,q.y);
+  cap=1.-smoothstep(.60,.63,q.y);lip=.306;
+ }else if(kind<1.5||abs(kind-5.)<.4||abs(kind-6.)<.4){
+  float foam=1.-step(.4,abs(kind-5.));
+  box=1.-step(.542,q.x);
+  plane=1.-smoothstep(.283+.025*foam,.289+.025*foam,q.x);
+  x=(q.x-(.673+.007*foam))/(.119-.021*foam);
+  cap=1.-smoothstep(.493-.02*foam,.502-.02*foam,q.y);
+  clear=cap*smoothstep(.31,.69,abs(x)+.22*(1.-smoothstep(.269,.37,q.y)))*(1.-smoothstep(.32,.43,q.y));
+  castShadow=.16*bell((q.y-.505)/.018)*(1.-box);
+  blocked=box*(.24*smoothstep(.436,.536,q.x)*smoothstep(.32,.69,q.y)+.39*grouped*(1.-smoothstep(.245,.42,q.x))*smoothstep(.54,.81,q.y));
+  lip=.172;
+ }else if(kind<2.5){
+  box=1.-smoothstep(.585,.608,q.x);plane=1.-smoothstep(.186,.194,q.x);
+  float cx=q.x<.694?.643:(q.x<.795?.742:.843);
+  x=(q.x-cx)/.042;lip=.211;cap=.55;
+ }else if(kind<3.5){
+  box=1.-step(.57,q.x);plane=1.-smoothstep(.362,.368,q.x);
+  x=(q.x-.638)/.039;lip=.13;cap=.5;
+ }
+ // The flat hanging tab ends at the carton lid. Only the body beneath it
+ // has a side face. Keep the adjacent dropper's highlights off the tab too.
+ float tab=step(.01,lip)*(1.-smoothstep(lip-s.y,lip+s.y,q.y));
+ plane*=1.-tab;
+ box=mix(box,1.,tab);
+ x=clamp(x,-1.,1.);
+ float z=sqrt(max(.0,1.-x*x));
+ float facing=sat(.5+.48*x+.19*z);
+ float sunnySide=smoothstep(.27,.76,q.x);
+ float top=sat((.83-q.y)*1.37);
+ float exposure=.565+.14*top+.085*sunnySide+.22*sun;
+ float bounce=bell(ground/44.);
+ vec3 shade=vec3(.388,.536,.538),light=vec3(1.083,1.069,.961);
+ vec3 carton=mix(shade,light,exposure-.505*plane);
+ carton*=1.-.10*bell((q.y-lip-.019)/.028)*step(.01,lip);
+ carton+=vec3(.16,.16,.11)*bell((q.y-lip+.002)/.008)*step(.01,lip);
+ vec3 cylinder=mix(shade,light,.708*facing+.11*top+.14*sun);
+ cylinder*=.77+.23*z;
+ vec3 color=paper*mix(cylinder,carton,box);
+ float gleam=bell((x-.714-gaze.x*.094+.022*sin(.48*time))/.115);
+ float reflected=bell((x+.81-gaze.x*.16)/.096);
+ vec3 gold=vec3(1.,.98,.75);
+ vec2 refractUV=uv+vec2(.009*x,-.015*z);
+ vec3 env=texture2D(scene,refractUV).rgb;
+ env=mix(env,vec3(.17,.36,.325),.47);
+ float tube=clear*(1.-smoothstep(.82,1.,abs(x)));
+ env+=tube*vec3(.18,.2,.16)*bell((x-.61)/.14);
+ color=mix(color,env,(1.-box)*(.49*clear+.14*pow(abs(x),3.)));
+ color+=(1.-box)*(gold*gleam*(.067+.16*cap)+vec3(.61,.95,.91)*reflected*(.053+.095*cap));
+ color*=1.-castShadow-blocked;
+ color+=vec3(.068,.102,.059)*(1.-top)*(1.-plane*box)*.44;
+ color*=mix(vec3(1.),vec3(.615,.72,.564),bounce);
+ color+=env*.036*(1.-box+plane*box);
+ float scatter=sat(.75*sat((p.x-745.)/460.)+.36*top+.34*sun);
+ color+=gold*(.082*rim+.254*edge)*scatter*(1.-.84*bounce)*(.61+.39*sun)*(1.-.64*tab);
+ color+=gold*(.043*sun*top+.024*sun*sun);
+ // The original moss supplies the occlusion boundary, even between adjacent bottles.
+ vec3 moss=texture2D(scene,uv).rgb;
+ float leaf=noise(vec2(p.x*.25,p.y*.19));
+ float cover=(1.2+4.2*leaf+6.*sat((moss.g-.15)*2.))*smoothstep(612.,652.,p.y);
+ float tuft=1.-smoothstep(cover-2.2,cover+2.,ground);
+ color=mix(color,moss*(.55+.38*leaf),tuft*smoothstep(0.,.055,foot.r));
+ color+=gold*(.09*softness+.175*veil);
+ float a=alpha+under*(1.-alpha);
+ gl_FragColor=vec4(mix(abyss,color,alpha/max(a,.001)),a*opacity);
+}`
+
+function openStage(){
+ const gl=cv.getContext('webgl',{antialias:false,alpha:false,powerPreference:'low-power'})
+ if(!gl)throw Error('WebGL not available')
+ const loc=new Map()
+ function program(frag){
+  let p=gl.createProgram()
+  for(let [type,src] of [[gl.VERTEX_SHADER,vert],[gl.FRAGMENT_SHADER,frag]]){
+   let s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s)
+   if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s))
+   gl.attachShader(p,s);gl.deleteShader(s)
+  }
+  gl.bindAttribLocation(p,0,'a');gl.linkProgram(p)
+  if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(p))
+  const v={};for(let i=0;i<gl.getProgramParameter(p,gl.ACTIVE_UNIFORMS);i++){let u=gl.getActiveUniform(p,i);v[u.name]=gl.getUniformLocation(p,u.name)}loc.set(p,v)
+  return p
+ }
+ const bg=program(forestShader),products=program(productShader)
+ let corners=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,corners);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0)
+ function upload(img,profile=false,mipmap=false){
+  let t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t)
+  gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,mipmap)
+  if(profile)gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,1024,1,0,gl.RGBA,gl.UNSIGNED_BYTE,img)
+  else gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,img)
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE)
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE)
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR)
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,mipmap?gl.LINEAR_MIPMAP_LINEAR:gl.LINEAR)
+  if(mipmap)gl.generateMipmap(gl.TEXTURE_2D);return t
+ }
+ const atlas=upload(base)
+ for(let o of seen)tex.push([upload(o.a,false,true),upload(o.feet,true)])
+ function use(u,t){gl.activeTexture(gl.TEXTURE0+u);gl.bindTexture(gl.TEXTURE_2D,t)}
+ gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA)
+ const smooth=x=>Math.max(0,Math.min(1,x))**2*(3-2*Math.max(0,Math.min(1,x)))
+ let last=0,seconds=0,center=1059,lensAt=0,swipe=0,sign=1
+ function pass(program,focus){
+  let u=loc.get(program);gl.useProgram(program);gl.uniform1f(u.time,seconds);gl.uniform2f(u.gaze,px,py);gl.uniform1i(u.scene,0)
+  if(u.focus)gl.uniform1f(u.focus,focus)
+  gl.uniform3f(u.wave,lensAt,swipe,sign)
+  return u
+ }
+ function layer(i,amount=1,f=0,side=0,poses=stills[i]){
+  if(amount<.002)return
+  const u=pass(products,f)
+  gl.uniform1f(u.grouped,i===0?1:0);gl.uniform1f(u.blend,amount);gl.uniform1f(u.softness,f)
+  gl.uniform1i(u.packMap,1);gl.uniform1i(u.feetMap,2);gl.uniform1f(u.side,side)
+  for(let [id,dx,floor,h] of poses){
+   const [l,t,r,b]=crop[id],sz=h*scale/(b-t)
+   const X=center+dx*scale-sz*(l+r)/2
+   const Y=675+(floor-675)*scale-b*sz
+   gl.uniform3f(u.square,X,Y,sz);gl.uniform1f(u.kind,id)
+   use(1,tex[id][0]);use(2,tex[id][1])
+   gl.scissor(Math.floor((X+(l-.39)*sz)*cv.width/1840),Math.floor((855-Y-(b+.22)*sz)*cv.height/855),Math.ceil((r-l+.5)*sz*cv.width/1840),Math.ceil((b-t+.34)*sz*cv.height/855))
+   gl.drawArrays(gl.TRIANGLE_STRIP,0,4)
+  }
+ }
+ function size(){
+  center=1059+offset/world.offsetWidth*1840
+  let ratio=Math.min(1.28,Math.max(.67,devicePixelRatio*world.offsetWidth/1840))
+  cv.width=Math.round(1840*ratio);cv.height=Math.round(855*ratio)
+  gl.viewport(0,0,cv.width,cv.height);rendered=-1
+ }
+ function draw(now){
+  let dt=Math.min(.12,(now-last)*.001);last=now
+  if(mq.matches){px=py=0}else{
+   seconds+=dt
+   const follow=1-Math.exp(-dt*3.8)
+   px+=(mx-px)*follow;py+=(my-py)*follow
+  }
+  const zoom=before+goal===1
+  let s=mq.matches||before===goal?1:Math.max(0,Math.min(1,(now-since)/(zoom?1060:865)))
+  const focus=Math.sin(s*Math.PI)**2
+  sign=(goal-before+9)%9>4?-1:1
+  lensAt=center+sign*(1-2*s)*(410*scale+188)
+  swipe=zoom?0:focus
+  gl.disable(gl.BLEND);gl.disable(gl.SCISSOR_TEST)
+  use(0,atlas);pass(bg,focus)
+  gl.drawArrays(gl.TRIANGLE_STRIP,0,4)
+  gl.enable(gl.BLEND);gl.enable(gl.SCISSOR_TEST)
+  if(s===1)layer(goal)
+  else if(zoom){
+   // Group and detail use the same original, so the eye kit stays in focus.
+   let t=smooth(goal===1?s:1-s)
+   let bgShift=smooth(t*1.65)
+   layer(0,1-bgShift,bgShift*.78,0,[[1,103+104*t,681+4*t,455+74*t]])
+   layer(1,1,0,0,[[0,-122+122*t,701-6*t,296+110*t]])
+  }else{
+   layer(before,1,0,-1);layer(goal,1,0,1)
+  }
+  if(s===1)before=goal
+  rendered=goal;cv.classList.add('on')
+ }
+ size();addEventListener('resize',size);mq.addEventListener('change',()=>rendered=-1)
+ cv.addEventListener('webglcontextlost',e=>{e.preventDefault();paused=true;cv.classList.remove('on');drawFrame=null;fallback()})
+ cv.addEventListener('webglcontextrestored',()=>{location.reload()})
+ return draw
+}
+function tick(now){
+ if(paused)return
+ if(inView&&!document.hidden&&(!mq.matches||rendered<0))drawFrame(now)
+ requestAnimationFrame(tick)
+}
+$('#sky').src=base.src
+Promise.all([base,...images].map(i=>i.decode())).then(()=>{
+ for(let i=0;i<images.length;i++)seen.push(sprite(i))
+ init=true
+ try{drawFrame=openStage();tick(performance.now())}
+ catch(e){console.warn(e.message);drawFrame=null;fallback()}
+})
+
+
+
+let syncCase
+;(()=>{
+const all=s=>Array.from(document.querySelectorAll(s))
+const assets=JSON.parse($('#media').textContent);$('#media').remove()
+const copy=(cn,english)=>en?english:cn, pair=n=>String(n)
+const setArt=(img,id)=>{img.src=assets[id];img.dataset.art=id}
+const clamp=v=>Math.min(1,Math.max(0,v))
+const ease=v=>clamp(v)**2*(3-2*clamp(v))
+const waitPaint=fn=>requestAnimationFrame(()=>requestAnimationFrame(fn))
+const motion=(el,frames,duration=570)=>{if(!mq.matches)el.animate(frames,{duration,easing:'cubic-bezier(.2,.7,.21,1)'})}
+const fade=el=>motion(el,[{opacity:.25},{opacity:1}])
+const pressed=(button,b)=>button.setAttribute('aria-pressed',String(b))
+const span=(a,b,id='')=>Array.from({length:b-a+1},(_,i)=>id?id+(a+i):a+i)
+$('.brandmark img').src=$('h1 img').src
+$('.wood').style.backgroundImage='url('+base.src+')'
+all('[data-art]').forEach(el=>{if(el.dataset.art!='5'&&el.dataset.art!='23')el.loading='lazy';setArt(el,el.dataset.art)})
+$('#caseLang').onclick=()=>$('#lang').click()
+function swipe(el,fn){
+ let start=null,ignore=false
+ el.addEventListener('pointerdown',e=>{if(e.isPrimary){start=[e.clientX,e.clientY];ignore=false}})
+ el.addEventListener('dragstart',e=>e.preventDefault())
+ el.addEventListener('pointercancel',()=>start=null)
+ el.addEventListener('pointerup',e=>{if(!start||!e.isPrimary)return
+ let x=start[0]-e.clientX,y=start[1]-e.clientY;start=null
+ if(Math.abs(x)>Math.max(33,Math.abs(y)*1.25)){ignore=true;fn(Math.sign(x))}})
+ el.addEventListener('click',e=>{if(ignore&&e.detail){e.stopImmediatePropagation();e.preventDefault();ignore=false}},true)
+}
+// The magnified area samples the same photograph as the background.
+const lens=$('#loupe'),sheet=$('#inspection'),features=all('.details button')
+let activeDetail=-1
+function focusAt(x,y){
+ lens.hidden=false
+ const a=Math.max(16,Math.min(84,x)),b=Math.max(16,Math.min(84,y))
+ lens.style.left=a+'%';lens.style.top=b+'%'
+ let img=lens.firstElementChild
+ img.style.left=50-Math.max(8,Math.min(92,x))*6.25+'%'
+ img.style.top=50-Math.max(8,Math.min(92,y))*6.25+'%'
+}
+function locate(e){
+ let r=sheet.getBoundingClientRect()
+ focusAt((e.clientX-r.left)*100/r.width,(e.clientY-r.top)*100/r.height)
+}
+function restoreDetail(){
+ if(activeDetail<0)lens.hidden=true
+ else focusAt(...features[activeDetail].dataset.pos.split(',').map(Number))
+}
+features.forEach((button,i)=>button.onclick=()=>{
+ activeDetail=i===activeDetail?-1:i
+ features.forEach((a,j)=>a.setAttribute('aria-expanded',String(activeDetail===j)))
+ restoreDetail()
+ if(activeDetail!==-1){
+ motion(lens,[{scale:'.7',opacity:.1},{scale:'1',opacity:1}])
+ if(innerWidth<851&&sheet.parentElement.getBoundingClientRect().top>innerHeight*.72)sheet.parentElement.scrollIntoView({block:'center'})
+ }
+})
+sheet.onpointermove=e=>{if(e.pointerType==='mouse')locate(e)}
+sheet.onpointerleave=e=>{if(e.pointerType==='mouse')restoreDetail()}
+sheet.onclick=e=>{if(e.pointerType==='touch')locate(e);else openViewer([23])}
+const scenes=[
+ [45,'眼部护理','Eye care'],['ear','耳部护理','Ear care'],['dental','口腔护理','Dental care'],[24,'皮肤护理','Skin care'],['wipes','卫生护理','Hygiene'],['outdoor','户外护理','Outdoor care'],[26,'泪痕护理','Tear-stain care'],[25,'户外喷雾','Outdoor spray']
+]
+let sc=0
+const track=$('#panorama')
+function sceneTo(next){
+ const dir=Math.sign(next-sc),adjacent=Math.abs(next-sc)===1
+ const focused=track.contains(document.activeElement)
+ for(const a of track.getAnimations())a.cancel()
+ sc=(next+scenes.length)%scenes.length
+ const cards=[-2,-1,0,1,2].map(k=>{
+ const s=scenes[(sc+k+scenes.length)%scenes.length],btn=document.createElement('button'),img=new Image
+ img.alt=copy(s[1],s[2]);img.loading='lazy';setArt(img,s[0]);btn.append(img)
+ btn.inert=Math.abs(k)===2;btn.onclick=()=>k?sceneTo(sc+k):openViewer(scenes.map(v=>v[0]),sc)
+ return btn})
+ track.replaceChildren(...cards);updateIcons()
+ $('#sceneTitle').textContent=copy(...scenes[sc].slice(1));$('#sceneCount').textContent=pair(sc+1)+' / '+pair(scenes.length)
+ all('#sceneScrub button').forEach((b,i)=>{pressed(b,i===sc);b.setAttribute('aria-label',copy(...scenes[i].slice(1)))})
+ if(focused)cards[2].focus({preventScroll:true})
+ if(dir&&adjacent){
+  const step=cards[3].offsetLeft-cards[2].offsetLeft
+  motion(track,[{transform:'translate3d('+dir*step+'px,0,0)'},{transform:'none'}],880)
+  motion(cards[2-dir],[{opacity:1},{opacity:.65}],800)
+  motion(cards[2],[{opacity:.65},{opacity:1}],770)
+ }else if(dir)fade(track)
+ if(dir)fade($('#sceneTitle'))
+}
+scenes.forEach((_,i)=>{let b=document.createElement('button');b.onclick=()=>sceneTo(i);$('#sceneScrub').append(b)})
+$('#sPrev').onclick=()=>sceneTo(sc-1);$('#sNext').onclick=()=>sceneTo(sc+1)
+swipe(track,dir=>sceneTo(sc+dir))
+const markets={
+ tmall:[
+ ['明眸舒润护理液','Eye drops',span(112,116),span(94,96)],
+ ['口腔护理凝胶','Oral gel',span(117,121),span(97,99)],
+ ['耳部洁护套组','Ear care kit',span(107,111),span(90,93)],
+ ['皮肤护理喷雾','Skin spray',span(122,126),span(100,102)],
+ ['猫粮 · 直通车','Cat food · Ads',span(1,5,'ads'),span(1,5,'detail')],
+ ['猫粮 · 场景海报','Cat food · Scenes',span(1,4,'scenes'),span(1,5,'detail')]],
+ amazon:[
+ ['眼部护理液','Eye drops',span(1,11,'eye')],['户外喷雾','Outdoor spray',span(80,89)],['洁牙套组','Dental kit',span(59,69)],
+ ['口腔凝胶','Oral gel',span(1,11,'oral')],['耳部护理套组','Ear care kit',span(70,79)],['护理慕斯','Skin foam',span(1,11,'foam')],['皮肤喷雾','Skin spray',span(1,11,'skin')],['泪痕护理套组','Tear-stain kit',span(1,10,'tear')]]
+}
+let channel='tmall',sku=0,pos=0
+const pick=$('#productList'),product=()=>markets[channel][sku], pict=()=>product()[2]
+function board(at,animate=true){
+ const row=product(),arr=pict();pos=(at+arr.length)%arr.length
+ const target=$('#artboard');setArt(target,arr[pos]);target.alt=copy(row[0],row[1])+' · '+(pos+1)
+ $('#pageCount').textContent=pair(pos+1)+' / '+pair(arr.length)
+ all('#choices button').forEach((b,i)=>pressed(b,i===pos))
+ if(animate)fade(target)
+}
+function populate(){
+ pick.replaceChildren(...markets[channel].map((item,i)=>new Option(copy(item[0],item[1]),i,false,i===sku)))
+ all('[data-channel]').forEach(b=>pressed(b,b.dataset.channel===channel))
+ $('#choices').replaceChildren(...pict().map((id,i)=>{
+  let b=document.createElement('button'),im=new Image;im.loading='lazy';im.alt=copy('第 '+(i+1)+' 张','Image '+(i+1));setArt(im,id);b.append(im);b.onclick=()=>board(i);return b
+ }))
+ $('#longpage').hidden=!product()[3];syncProducts()
+ board(pos,false)
+}
+all('[data-channel]').forEach(b=>b.onclick=()=>{if(channel===b.dataset.channel)return;channel=b.dataset.channel;sku=pos=0;populate();fade($('.market'))})
+pick.onchange=()=>{sku=+pick.value;pos=0;populate();fade($('.market'))}
+$('#feature').onclick=()=>openViewer(pict(),pos)
+$('#aPrev').onclick=()=>board(pos-1);$('#aNext').onclick=()=>board(pos+1)
+$('#longpage').onclick=()=>openViewer(product()[3],0,'long')
+swipe($('#feature'),dir=>board(pos+dir))
+let web=0
+const screens=all('.screen img'),devices=$('.devices')
+function measureDevices(){for(let img of screens)img.style.setProperty('--overflow',Math.max(0,img.clientHeight-img.parentElement.clientHeight)+'px')}
+screens.forEach(img=>img.onload=measureDevices)
+all('[data-site]').forEach(b=>b.onclick=()=>{
+ web=+b.dataset.site
+ all('[data-site]').forEach(el=>pressed(el,+el.dataset.site===web))
+ screens.forEach((im,i)=>setArt(im,55+web*2+i));syncPhone();fade(devices)
+})
+let deviceMode=matchMedia('(max-width:850px)').matches?1:2
+const viewer=$('#viewer'),zone=$('.viewscroll'),content=$('.viewcontent')
+let items=[],num=0,kind='single',zoom=1
+function sizeView(){
+ let im=content.firstElementChild
+ if(!im||!viewer.open||!im.naturalWidth)return
+ let limit=kind==='mobile'?456:kind==='web'?1440:kind==='long'?970:im.naturalWidth/im.naturalHeight*(zone.clientHeight-24)
+ content.style.width=(actual?im.naturalWidth:Math.round(Math.min(limit,zone.clientWidth*(kind==='single'?.97:1))*zoom))+'px'
+ $('#larger').disabled=zoom>=3;$('#smaller').disabled=zoom<=.75
+}
+function renderView(){
+ let isList=kind==='single'&&items.length>1
+ $('#vPrev').hidden=$('#vNext').hidden=!isList
+ $('#viewTitle').textContent=kind==='single'?(isList?pair(num+1)+' / '+pair(items.length):'PhytoPaw'):kind==='long'?copy(product()[0],product()[1]):copy('植爪官网','PhytoPaw')
+ actual=false;actualLabel()
+ const label=edition.labels[items[num]]
+ if(label)$('#viewTitle').textContent=(isList?pair(num+1)+' / '+pair(items.length)+'　':'')+copy(...label)
+ if(kind==='web'||kind==='mobile')$('#viewTitle').textContent=copy('植爪官网','PhytoPaw')+' / '+copy(web?'产品页':'首页',web?'Product':'Home')+' / '+(kind==='web'?copy('桌面','Desktop'):copy('手机','Mobile'))
+ let group=kind==='long'?items:[items[num]]
+ content.replaceChildren(...group.map((key,i)=>{let im=new Image;im.alt=edition.labels[key]?copy(...edition.labels[key].slice(-2)):'PhytoPaw '+(i+1);im.onload=sizeView;setArt(im,key);return im}))
+ zoom=1;zone.scrollTop=zone.scrollLeft=0;sizeView()
+}
+function openViewer(ids,n=0,mode='single'){
+ items=ids;num=n;kind=mode
+ document.body.classList.add('viewing');viewer.showModal();renderView();$('#close').focus({preventScroll:true})
+}
+const advance=n=>{if(kind==='single'&&items.length>1){num=(num+n+items.length)%items.length;renderView()}}
+$('#vPrev').onclick=()=>advance(-1);$('#vNext').onclick=()=>advance(1)
+$('#close').onclick=()=>viewer.close()
+viewer.onclose=()=>{document.body.classList.remove('viewing');content.replaceChildren()}
+zone.onclick=e=>{if(e.target===zone)viewer.close()}
+viewer.onkeydown=e=>{if(e.key==='ArrowLeft')advance(-1);if(e.key==='ArrowRight')advance(1)}
+function resizeZoom(f){
+ let old=zoom;actual=false;zoom=Math.max(.75,Math.min(3,zoom+f));actualLabel();const sx=zone.scrollLeft,sy=zone.scrollTop
+ sizeView();zone.scrollLeft=(sx+zone.clientWidth/2)*zoom/old-zone.clientWidth/2;zone.scrollTop=(sy+zone.clientHeight/2)*zoom/old-zone.clientHeight/2
+}
+$('#larger').onclick=()=>resizeZoom(.25);$('#smaller').onclick=()=>resizeZoom(-.25)
+all('[data-open]').forEach(b=>b.onclick=()=>{
+ let id=+b.dataset.open,list=[52,50,53].includes(id)?[52,50,53]:[47,48,31,49].includes(id)?[49,31,48,47]:[id]
+ openViewer(list,list.indexOf(id))
+})
+const edition={"groups":[{"ids":["boxCover","boxSteps","snacksCover","snacksSteps","toysCover","toysSteps","bowlsCover","bowlsSteps"],"title":["养宠贴士","Pet tips"],"notes":[["我把「快递归我，箱子归猫」印在纸箱上。下一张，猫已经住了进去，红色箭头指向要撕掉的胶带。","I set the headline on the cardboard itself. In the second post, the cat has moved in and a red arrow points to the tape."],["第一张贴近狗狗的鼻尖，第二张换成俯视。橙色虚线从脚边绕到沙发旁，带着读者一起找零食。","A close-up of the dog’s nose gives way to a view from above. An orange dotted line leads from the slippers to the hidden treats."],["我只用了蓝、黑、黄三种颜色。小黄鸭一直陪在狗狗身边，来回的箭头告诉读者，其他玩具可以轮着拿。","I kept the palette to blue, black and yellow. The duck stays beside the dog while arrows show the other toys rotating in and out."],["我先画了一间俯视的小屋，让人顺着猫的路线找水碗。第二张再用三张照片，把摆放和清洁的细节讲清楚。","A bird’s-eye view lets readers follow the cat from bowl to bowl. Three photographs then show where to put the bowls and how to keep them clean."]]},{"ids":["catDay","eid","qingming","children","moon","christmas","lantern","easter"],"title":["节日海报","Holidays"],"notes":[["国际猫咪日，我用一束暖光勾出猫的胡须。到了开斋节，猫咪凑近去闻的那盆猫草，恰好是一弯新月。","For International Cat Day, warm light catches the tips of a cat’s whiskers. For Eid, a cat leans in to sniff a crescent of fresh grass."]]},{"ids":["wipes","eyes1","eyes2","eyes3"],"title":["日常护理","Daily care"],"notes":[["我把湿巾放在猫狗爪边。眼部护理的三张连图沿用同样的暖光，依次介绍泪痕、护理步骤和套组特点。","The wipes sit by a pair of pets on a sunlit rug. The same warm light carries through three posts about tear stains, the care routine and the kit."]]}],"labels":{"panel0":["Seven 和 14 只猫挤在绿色沙发上","Seven and fourteen cats share a green sofa"],"panel1":["窗外下着雨，一只橘猫在挠耳朵","A ginger cat scratches its ear by a rainy window"],"panel2":["Seven 在实验室里观察显微镜","Seven at the microscope"],"panel3":["Seven 和橘猫鼻尖相碰","Seven touches noses with the ginger cat"],"panel4":["研究人员和兽医一起讨论方案","Scientists and a vet compare notes"],"panel5":["一只猫爪伸向叶尖，点出植爪名字的由来","A paw reaches for a leaf, illustrating the brand name"],"panel6":["护理篇，Seven 为猫咪擦脸","Care — Seven wipes the cat’s face"],"panel7":["口粮篇，猫咪围在饭碗旁","Food — the cats gather around their bowls"],"panel8":["故事回到沙发，Seven 和猫咪们相拥而眠","Back on the sofa, Seven and the cats nap together"],"xmas":["一盒备齐 · 圣诞礼盒海报","Christmas gift set"],"retail":["货架陈列效果","On the shelf"],"card0":["全线呵护","Full range"],"card1":["洁耳次抛","Single-dose ear care"],"card2":["科学派","Botanical research"],"range":["植爪全系列宠物护理产品包装","The complete PhytoPaw range"],"exhibit":["品牌展台 · 现场实拍","Booth · On site"],"giftTop":["护理礼盒与系列单品","Gift box and individual products"],"outdoor":["户外护理","Outdoor care"],"dental":["口腔护理","Dental care"],"ear":["耳部护理","Ear care"],"boxCover":["快递归我，箱子归猫","A box for the cat","一只黑白猫从纸箱探出头，箱子上印着「快递归我，箱子归猫」","A black and white cat peeks over a box with a blue halftone headline"],"boxSteps":["箱口朝外","An open doorway","纸箱变成猫窝，箭头标出胶带和箱钉的位置","Arrows point to the tape and staples on a cardboard cat hideout"],"snacksCover":["零食去哪儿了？","Where’s the treat?","小狗贴着地板找零食，紫色撕纸衬着亮黄色标题","A dog sniffs out a treat under a yellow headline on torn purple paper"],"snacksSteps":["先放在眼前","Start in plain sight","橙色虚线从脚边绕到沙发旁，标出小狗寻找零食的路线","An orange dotted line traces a trail from a pair of slippers to the sofa"],"toysCover":["旧鸭子，先留着","Keep the old duck","蓝色背景上，一只黑色剪影小狗趴在黄色鸭子玩具旁","A black dog silhouette rests beside a yellow toy duck against sky blue"],"toysSteps":["玩具轮着拿","Rotate the toys","两个箭头连接收纳柜和地上的玩具球，示意轮换玩具","Arrows between a drawer and a ball illustrate how to rotate toys"],"bowlsCover":["水碗也要选址？","Where should the bowl go?","俯视室内的猫和水碗，虚线串起不同的饮水点","An overhead room illustration maps a cat’s route between water bowls"],"bowlsSteps":["给水碗找个好位置","A spot for the water bowl","照片、手绘图标和短句排出水碗摆放的三个要点","Three tips for placing a water bowl, with photographs and hand-drawn icons"],"catDay":["国际猫咪日","International Cat Day","国际猫咪日，暖阳下的猫咪与护理慕斯","International Cat Day, a tabby and a bottle of skin care foam in the sun"],"eid":["开斋节","Eid al-Fitr","开斋节，小猫凑近新月形的猫草","Eid al-Fitr, a cat sniffs a crescent of fresh grass"],"qingming":["清明","Qingming","清明，林间的户外喷雾与猫狗","Qingming, outdoor spray and pets in the woods"],"children":["儿童节","Children’s Day","儿童节，猫狗身边画着气球和星星","Children’s Day, a cat and dog surrounded by hand-drawn balloons and stars"],"moon":["中秋节","Mid-Autumn Festival","中秋节，月光下山林里的野猫","Mid-Autumn Festival, a wild cat in moonlit woods"],"christmas":["圣诞节","Christmas","圣诞树灯下的植爪护理系列","PhytoPaw care products under the lights of a Christmas tree"],"lantern":["元宵节","Lantern Festival","元宵节，白猫与一碗汤圆","Lantern Festival, a white cat next to a bowl of tangyuan"],"easter":["复活节","Easter","复活节，彩蛋、猫狗和户外喷雾","Easter, painted eggs, pets and outdoor spray"],"wipes":["宠物湿巾","Pet wipes","猫和狗趴在家里的地毯上，面前放着宠物湿巾","A cat and dog at home on a rug with a pack of wipes"],"eyes1":["眼部护理 · 泪痕","Eye care · Tear stains","泪痕护理第一张，湿巾与滴眼液并排放在浅色织物上","Eye care 1, wipes and drops on pale fabric"],"eyes2":["眼部护理 · 步骤","Eye care · Routine","泪痕护理第二张，以序号标出湿巾和滴眼液的使用顺序","Eye care 2, a numbered routine with wipes and eye drops"],"eyes3":["眼部护理 · 套组","Eye care · Kit","泪痕护理第三张，透明圆台上的护理套组与三项特点","Eye care 3, the kit on a clear plinth with three product details"]},"stories":["panel0","panel1","panel2","panel3","panel4","panel5","panel6","panel7","panel8"],"shelf":["card0","card1","card2","retail"],"sizes":{"catDay":[1600,1600],"wipes":[1800,1199],"panel0":[1536,1536],"panel1":[1536,1536],"panel2":[1536,1536],"panel3":[1536,1536],"panel4":[1536,1536],"panel5":[1536,1536],"panel6":[1536,1536],"panel7":[1536,1536],"panel8":[1536,1536],"xmas":[3520,4744],"retail":[1198,1142],"card0":[2600,549],"card1":[2600,595],"card2":[2600,588],"snacksCover":[1086,1448],"snacksSteps":[1086,1448],"boxCover":[1086,1448],"boxSteps":[1086,1448],"toysCover":[1086,1448],"toysSteps":[1086,1448],"bowlsCover":[1440,1920],"bowlsSteps":[1440,1920],"eid":[1440,1800],"qingming":[1440,1920],"children":[1122,1402],"moon":[1200,1600],"christmas":[1024,1536],"lantern":[1148,1536],"easter":[1440,1920],"eyes1":[1440,1800],"eyes2":[1440,1800],"eyes3":[1440,1800]}};
+
+// Category drawings share a 100-unit roundel. Text stays selectable and bilingual.
+const glyphs={
+ eye:'<path fill="currentColor" stroke="none" fill-rule="evenodd" d="M15 52Q50 15 85 52Q50 87 15 52M50 37a15 15 0 1 0 0 30a15 15 0 1 0 0-30"/><circle cx="50" cy="52" r="5.3"/><path d="M50 18v5M34 21l2.8 5M66 21l-2.8 5M50 81v5M34 82l2.8-5M66 82l-2.8-5"/>',
+ ear:'<path d="M35 93C30 84 34 62 42 40C50 16 58 14 67 32L76 51Q86 49 96 55"/><path fill="currentColor" stroke="none" d="M46 88C32 76 47 33 54 33Q62 33 66 56L64 59L59 57Q56 56 56 61C43 50 49 76 46 88"/>',
+ mouth:'<path d="M19 46C17 69 37 74 50 60C63 74 83 69 81 46M50 60V49"/><path fill="currentColor" d="M42 42Q50 39 58 42Q60 46 50 51Q40 46 42 42Z"/><g stroke-width="4"><path d="M27 50h.1m5 6h.1m4-7h.1M73 50h.1m-5 6h-.1m-4-7h-.1"/></g>',
+ skin:'<g stroke-width="1.8"><circle cx="20" cy="33" r="7"/><circle cx="42" cy="49" r="3.6"/><circle cx="62" cy="53" r="2.6"/><circle cx="80" cy="58" r="5"/></g><path fill="currentColor" stroke="none" d="M41 25Q29 45 33 71C33 88 16 86 21 70Q24 42 41 25M58 19C51 36 48 47 55 70C60 87 37 91 41 70Q42 36 58 19M81 25Q66 44 74 70C80 86 59 90 62 69Q63 43 81 25"/><path d="M13 73h4m20 0h1m19 0h2m20 0h10"/>',
+ hygiene:'<g stroke-width="2.1"><path d="M39 34Q50 15 61 34M39 27L33 18M61 27L67 18M32 45l-8-5-5-13M65 45l11-5 5-13M29 55l-7 8v14M71 55l7 8v14"/><ellipse fill="currentColor" cx="50" cy="54" rx="16" ry="22"/></g><path d="M18 18L82 82" stroke="var(--icon-bg)" stroke-width="9"/><path d="M18 18L82 82" stroke-width="4"/>',
+ outdoor:'<path d="M50 17C45 23 33 28 24 28C23 50 26 69 50 82C74 69 77 50 76 28C67 28 55 23 50 17Z"/><path d="M38 60Q32 40 64 34Q62 63 44 59M37 65L54 46"/>',
+ food:'<path d="M18 48h64Q77 73 62 73H38Q23 73 18 48ZM26 48c-2-8 2-15 12-14 3-13 18-13 23 0q14-1 13 14"/><path d="M43 60l7 6 7-6"/>'
+}
+function careMark(id){
+ return '<svg aria-hidden="true" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.2"><circle cx="50" cy="50" r="46"/>'+glyphs[id]+'</svg>'
+}
+const cares=['eye','ear','mouth','skin','hygiene','outdoor']
+const careBtns=cares.map((id,i)=>{
+ const b=document.createElement('button')
+ b.innerHTML=careMark(id)+'<span></span>'
+ b.onclick=()=>sceneTo(i);$('#careIcons').append(b)
+ return b
+})
+function updateIcons(){
+ careBtns.forEach((b,i)=>{
+ pressed(b,[0,1,2,3,4,5,0,5][sc]===i)
+ b.lastElementChild.textContent=copy(...scenes[i].slice(1))
+ })
+}
+const excerpts=[
+ [104,'眼部护理 · 配方视觉','Eye care · Formula','植物、玻璃器皿与产品，组成一张完整的配方画面。','Botanicals, glassware and product come together in a single composition.'],
+ [105,'口腔护理 · 使用方法','Oral care · How to use','围绕产品形态，建立清楚的四步阅读顺序。','Four steps follow the shape of the product.'],
+ [103,'耳部护理 · 成分信息','Ear care · Ingredients','用成分图像与引线，组织产品信息的细节。','Ingredient images and callouts organise the product details.'],
+ [106,'皮肤护理 · 日常场景','Skin care · Daily routine','把护理带回宠物与人的日常陪伴。','Care returns to everyday moments between pets and their people.'],
+ ['formula','猫粮 · 配方信息','Cat food · Formula','以原料图像、引线与分区，组织鸡肉配方的阅读层级。','Ingredient imagery and callouts explain the chicken recipe.']
+]
+function syncProducts(){
+ const row=$('#seriesList')
+ const list=channel==='tmall'?['eye','mouth','ear','skin','food','food']:['eye','outdoor','mouth','mouth','ear','skin','skin','eye']
+ if(row.dataset.set!==channel){
+ row.dataset.set=channel
+ row.replaceChildren(...list.map((id,i)=>{
+ const b=document.createElement('button')
+ b.innerHTML=careMark(id)+'<span></span>'
+ b.onclick=()=>{pick.value=i;pick.onchange()}
+ return b
+ }))
+ }
+ Array.from(row.children).forEach((b,i)=>{b.title=b.lastElementChild.textContent=copy(...markets[channel][i]);b.setAttribute('aria-label',b.title)
+ b.dataset.short=copy(['眼部','口腔','耳部','皮肤','直通车','场景图'][i],['Eye','Oral','Ear','Skin','Ads','Scene'][i]);pressed(b,i===sku)})
+ const onlyMain=channel!=='tmall'
+ $('.market').classList.toggle('amazon',onlyMain)
+ $('#phytopaw-commerce').classList.toggle('onlyMain',onlyMain)
+ $('#detailPair').hidden=$('.excerpt').hidden=onlyMain
+ if(onlyMain)$('#sheets').replaceChildren()
+ if(channel!=='tmall')return
+ const [key,name,eng,zh,desc]=excerpts[Math.min(sku,4)]
+ $('#highlightTitle').textContent=copy(name,eng)
+ $('#highlightLabel').textContent=copy('展开完整详情页','Full detail page')
+ $('#excerptLink').onclick=()=>openViewer([key])
+ const pages=product()[3]
+ // Keep all source panels in reading order, including the five panels of the food series.
+ $('#sheets').replaceChildren(...pages.map((id,i)=>{
+ const b=document.createElement('button'),art=new Image()
+ art.alt=copy(...product())+copy(' · 详情页 ',' · Detail ')+(i+1)
+ art.loading='lazy';setArt(art,id);b.append(art)
+ b.onclick=()=>{
+ openViewer(pages,0,'long')
+ const parts=Array.from(content.children)
+ Promise.all(parts.map(im=>im.decode())).then(()=>{
+ if(viewer.open&&content.firstChild===parts[0]){
+ sizeView()
+ zone.scrollTop=parts[i].offsetTop-parts[0].offsetTop
+ }
+ }).catch(()=>{})
+ }
+ return b
+ }))
+ if(!mq.matches&&$('#sheets').getBoundingClientRect().top<innerHeight)
+ all('#sheets button').forEach((b,i)=>b.animate([{opacity:.3,transform:'translateY(14px)'},{opacity:1,transform:'none'}],{duration:460,delay:50*i,fill:'backwards',easing:'cubic-bezier(.2,.75,.2,1)'}))
+ $('#highlightNote').textContent=copy(zh,desc)
+ const im=$('#highlightArt');setArt(im,key);im.alt=copy(name,eng);edition.labels[key]=[name,eng]
+ $('#highlight').onclick=()=>openViewer([key]);$('#openLong').onclick=()=>$('#longpage').click()
+}
+// The website and both phone screens are complete source captures. Device view
+// keeps a native inner scroll, while the dual view follows page scroll.
+const phone=$('.device'),devicePref=matchMedia('(max-width:850px)')
+const webURLs=['https://www.phytopaw.pet/','https://www.phytopaw.pet/oral-care/advanced-oral-heal-gel']
+const manualView=matchMedia('(max-width:850px),(max-aspect-ratio:6/5),(max-height:590px),(prefers-reduced-motion:reduce)')
+function syncPhone(){
+ devices.classList.toggle('manual',manualView.matches)
+ devices.dataset.mode=deviceMode
+ $('#phytopaw-website').classList.toggle('both',deviceMode===2)
+ all('[data-device]').forEach(b=>pressed(b,Number(b.dataset.device)===deviceMode))
+ all('.external').forEach(a=>a.href=webURLs[web])
+ $('#webHint').textContent=deviceMode===2&&!manualView.matches?copy('下滑同步浏览，选择单台设备可单独滚动','Scroll in sync, or choose a device to browse inside it.'):copy('在设备内滚动浏览完整页面','Scroll inside the device to read the full page.')
+ for(let [j,im]of screens.entries()){im.parentElement.scrollTop=0;im.parentElement.tabIndex=0;im.loading='eager'}
+ devices.style.setProperty('--site',0)
+ for(const im of screens)im.parentNode.setAttribute('role',deviceMode===2&&!manualView.matches?'button':'region')
+ waitPaint(()=>{measureDevices();schedule()})
+}
+all('[data-device]').forEach(b=>b.onclick=()=>{
+ const top=$('#phytopaw-website').getBoundingClientRect().top
+ deviceMode=Number(b.dataset.device)
+ syncPhone()
+ if(top<0)$('#phytopaw-website').scrollIntoView({behavior:'instant'})
+ fade(devices)
+})
+manualView.addEventListener('change',syncPhone)
+screens.forEach((im,i)=>{
+ const show=()=>{if(deviceMode===2&&!manualView.matches)openViewer([55+web*2+i],0,i?'mobile':'web')}
+ im.parentElement.addEventListener('click',show)
+ im.parentElement.addEventListener('keydown',e=>{if(deviceMode===2&&!manualView.matches&&['Enter',' '].includes(e.key)){e.preventDefault();show()}})
+})
+devicePref.addEventListener('change',()=>{deviceMode=devicePref.matches?1:2;syncPhone()})
+$('#viewSite').onclick=()=>{const id=deviceMode===1?1:0;openViewer([55+web*2+id],0,id?'mobile':'web')}
+function angle(x=0,y=0){
+ phone.style.setProperty('--device-pointer-x',x+'deg');phone.style.setProperty('--device-pointer-y',y+'deg')
+}
+phone.onpointermove=e=>{
+ if(mq.matches||e.pointerType!=='mouse'||e.target.closest('.device__screen'))return angle()
+ const r=phone.getBoundingClientRect();angle((.5-(e.clientY-r.top)/r.height)*6,((e.clientX-r.left)/r.width-.5)*8)
+}
+phone.onpointerleave=()=>angle()
+let actual=false
+function actualLabel(){
+ $('#actual').textContent=actual?copy('适应窗口','Fit'):copy('原尺寸','Actual size')
+ pressed($('#actual'),actual)
+ zone.style.touchAction=actual||zoom>1?'auto':'pan-y pinch-zoom'
+}
+$('#actual').onclick=()=>{actual=!actual;zoom=1;actualLabel();sizeView();zone.scrollTop=zone.scrollLeft=0}
+swipe(zone,dir=>{if(!actual&&zoom<=1)advance(dir)})
+
+function artButton(id,fn){
+ const b=document.createElement('button'),im=new Image()
+ b.className='picture';im.alt=copy(...edition.labels[id].slice(-2));im.loading='lazy'
+ if(edition.sizes[id]) [im.width,im.height]=edition.sizes[id]
+ setArt(im,id);b.append(im);b.onclick=fn;return b
+}
+const book=edition.stories,retail=edition.shelf,collection=['giftTop','dental','ear','outdoor','range']
+$('#panels').replaceChildren(...book.map((id,i)=>artButton(id,()=>openViewer(book,i))))
+$('#readStory').onclick=()=>openViewer(book)
+$('#priceCards').replaceChildren(...retail.slice(0,3).map((id,i)=>artButton(id,()=>openViewer(retail,i))))
+all('[data-gallery]').forEach(btn=>btn.onclick=()=>{
+ const id=btn.dataset.gallery
+ const group=retail.includes(id)?retail:collection.includes(id)?collection:[id]
+ openViewer(group,group.indexOf(id))
+})
+const feeds=edition.groups,stage=$('#postStage'),social=$('#phytopaw-social')
+let groupIndex=0,postIndex=0
+const tabButtons=feeds.map((feed,i)=>{
+ const b=document.createElement('button')
+ b.onclick=()=>{groupIndex=i;postIndex=0;socialRender(true)}
+ $('#socialTabs').append(b);return b
+})
+function showPost(dir){
+ const count=feeds[groupIndex].ids.length,step=groupIndex===0?2:1
+ postIndex=(postIndex+dir*step+count)%count;socialRender(true,dir)
+}
+function socialRender(animate=false,dir=1){
+ const feed=feeds[groupIndex],ids=feed.ids,paired=groupIndex===0
+ const visible=ids.slice(postIndex,postIndex+(paired?2:1))
+ tabButtons.forEach((b,i)=>{
+ b.textContent=copy(...feeds[i].title)+'  '+pair(feeds[i].ids.length)
+ pressed(b,i===groupIndex)
+ })
+ $('#postIndex').textContent=pair(postIndex+1)+(paired?' – '+pair(postIndex+2):'')+' / '+pair(ids.length)
+ $('#postTitle').textContent=copy(...edition.labels[ids[postIndex]])+' ↗'
+ $('#postTitle').onclick=()=>openViewer(ids,postIndex)
+ $('#postNote').textContent=copy(...feed.notes[paired?postIndex/2:0])
+ stage.classList.toggle('paired',paired)
+ stage.replaceChildren(...visible.map((id,i)=>artButton(id,()=>openViewer(ids,postIndex+i))))
+ const strip=$('#postStrip')
+ if(strip.dataset.group!==String(groupIndex)){
+ strip.dataset.group=groupIndex
+ strip.replaceChildren(...ids.map((id,i)=>artButton(id,()=>{
+ postIndex=paired?i-i%2:i;socialRender(true)
+ if(stage.getBoundingClientRect().top<$('#rail').clientHeight)stage.scrollIntoView({block:'center'})
+ })))
+ }
+ Array.from(strip.children).forEach((b,i)=>{pressed(b,visible.includes(ids[i]));b.firstChild.alt=copy(...edition.labels[ids[i]])})
+ if(animate){motion(stage,[{opacity:.24,transform:'translateX('+dir*4+'%)'},{opacity:1,transform:'none'}],530);fade($('#postNote'))}
+}
+$('#postBack').onclick=()=>showPost(-1);$('#postNext').onclick=()=>showPost(1)
+swipe(stage,showPost)
+document.addEventListener('keydown',e=>{
+ if(viewer.open||e.repeat||!['ArrowLeft','ArrowRight'].includes(e.key)||e.target.tagName==='SELECT')return
+ const rect=social.getBoundingClientRect()
+ if((rect.top<innerHeight*.46&&rect.bottom>innerHeight*.55)||social.contains(e.target)){
+ e.preventDefault();showPost(e.key==='ArrowRight'?1:-1)
+ }
+})
+function moreLanguage(){
+ all('#panels img,#priceCards img').forEach(im=>im.alt=copy(...edition.labels[im.dataset.art]))
+}
+function connectAnchor(){
+ let id=location.hash.slice(1)
+ const alias=['phytopaw-social','phytopaw-holidays','phytopaw-everyday'].indexOf(id)
+ if(alias>0){groupIndex=alias;postIndex=0;socialRender();social.scrollIntoView({behavior:'instant'})}
+ if(id==='event')$('#phytopaw-booth').scrollIntoView({behavior:'instant'})
+}
+addEventListener('hashchange',connectAnchor)
+waitPaint(connectAnchor)
+
+// Scroll-linked composition. Native scrolling stays in control, including on touch.
+// The two masks pull the forest frame into the margins of the paper, then repeat
+// at the change of materials (carton, holiday poster, digital screen and store).
+const storyBook=$('#panels')
+const stillOpt=mq
+const sheetsInView=new Set()
+const plates=all('#brief,.storytelling,.pack,.scenes,#gift,.winter,#phytopaw-commerce,#phytopaw-website,#phytopaw-social,.retail,#phytopaw-booth,.reflect,.endcap')
+const trackPlates=new IntersectionObserver(entries=>{
+ for(const e of entries) {
+  e.target.classList.toggle('on-paper',e.isIntersecting)
+  if(e.isIntersecting)sheetsInView.add(e.target)
+  else sheetsInView.delete(e.target)
+ }
+ schedule()
+},{rootMargin:'45% 0px'})
+plates.forEach(section=>trackPlates.observe(section))
+for(const el of all('.pack,.winter,#phytopaw-website,.retail')){
+ const mat=document.createElement('div');mat.className='mat';mat.setAttribute('aria-hidden','true')
+ el.appendChild(mat)
+}
+// A loose spray of leaves, like the branch in the illustration on the gift lid.
+// Two out-of-focus planes move independently of the type and pictures.
+const spray=`<svg viewBox="0 0 560 580" fill="currentColor" aria-hidden="true" focusable="false">
+<path fill="none" stroke="currentColor" stroke-width="7" d="M598 -48C480 143 358 202 147 251M494 81Q367 67 234 118M413 152Q369 284 212 402M334 307C397 318 472 392 488 458M386 174Q267 171 157 139"/>
+<path d="M238 117Q169 165 61 117Q142 66 238 117M149 250C95 223 37 233 -2 281Q74 305 149 250M202 238Q135 242 74 171Q196 159 202 238M255 221Q228 285 103 355Q128 251 255 221M369 178Q329 250 215 264Q250 198 369 178M158 140Q88 133 54 67Q147 78 158 140M412 148Q309 164 276 114Q384 114 412 148M320 94Q238 86 170 -4Q312 -3 320 94M453 85Q394 69 372 -46Q458 -1 453 85M374 254Q348 348 405 414Q433 303 374 254M214 399C157 409 86 477 91 539Q180 507 214 399M270 352Q229 441 263 539Q320 451 270 352M330 303Q234 294 152 362Q266 376 330 303M465 356Q459 234 536 158Q581 301 465 356M405 167Q529 152 610 84Q499 48 405 167M425 364Q500 331 591 375Q504 416 425 364M444 406Q502 455 471 573Q401 531 444 406M491 457Q518 531 600 564Q577 476 491 457M499 81Q563 192 534 277Q477 233 499 81"/>
+</svg>`
+for(const el of all('#brief,.storytelling,.pack,#gift,.winter,.web-stage,#phytopaw-social,.retail,.reflect')){
+ const i=document.createElement('div');i.className='bough';i.setAttribute('aria-hidden','true')
+ i.innerHTML=spray+spray;el.prepend(i)
+}
+const disappearing=new Set()
+let late=false
+const enterParts=new IntersectionObserver(events=>{
+ const ordered=events.filter(e=>e.isIntersecting).sort((a,b)=>a.boundingClientRect.top-b.boundingClientRect.top)
+ ordered.forEach((e,i)=>{
+ const el=e.target
+ if(late&&anchorGoal&&!anchorGoal.contains(el))return
+ enterParts.unobserve(el)
+ if(mq.matches||el.contains(document.activeElement))return
+ const isPhoto=el.matches('.picture,#panorama,#postStage,.devices,.shop>div,.market,#careIcons,.brand-colors')
+ const start=isPhoto?32:23
+ const a=el.animate([{translate:'0 '+start+'px',opacity:isPhoto?.3:.18},{translate:'0 0',opacity:1}],{
+  fill:'backwards',delay:Math.min(i,3)*72,duration:isPhoto?960:770,easing:'cubic-bezier(.19,.8,.19,1)'})
+ disappearing.add(a);a.onfinish=a.oncancel=()=>disappearing.delete(a)
+ })
+},{rootMargin:'0px 0px -3% 0px',threshold:0})
+all('.intent h2,.intent>div,.facts>div,.storytelling h2,.storytelling p,.storytelling .inline,.pack h2,.packtext>p,.details,.brand-colors,#careIcons,.scene-top,#panorama,.giftcopy h2,.giftcopy p,.cover-detail,.winter h2,.winter p,.winter .inline,.commerce-head,#seriesList,.market,.web-copy h2,.web-copy p,.web-tabs,.devices,.socialHead,.postCopy,#postStage,.show-copy h2,.show-copy p,.shop>div,.booth>.picture,.moments>.picture,.production,.reflect p,.nextcase>div').forEach(el=>enterParts.observe(el))
+const finishEntry=()=>{for(let a of disappearing)a.cancel();disappearing.clear()}
+stillOpt.addEventListener('change',finishEntry)
+document.addEventListener('focusin',e=>{for(let a of disappearing)if(a.effect?.target?.contains(e.target))a.finish()})
+// Anchor travel can span eight chapters. Don't start animations on the ones
+// that simply fly past. The arriving chapter still gets its own reveal.
+let anchorGoal=null,anchorTimer
+all('#rail a,.cta,.story-go').forEach(a=>a.addEventListener('click',()=>{
+ const target=$(a.hash)
+ if(!target)return
+ finishEntry();anchorGoal=target;late=true
+ clearTimeout(anchorTimer);anchorTimer=setTimeout(()=>{late=false;anchorGoal=null},1650)
+}))
+const panels=Array.from(storyBook.children),folio=$('.folio-photo')
+const closeShutter=document.createElement('div')
+closeShutter.className='shutter';closeShutter.setAttribute('aria-hidden','true');folio.append(closeShutter)
+function paperScroll(y,H,h,cap){
+ const quiet=mq.matches
+ const show=y/h>.14
+ if(opening.classList.contains('reading-story')!==show)opening.classList.toggle('reading-story',show)
+ if(y<h*2.6||quiet)opening.style.setProperty('--retreat',quiet?1:1-.133*ease((y/h-1.03)/.66))
+ if(anchorGoal&&Math.abs(anchorGoal.getBoundingClientRect().top-cap)<H*.6){late=false;anchorGoal=null}
+ const rows=[...sheetsInView].map(el=>[el,el.getBoundingClientRect()])
+ const phoneSize=innerWidth<=760
+ for(const [el,r]of rows){
+ const handoff=quiet?1:ease((H-r.top)/(H*.69))
+ const leave=quiet?1:ease((r.bottom-cap)/(H*.61))
+ const travel=quiet?0:Math.min(1,Math.max(-1,2*((H-r.top)/(H+r.height)-.5)))
+ el.style.setProperty('--wind',travel.toFixed(4))
+ el.style.setProperty('--frame',(1-Math.min(handoff,leave)).toFixed(4))
+ if(el.classList.contains('storytelling')){
+ const d=quiet?1:ease((H-r.top)/Math.min(H*.85,r.height*.65))
+ panels.forEach((p,n)=>{
+ const x=n%3-1,z=Math.floor(n/3)-1
+ const phase=(1-d)*(.82+.16*x)
+ p.style.transform=quiet?'none':'translate3d('+((x*13+z*2)*phase)+'%,'+((x*x*9+x*5+z*3)*phase+travel*(x===0?(phoneSize?-5:-10):6))+'%,0) rotate('+((x*.9+z*.3)*phase)+'deg)'
+ p.style.opacity=quiet?1:Math.min(1,.26+1.1*d)
+ })
+ }
+ if(el.classList.contains('pack')){
+ const box=folio.getBoundingClientRect()
+ const progress=quiet?1:ease((H-box.top)/Math.min(H*.74,box.height*.82))
+ closeShutter.style.transform='translate3d('+progress*101+'%,0,0)'
+ folio.style.setProperty('--magnification',1+.12*(1-progress))
+ }
+ }
+}
+
+syncCase=()=>{$('#caseLang').textContent=en?'中':'EN';populate();sceneTo(sc);socialRender();syncPhone();moreLanguage();waitPaint(measureDevices)}
+syncCase()
+
+// An optical edge refracts the outside of the drop. The photograph at its centre stays still.
+function makeDrop(){
+ const canvas=$('#drop'),photo=$('.globe img')
+ const gl=canvas.getContext('webgl',{alpha:true,premultipliedAlpha:false,antialias:false})
+ if(!gl)return
+ const p=gl.createProgram()
+ function addShader(type,source){
+  const s=gl.createShader(type);gl.shaderSource(s,source);gl.compileShader(s)
+  if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s))
+  gl.attachShader(p,s)
+ }
+ addShader(gl.VERTEX_SHADER,vert)
+ addShader(gl.FRAGMENT_SHADER,`precision highp float;
+ varying vec2 uv;uniform sampler2D photo,woods;uniform float t;uniform vec2 gaze;
+ float beam(float d,float size){return exp(-d*d/(size*size));}
+ void main(){
+ vec2 v=uv*2.-1.;float r=length(v);if(r>=1.)discard;
+ float z=sqrt(1.-r*r);
+ vec3 N=vec3(v,z);
+ float a=atan(v.y,v.x);
+ float facet=smoothstep(.76,1.,r);
+ float shift=sin(a*4.+t*.85)*.004+cos(a*7.-t*.7)*.003;
+ vec2 q=v*(1.+(.13+shift)*facet);
+ vec3 img=texture2D(photo,vec2(.526,.478)+q*vec2(.339,.508)).rgb;
+ vec3 reflected=reflect(vec3(0.,0.,-1.),N);
+ vec2 env=reflected.xy*vec2(.35,.4)+vec2(.5,.5)+gaze*.035;
+ vec3 trees=texture2D(woods,env+vec2(.034,.01)*sin(t*.42)).rgb;
+ vec3 col=img*vec3(.95,1.,.966);
+ float light=pow(max(0.,dot(N,normalize(vec3(.58+.13*sin(t*.63),-.78,.27)+vec3(gaze*.26,0.)))),105.);
+ float glint=pow(max(0.,cos(a+1.15+.3*sin(t*.52))),14.)+pow(max(0.,cos(a-2.35+.16*cos(t*.48))),8.);
+ float rim=beam(r-.974+shift,.008)*.48+beam(r-.947,.034)*.24+beam(r-.993,.004)*.38;
+ col=mix(col,trees,smoothstep(.827,.992,r)*.78+.05);
+ col+=vec3(.77,1.,.91)*rim*(.42+glint)+vec3(1.,1.,.88)*light*.78;
+ col+=vec3(.16,.23,.19)*glint*beam(r-.92,.095);
+ gl_FragColor=vec4(col,1.-smoothstep(.996,1.,r));
+ }`)
+ gl.bindAttribLocation(p,0,'a');gl.linkProgram(p)
+ if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(p))
+ gl.useProgram(p)
+ let quad=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,quad);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW)
+ gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0)
+ ;[photo,base].forEach((im,i)=>{
+  gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,im)
+  for(let dir of [gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T])gl.texParameteri(gl.TEXTURE_2D,dir,gl.CLAMP_TO_EDGE)
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.uniform1i(gl.getUniformLocation(p,i?'woods':'photo'),i)
+ })
+ const time=gl.getUniformLocation(p,'t'),gaze=gl.getUniformLocation(p,'gaze')
+ let last=0,painted=false,x=0,y=0
+ function frame(now){
+ if(!document.hidden&&showDrop&&(!painted||!mq.matches)&&now-last>20){
+ last=now;painted=true;x+=(mx-x)*.085;y+=(my-y)*.085
+ gl.uniform2f(gaze,mq.matches?0:x,mq.matches?0:y);gl.uniform1f(time,mq.matches?0:now*.001);gl.drawArrays(gl.TRIANGLE_STRIP,0,4)
+ }
+ requestAnimationFrame(frame)
+ }
+ function setSize(){canvas.width=canvas.height=Math.min(1240,Math.round(canvas.clientWidth*devicePixelRatio*1.2));gl.viewport(0,0,canvas.width,canvas.height);painted=false}
+ setSize();addEventListener('resize',setSize);requestAnimationFrame(frame)
+}
+const opening=$('#opening'),bridge=$('#bridge'),navigation=all('.chapters a'),chapters=all('.chapter')
+const rail=$('#rail'),caseBody=$('#case'),meter=$('.reading'),webSection=$('#phytopaw-website'),webStage=$('.web-stage')
+let showDrop=false,queued=false,showIntro=false,section=-1,bridgeT=-1
+const moves=[$('.still-life'),$('.booth')]
+function renderScroll(){
+ queued=false
+ let y=scrollY,H=innerHeight,h=hero.clientHeight,cap=rail.clientHeight,rest=caseBody.getBoundingClientRect()
+ let v=clamp(y/h)
+ paperScroll(y,H,h,cap)
+ if(v!==bridgeT){
+ bridgeT=v
+ const phase=ease(v/.53),fade=1-ease(v/.39),reveal=ease((v-.145)/.555)
+ opening.style.setProperty('--softness',(!mq.matches&&v>0&&v<.54)?(17*ease(v/.48))+'px':'0px')
+ opening.style.setProperty('--phase',phase)
+ opening.style.setProperty('--fade',fade)
+ opening.style.setProperty('--emerge',reveal)
+ opening.style.setProperty('--slide',mq.matches?'0px':80*(1-reveal)+'px')
+ }
+ inView=v<.54
+ showDrop=v>=.135&&rest.top>0
+ showIntro=v>.39
+ bridge.inert=!showIntro;bridge.style.pointerEvents=showIntro?'auto':'none'
+ $('.copy').inert=showIntro;$('footer').inert=showIntro
+ const list=chapters.map(s=>s.getBoundingClientRect().top)
+ let current=list.reduce((n,t,i)=>t<cap+H*.34?i:n,0)
+ if(current!==section){
+ section=current;navigation.forEach((e,i)=>{if(i===section)e.setAttribute('aria-current','location');else e.removeAttribute('aria-current')})
+ }
+ meter.style.transform='scaleX('+clamp(-rest.top/Math.max(1,rest.height-H))+')'
+ let site=webSection.getBoundingClientRect()
+ let q=manualView.matches?0:ease(((cap-site.top)/Math.max(1,site.height-webStage.offsetHeight)-.055)/.89)
+ devices.style.setProperty('--site',deviceMode===2?q:0)
+ if(!mq.matches)for(let el of moves){
+ let r=el.getBoundingClientRect()
+ if(r.top<H&&r.bottom>0)el.style.setProperty('--travel',((H-r.top)/(H+r.height)-.5)*5.8+'%')
+ }
+}
+function schedule(){if(!queued){queued=true;requestAnimationFrame(renderScroll)}}
+addEventListener('scroll',schedule,{passive:true})
+addEventListener('resize',()=>{measureDevices();schedule();sizeView()})
+mq.addEventListener('change',schedule)
+renderScroll();measureDevices()
+Promise.all([base.decode(),$('.globe img').decode()]).then(makeDrop).catch(e=>console.warn('Photographic fallback',e.message))
+})()
+
+
+</script></body></html>
