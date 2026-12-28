@@ -220,12 +220,13 @@ export function mountCarton(canvas, variant, base = './novohope/', onMissing = (
   function box(parent, w, h, d, mat, x, y, z) { return add(parent, new T.BoxGeometry(w, h, d), mat, x, y, z); }
   box(body, W, H, thickness, [edge, edge, stock, edge, panels.front, stock], 0, 0, (D - thickness) / 2);
   box(body, W, H, thickness, [edge, edge, stock, edge, stock, panels.back], 0, 0, -(D - thickness) / 2);
-  box(body, W, thickness, D, [edge, edge, stock, panels.base, edge, edge], 0, -(H - thickness) / 2, 0);
+  // Inset base panel strictly inside the 4 walls so no faces are coplanar with front/back/side walls (zero bottom Z-fighting hairline!)
+  box(body, W - thickness * 2 - 0.003, thickness, D - thickness * 2 - 0.003, [edge, edge, stock, panels.base, edge, edge], 0, -(H - thickness) / 2 + 0.001, 0);
 
   const sides = [];
   const flapInk = new T.MeshPhysicalMaterial({ roughness: 0.89, sheen: 0.6, sheenColor: 0xffeeff, envMapIntensity: 0.33 });
   for (const side of [-1, 1]) {
-    box(body, thickness, H, D - thickness * 2, [side > 0 ? panels.right : stock, side < 0 ? panels.left : stock, stock, edge, edge, edge], side * (W - thickness) / 2, 0, 0);
+    box(body, thickness, H, D - thickness * 2 - 0.002, [side > 0 ? panels.right : stock, side < 0 ? panels.left : stock, stock, edge, edge, edge], side * (W - thickness) / 2, 0, 0);
     const pivot = new T.Group();
     body.add(pivot);
     pivot.position.set(side * (W - thickness) / 2, H / 2 - 0.022, 0);
@@ -445,7 +446,7 @@ export function mountCarton(canvas, variant, base = './novohope/', onMissing = (
     blend.value = progress * progress * (3 - 2 * progress);
     rear.color.lerpColors(oldTone, newTone, blend.value);
     flapInk.color.copy(rear.color);
-    edge.color.copy(rear.color).lerp(lightEdge, 0.35);
+    edge.color.copy(rear.color).lerp(lightEdge, 0.14);
     const swing = sin(progress * Math.PI);
     if (progress === 1) changingAt = null;
     const intro = still ? 0 : Math.pow(Math.max(0, 1 - (now - start) / 950), 3);

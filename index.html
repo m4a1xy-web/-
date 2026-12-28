@@ -8296,7 +8296,7 @@ function NHCarton({variant,en,controller,onHoldChange}){
   const variantRef=b.useRef(variant);variantRef.current=variant;
   b.useEffect(()=>{
     let cancelled=false;
-    import("./novohope/src/carton-engine.js?v=float2").then(mod=>{
+    import("./novohope/src/carton-engine.js?v=float3").then(mod=>{
       if(cancelled||!canvas.current)return;
       try{
         const ctrl=mod.mountCarton(canvas.current,variantRef.current,NH_BASE,()=>setFailed(true));
@@ -8454,8 +8454,8 @@ function NHCase({language}){
   const [holding,setHolding]=b.useState(false);
   const running=visible&&active&&playing;
   const resetTimer=()=>{elapsedRef.current=0;if(ringRef.current)ringRef.current.style.strokeDashoffset="1"};
-  const pick=item=>{resetTimer();setChoice(item)};
-  const onHoldChange=down=>{setHolding(down);if(!down)resetTimer()};
+  const pick=item=>{if(item.id!==choice.id){resetTimer();setChoice(item)}};
+  const onHoldChange=down=>setHolding(down);
 
   b.useEffect(()=>{
     const h=heroRef.current;if(!h)return;
@@ -8469,10 +8469,15 @@ function NHCase({language}){
     return ()=>{obs.disconnect();document.removeEventListener("visibilitychange",onVis);mq.removeEventListener("change",onPref)};
   },[]);
   b.useEffect(()=>{
-    if(!running){
-      if(!playing&&ringRef.current)ringRef.current.style.strokeDashoffset="1";
-      return;
-    }
+    if(!holding)return;
+    const rel=()=>setHolding(false);
+    window.addEventListener("pointerup",rel,{passive:true});
+    window.addEventListener("pointercancel",rel,{passive:true});
+    window.addEventListener("blur",rel);
+    return ()=>{window.removeEventListener("pointerup",rel);window.removeEventListener("pointercancel",rel);window.removeEventListener("blur",rel)};
+  },[holding]);
+  b.useEffect(()=>{
+    if(!running)return;
     let raf=0,last=performance.now();
     const tick=now=>{
       const dt=Math.min(100,Math.max(0,now-last));
@@ -8491,7 +8496,7 @@ function NHCase({language}){
     };
     raf=requestAnimationFrame(tick);
     return ()=>cancelAnimationFrame(raf);
-  },[running,playing,holding]);
+  },[running,holding]);
 
   const cycleLabel=playing?t("暂停自动切换","Pause automatic switching"):t("自动切换款式","Play automatically");
   return V.jsxs("div",{ref:rootRef,className:"nh-case","data-product":choice.id,style:{...nhLighting(choice.id),"--paper":choice.paper,"--period":NH_CYCLE+"ms"},children:[
@@ -8509,7 +8514,7 @@ function NHCase({language}){
         V.jsx("h2",{children:t("七款口含膜，七种颜色。","Seven films, seven colors.")}),
         V.jsxs("button",{type:"button",className:"nh-underline",onClick:()=>document.getElementById("nh-read")?.scrollIntoView({behavior:nhReduced()?"instant":"smooth"}),children:[V.jsx(NHNamed,{text:t("查看案例","View case")}),V.jsx(NHArrowUpRight,{weight:"bold"})]})
       ]}),
-      V.jsxs("button",{type:"button",className:"nh-reset",onClick:()=>{resetTimer();controller.current?.toggle()},title:t("开合包装","Open or close"),children:[
+      V.jsxs("button",{type:"button",className:"nh-reset",onClick:()=>{controller.current?.toggle()},title:t("开合包装","Open or close"),children:[
         V.jsx(NHArrowCCW,{}),
         V.jsx("span",{children:t("拖动旋转 · 轻点开合","Drag to spin · Tap to open")}),
         V.jsx(NHArrowCCW,{style:{transform:"scaleX(-1)"}})
@@ -8517,9 +8522,9 @@ function NHCase({language}){
       V.jsxs("div",{className:"nh-palette",children:[
         V.jsxs("div",{className:"nh-product-caption",children:[
           V.jsxs("strong",{children:[V.jsx("span",{children:choice.label})," ",V.jsx("b",{children:"/"})," ",V.jsx("span",{children:en?choice.en:choice.cn})]},choice.id),
-          V.jsx("button",{type:"button",className:"nh-cycle",title:cycleLabel,"aria-label":cycleLabel,onClick:()=>{if(!playing){resetTimer();if(window.scrollY>0)window.scrollTo({top:0,behavior:nhReduced()?"instant":"smooth"})}setPlaying(!playing)},children:V.jsxs("svg",{viewBox:"0 0 38 38",fill:"none","aria-hidden":"true",children:[
+          V.jsx("button",{type:"button",className:"nh-cycle",title:cycleLabel,"aria-label":cycleLabel,onClick:()=>{if(!playing&&window.scrollY>0)window.scrollTo({top:0,behavior:nhReduced()?"instant":"smooth"});setPlaying(!playing)},children:V.jsxs("svg",{viewBox:"0 0 38 38",fill:"none","aria-hidden":"true",children:[
             V.jsx("circle",{cx:19,cy:19,r:16,stroke:"currentColor",opacity:".4"}),
-            V.jsx("circle",{ref:ringRef,className:"nh-cycle-line",cx:19,cy:19,r:16,pathLength:"1",stroke:"currentColor",strokeWidth:"2.2",strokeLinecap:"round",transform:"rotate(-90 19 19)",style:{strokeDashoffset:running?void 0:"1",opacity:playing?"1":"0"}}),
+            V.jsx("circle",{ref:ringRef,className:"nh-cycle-line",cx:19,cy:19,r:16,pathLength:"1",stroke:"currentColor",strokeWidth:"2.2",strokeLinecap:"round",transform:"rotate(-90 19 19)",style:{opacity:playing?"1":".45"}}),
             V.jsx("path",{fill:"currentColor",d:playing?"M14 13h3.2v12H14zM21 13h3.2v12H21z":"M15 12l11 7-11 7z"})
           ]})})
         ]}),

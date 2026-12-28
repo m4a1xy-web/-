@@ -182,10 +182,20 @@ function useCollection(mode) {
   }, []);
 
   useEffect(() => {
-    if (!running) {
-      if (!playing && ringRef.current) ringRef.current.style.strokeDashoffset = '1';
-      return;
-    }
+    if (!holding) return;
+    const release = () => setHolding(false);
+    window.addEventListener('pointerup', release, { passive: true });
+    window.addEventListener('pointercancel', release, { passive: true });
+    window.addEventListener('blur', release);
+    return () => {
+      window.removeEventListener('pointerup', release);
+      window.removeEventListener('pointercancel', release);
+      window.removeEventListener('blur', release);
+    };
+  }, [holding]);
+
+  useEffect(() => {
+    if (!running) return;
     let raf = 0, last = performance.now();
     const tick = now => {
       const dt = Math.min(100, Math.max(0, now - last));
@@ -204,24 +214,18 @@ function useCollection(mode) {
     };
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
-  }, [running, playing, holding]);
+  }, [running, holding]);
 
   const pick = item => {
-    elapsedRef.current = 0;
-    if (ringRef.current) ringRef.current.style.strokeDashoffset = '1';
-    setChoice(item);
-  };
-  const onHoldChange = down => {
-    setHolding(down);
-    if (!down) {
+    if (item.id !== choice.id) {
       elapsedRef.current = 0;
       if (ringRef.current) ringRef.current.style.strokeDashoffset = '1';
+      setChoice(item);
     }
   };
-  const togglePlay = next => {
-    if (next) elapsedRef.current = 0;
-    play(next);
-  };
+  // Pause countdown while dragging and resume seamlessly from exact breakpoint on release
+  const onHoldChange = down => setHolding(down);
+  const togglePlay = next => play(next);
   return { hero, ringRef, choice, running, playing, play: togglePlay, pick, onHoldChange };
 }
 
@@ -245,7 +249,7 @@ function CycleButton({ playing, running, play, ringRef, t }) {
         'stroke-width': '2.2',
         'stroke-linecap': 'round',
         transform: 'rotate(-90 19 19)',
-        style: { strokeDashoffset: running ? undefined : '1', opacity: playing ? '1' : '0' }
+        style: { opacity: playing ? '1' : '.45' }
       }),
       h('path', { fill: 'currentColor', d: playing ? 'M14 13h3.2v12H14zM21 13h3.2v12H21z' : 'M15 12l11 7-11 7z' })
     ])
@@ -277,7 +281,7 @@ function Novo(props) {
       ]),
       h('button', {
         className: 'reset',
-        onClick: () => { onHoldChange(false); controller.current?.toggle(); },
+        onClick: () => { controller.current?.toggle(); },
         title: t('开合包装', 'Open or close')
       }, [
         h(ArrowCounterClockwise),
