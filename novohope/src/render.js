@@ -25,7 +25,7 @@ export function stage(canvas, perspective = false) {
   scene.add(key, rim, new T.HemisphereLight(0xfffaff, 0xe6dcda, 0.43));
   const resources = new Set();
   const keep = x => { resources.add(x); return x; };
-  let disposed = false, request = 0, last = 0, awakeUntil = 0;
+  let disposed = false, request = 0, last = 0, awakeUntil = 0, onScreen = true;
   const loader = new T.TextureLoader();
   const textures = new Map(), loaded = new Map();
   function texture(src) {
@@ -42,16 +42,16 @@ export function stage(canvas, perspective = false) {
   let update = () => {}, resize = () => {};
   const render = now => {
     request = 0;
-    const dt = Math.min(0.09, (now - last) * 0.001);
+    const dt = last ? Math.min(0.05, Math.max(0.001, (now - last) * 0.001)) : 0.016;
     last = now;
     update(dt, now, reduce.matches);
     renderer.render(scene, camera);
-    if (!reduce.matches && now < awakeUntil && !document.hidden && !request) request = requestAnimationFrame(render);
+    if (!reduce.matches && (onScreen || now < awakeUntil) && !document.hidden && !request) request = requestAnimationFrame(render);
   };
   function wake(ms = 1700) {
     if (disposed) return;
     awakeUntil = Math.max(awakeUntil, performance.now() + ms);
-    if (!request) request = requestAnimationFrame(render);
+    if (!request) { last = 0; request = requestAnimationFrame(render); }
   }
   function size() {
     const w = canvas.clientWidth, h = canvas.clientHeight;
@@ -68,17 +68,23 @@ export function stage(canvas, perspective = false) {
   function resume() { if (!document.hidden) wake(); }
   document.addEventListener('visibilitychange', resume);
   const observer = new ResizeObserver(size);
+  const visObs = new IntersectionObserver(([entry]) => {
+    onScreen = Boolean(entry?.isIntersecting);
+    if (onScreen && !document.hidden) wake(600);
+  }, { threshold: 0.02 });
   function start(fn, onResize) {
     update = fn;
     resize = onResize;
     size();
     observer.observe(canvas);
+    visObs.observe(canvas);
     wake();
   }
   function destroy() {
     document.removeEventListener('visibilitychange', resume);
     disposed = true;
     observer.disconnect();
+    visObs.disconnect();
     cancelAnimationFrame(request);
     scene.traverse(o => {
       if (o.geometry) keep(o.geometry);

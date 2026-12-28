@@ -152,14 +152,23 @@ function Atmosphere() {
 
 function useCollection(mode) {
   const hero = useRef(null);
+  const ringRef = useRef(null);
+  const elapsedRef = useRef(0);
   const [choice, setChoice] = useState(products[2]);
   const [playing, play] = useState(() => !reduced());
-  const [visible, show] = useState(false);
-  const [active, activate] = useState(!document.hidden);
+  const [visible, show] = useState(true);
+  const [active, activate] = useState(() => !document.hidden);
+  const [holding, setHolding] = useState(false);
   const running = visible && active && !mode && playing;
+
   useEffect(() => {
-    const observer = new IntersectionObserver(([entry]) => show(entry.intersectionRatio >= 0.8), { threshold: [0, 0.8] });
-    observer.observe(hero.current);
+    const el = hero.current;
+    if (!el) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => show(Boolean(entry?.isIntersecting) && entry.intersectionRatio >= 0.12),
+      { threshold: [0, 0.12, 0.25] }
+    );
+    observer.observe(el);
     const check = () => activate(!document.hidden);
     const preference = matchMedia('(prefers-reduced-motion: reduce)');
     const change = () => { if (preference.matches) play(false); };
@@ -171,17 +180,52 @@ function useCollection(mode) {
       preference.removeEventListener('change', change);
     };
   }, []);
+
   useEffect(() => {
-    if (!running) return;
-    const timer = setTimeout(() => {
-      if (!document.hidden) setChoice(products[(products.indexOf(choice) + 1) % products.length]);
-    }, cycleMs);
-    return () => clearTimeout(timer);
-  }, [running, choice]);
-  return { hero, choice, running, playing, play, pick: item => { play(false); setChoice(item); } };
+    if (!running) {
+      if (!playing && ringRef.current) ringRef.current.style.strokeDashoffset = '1';
+      return;
+    }
+    let raf = 0, last = performance.now();
+    const tick = now => {
+      const dt = Math.min(100, Math.max(0, now - last));
+      last = now;
+      if (!holding && !document.hidden) {
+        elapsedRef.current += dt;
+        if (elapsedRef.current >= cycleMs) {
+          elapsedRef.current = 0;
+          setChoice(prev => products[(products.findIndex(p => p.id === prev.id) + 1) % products.length]);
+        }
+      }
+      if (ringRef.current) {
+        ringRef.current.style.strokeDashoffset = String(Math.max(0, 1 - elapsedRef.current / cycleMs));
+      }
+      raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [running, playing, holding]);
+
+  const pick = item => {
+    elapsedRef.current = 0;
+    if (ringRef.current) ringRef.current.style.strokeDashoffset = '1';
+    setChoice(item);
+  };
+  const onHoldChange = down => {
+    setHolding(down);
+    if (!down) {
+      elapsedRef.current = 0;
+      if (ringRef.current) ringRef.current.style.strokeDashoffset = '1';
+    }
+  };
+  const togglePlay = next => {
+    if (next) elapsedRef.current = 0;
+    play(next);
+  };
+  return { hero, ringRef, choice, running, playing, play: togglePlay, pick, onHoldChange };
 }
 
-function CycleButton({ playing, running, play, choice, t }) {
+function CycleButton({ playing, running, play, ringRef, t }) {
   const action = playing ? t('暂停自动切换', 'Pause automatic switching') : t('自动切换款式', 'Play automatically');
   function toggle() {
     if (!playing && scrollY > 0) goTo('root');
@@ -190,8 +234,8 @@ function CycleButton({ playing, running, play, choice, t }) {
   return h('button', { className: 'cycle', title: action, 'aria-label': action, onClick: toggle },
     h('svg', { viewBox: '0 0 38 38', fill: 'none', 'aria-hidden': 'true' }, [
       h('circle', { cx: 19, cy: 19, r: 16, stroke: 'currentColor', opacity: '.4' }),
-      running && h('circle', {
-        key: choice.id,
+      h('circle', {
+        ref: ringRef,
         className: 'cycle-line',
         cx: 19,
         cy: 19,
@@ -200,7 +244,8 @@ function CycleButton({ playing, running, play, choice, t }) {
         stroke: 'currentColor',
         'stroke-width': '2.2',
         'stroke-linecap': 'round',
-        transform: 'rotate(-90 19 19)'
+        transform: 'rotate(-90 19 19)',
+        style: { strokeDashoffset: running ? undefined : '1', opacity: playing ? '1' : '0' }
       }),
       h('path', { fill: 'currentColor', d: playing ? 'M14 13h3.2v12H14zM21 13h3.2v12H21z' : 'M15 12l11 7-11 7z' })
     ])
@@ -213,8 +258,7 @@ function Novo(props) {
   const t = common(props);
   const controller = useRef();
   const cycle = useCollection(mode);
-  const { hero, choice, pick, play } = cycle;
-  const inspect = () => play(false);
+  const { hero, choice, pick, onHoldChange } = cycle;
   return h('main', {
     className: 'novo',
     'data-product': choice.id,
@@ -223,7 +267,7 @@ function Novo(props) {
     h('section', { ref: hero, className: 'spotlight' }, [
       h(Atmosphere),
       h(Wordmark, { choice }),
-      h(Carton, { controller, variant: choice, en, onInspect: inspect }),
+      h(Carton, { controller, variant: choice, en, onHoldChange }),
       h('div', { className: 'intro' }, [
         h('h2', null, p.title[+en]),
         h('button', { className: 'underline', onClick: () => goTo('read') }, [
@@ -233,7 +277,7 @@ function Novo(props) {
       ]),
       h('button', {
         className: 'reset',
-        onClick: () => { inspect(); controller.current?.toggle(); },
+        onClick: () => { onHoldChange(false); controller.current?.toggle(); },
         title: t('开合包装', 'Open or close')
       }, [
         h(ArrowCounterClockwise),

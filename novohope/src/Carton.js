@@ -186,7 +186,7 @@ function carton(canvas, variant, onMissing) {
   );
   film.add(rim);
   film.rotation.set(0.23, 0.49, 0.61);
-  let start;
+  let start, floatMix = 1;
   let rotation = 0, speed = 0, desired = 0, pitch = -0.31, pitchTo = -0.31, pitchSpeed = 0,
     held = null, opened = reduce.matches ? 1 : 0, openTo = 1, openSpeed = 0;
   const abort = new AbortController();
@@ -287,19 +287,34 @@ function carton(canvas, variant, onMissing) {
     const swing = sin(progress * Math.PI);
     if (progress === 1) changingAt = null;
     const intro = still ? 0 : Math.pow(Math.max(0, 1 - (now - start) / 950), 3);
-    assembly.position.set(-0.176 * opened, 0.045 - 0.70 * opened + 0.062 * swing, 0.17 * swing);
-    assembly.rotation.set(pitch, rotation - 0.32 - swing * 0.135 - intro * 1.05, -0.205 - intro * 0.1, 'ZXY');
+    const targetFloat = still || held ? 0 : 1;
+    floatMix += (targetFloat - floatMix) * Math.min(1, dt * 3.8);
+    const t = (now - start) * 0.001;
+    const bobY = (sin(t * 1.35) * 0.145 + sin(t * 0.68 + 1.2) * 0.045) * floatMix;
+    const driftX = sin(t * 0.82 + 0.4) * 0.048 * floatMix;
+    const swayYaw = (sin(t * 0.64) * 0.13 + sin(t * 0.31 + 2.1) * 0.05) * floatMix;
+    const swayPitch = cos(t * 0.94 + 0.5) * 0.046 * floatMix;
+    const swayRoll = sin(t * 0.56 + 1.8) * 0.042 * floatMix;
+
+    assembly.position.set(-0.176 * opened + driftX, 0.045 - 0.70 * opened + 0.062 * swing + bobY, 0.17 * swing);
+    assembly.rotation.set(pitch + swayPitch, rotation - 0.32 - swing * 0.135 - intro * 1.05 + swayYaw, -0.205 - intro * 0.1 + swayRoll, 'ZXY');
     sides[0].rotation.z = -1.565 + 2.77 * opened;
     sides[1].rotation.z = 1.565 - 2.54 * opened;
     lid.rotation.x = -Math.PI / 2 + 2.79 * clamp(opened * 1.41, 0, 1);
     tuck.rotation.x = -Math.PI / 2 + 2.29 * clamp(opened * 1.55, 0, 1);
     const reveal = clamp((opened - 0.34) / 0.66, 0, 1);
-    foil.position.set(0.15 * reveal, 0.04 + (2.35 - 0.1 * swing) * reveal, -0.04);
-    foil.rotation.z = (-0.147 + 0.06 * swing) * reveal;
-    foil.rotation.y = 0.18 * opened;
-    film.position.set(-1.50 * reveal ** 1.75, 0.21 + 2.48 * reveal, 0.19);
-    film.rotation.y = 0.52 + opened * 0.45 - 0.19 * swing;
-    film.rotation.x = 0.40 + 0.38 * opened;
+    const foilBob = sin(t * 1.35 - 0.65) * 0.058 * reveal * floatMix;
+    const foilSway = sin(t * 0.86 - 0.5) * 0.036 * reveal * floatMix;
+    const foilYaw = cos(t * 0.72) * 0.075 * reveal * floatMix;
+    foil.position.set(0.15 * reveal, 0.04 + (2.35 - 0.1 * swing) * reveal + foilBob, -0.04);
+    foil.rotation.z = (-0.147 + 0.06 * swing) * reveal + foilSway;
+    foil.rotation.y = 0.18 * opened + foilYaw;
+    const filmBob = sin(t * 1.55 - 1.25) * 0.088 * reveal * floatMix;
+    const filmDrift = cos(t * 1.05 - 0.7) * 0.042 * reveal * floatMix;
+    const filmFlutter = sin(t * 1.15 - 0.9) * 0.095 * reveal * floatMix;
+    film.position.set(-1.50 * reveal ** 1.75 + filmDrift, 0.21 + 2.48 * reveal + filmBob, 0.19);
+    film.rotation.y = 0.52 + opened * 0.45 - 0.19 * swing + filmFlutter;
+    film.rotation.x = 0.40 + 0.38 * opened + filmFlutter * 0.45;
     film.scale.setScalar(Math.max(0.002, reveal));
     film.visible = reveal > 0.5;
   }
@@ -307,7 +322,7 @@ function carton(canvas, variant, onMissing) {
   return { set, reset, toggle, destroy() { abort.abort(); r.destroy(); } };
 }
 
-export function Carton({ variant, en, controller, onInspect }) {
+export function Carton({ variant, en, controller, onHoldChange }) {
   const canvas = useRef();
   const [failed, setFailed] = useState(false);
   useEffect(() => {
@@ -320,8 +335,10 @@ export function Carton({ variant, en, controller, onInspect }) {
   return failed
     ? h('img', { className: 'static-package', src: asset('./press/' + variant.id + '-front.jpg'), alt: variant.label })
     : h('canvas', {
-        onPointerDown: onInspect,
-        onKeyDown: e => { if (e.key !== 'Tab') onInspect(); },
+        onPointerDown: () => onHoldChange?.(true),
+        onPointerUp: () => onHoldChange?.(false),
+        onPointerCancel: () => onHoldChange?.(false),
+        onLostPointerCapture: () => onHoldChange?.(false),
         className: 'carton',
         role: 'button',
         'aria-pressed': 'true',

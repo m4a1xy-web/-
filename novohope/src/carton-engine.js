@@ -94,7 +94,7 @@ function stage(canvas) {
 
   const resources = new Set();
   const keep = x => { resources.add(x); return x; };
-  let disposed = false, request = 0, last = 0, awakeUntil = 0;
+  let disposed = false, request = 0, last = 0, awakeUntil = 0, onScreen = true;
   const loader = new T.TextureLoader();
   const textures = new Map(), loaded = new Map();
   function texture(src) {
@@ -111,16 +111,16 @@ function stage(canvas) {
   let update = () => {}, resize = () => {};
   const render = now => {
     request = 0;
-    const dt = Math.min(0.09, (now - last) * 0.001);
+    const dt = last ? Math.min(0.05, Math.max(0.001, (now - last) * 0.001)) : 0.016;
     last = now;
     update(dt, now, reduce.matches);
     renderer.render(scene, camera);
-    if (!reduce.matches && now < awakeUntil && !document.hidden && !request) request = requestAnimationFrame(render);
+    if (!reduce.matches && (onScreen || now < awakeUntil) && !document.hidden && !request) request = requestAnimationFrame(render);
   };
   function wake(ms = 1700) {
     if (disposed) return;
     awakeUntil = Math.max(awakeUntil, performance.now() + ms);
-    if (!request) request = requestAnimationFrame(render);
+    if (!request) { last = 0; request = requestAnimationFrame(render); }
   }
   function size() {
     const w = canvas.clientWidth, h = canvas.clientHeight;
@@ -136,17 +136,23 @@ function stage(canvas) {
   function resume() { if (!document.hidden) wake(); }
   document.addEventListener('visibilitychange', resume);
   const observer = new ResizeObserver(size);
+  const visObs = new IntersectionObserver(([entry]) => {
+    onScreen = Boolean(entry?.isIntersecting);
+    if (onScreen && !document.hidden) wake(600);
+  }, { threshold: 0.02 });
   function start(fn, onResize) {
     update = fn;
     resize = onResize;
     size();
     observer.observe(canvas);
+    visObs.observe(canvas);
     wake();
   }
   function destroy() {
     document.removeEventListener('visibilitychange', resume);
     disposed = true;
     observer.disconnect();
+    visObs.disconnect();
     cancelAnimationFrame(request);
     scene.traverse(o => {
       if (o.geometry) keep(o.geometry);
@@ -340,7 +346,7 @@ export function mountCarton(canvas, variant, base = './novohope/', onMissing = (
   film.add(rim);
   film.rotation.set(0.23, 0.49, 0.61);
 
-  let start;
+  let start, floatMix = 1;
   let rotation = 0, speed = 0, desired = 0, pitch = -0.31, pitchTo = -0.31, pitchSpeed = 0,
     held = null, opened = reduce.matches ? 1 : 0, openTo = 1, openSpeed = 0;
   const abort = new AbortController();
@@ -443,19 +449,35 @@ export function mountCarton(canvas, variant, base = './novohope/', onMissing = (
     const swing = sin(progress * Math.PI);
     if (progress === 1) changingAt = null;
     const intro = still ? 0 : Math.pow(Math.max(0, 1 - (now - start) / 950), 3);
-    assembly.position.set(-0.176 * opened, 0.045 - 0.70 * opened + 0.062 * swing, 0.17 * swing);
-    assembly.rotation.set(pitch, rotation - 0.32 - swing * 0.135 - intro * 1.05, -0.205 - intro * 0.1, 'ZXY');
+    // Weightless zero-gravity hover (attenuates smoothly while manually dragged)
+    const targetFloat = still || held ? 0 : 1;
+    floatMix += (targetFloat - floatMix) * Math.min(1, dt * 3.8);
+    const t = (now - start) * 0.001;
+    const bobY = (sin(t * 1.35) * 0.145 + sin(t * 0.68 + 1.2) * 0.045) * floatMix;
+    const driftX = sin(t * 0.82 + 0.4) * 0.048 * floatMix;
+    const swayYaw = (sin(t * 0.64) * 0.13 + sin(t * 0.31 + 2.1) * 0.05) * floatMix;
+    const swayPitch = cos(t * 0.94 + 0.5) * 0.046 * floatMix;
+    const swayRoll = sin(t * 0.56 + 1.8) * 0.042 * floatMix;
+
+    assembly.position.set(-0.176 * opened + driftX, 0.045 - 0.70 * opened + 0.062 * swing + bobY, 0.17 * swing);
+    assembly.rotation.set(pitch + swayPitch, rotation - 0.32 - swing * 0.135 - intro * 1.05 + swayYaw, -0.205 - intro * 0.1 + swayRoll, 'ZXY');
     sides[0].rotation.z = -1.565 + 2.77 * opened;
     sides[1].rotation.z = 1.565 - 2.54 * opened;
     lid.rotation.x = -Math.PI / 2 + 2.79 * clamp(opened * 1.41, 0, 1);
     tuck.rotation.x = -Math.PI / 2 + 2.29 * clamp(opened * 1.55, 0, 1);
     const reveal = clamp((opened - 0.34) / 0.66, 0, 1);
-    foil.position.set(0.15 * reveal, 0.04 + (2.35 - 0.1 * swing) * reveal, -0.04);
-    foil.rotation.z = (-0.147 + 0.06 * swing) * reveal;
-    foil.rotation.y = 0.18 * opened;
-    film.position.set(-1.50 * reveal ** 1.75, 0.21 + 2.48 * reveal, 0.19);
-    film.rotation.y = 0.52 + opened * 0.45 - 0.19 * swing;
-    film.rotation.x = 0.40 + 0.38 * opened;
+    const foilBob = sin(t * 1.35 - 0.65) * 0.058 * reveal * floatMix;
+    const foilSway = sin(t * 0.86 - 0.5) * 0.036 * reveal * floatMix;
+    const foilYaw = cos(t * 0.72) * 0.075 * reveal * floatMix;
+    foil.position.set(0.15 * reveal, 0.04 + (2.35 - 0.1 * swing) * reveal + foilBob, -0.04);
+    foil.rotation.z = (-0.147 + 0.06 * swing) * reveal + foilSway;
+    foil.rotation.y = 0.18 * opened + foilYaw;
+    const filmBob = sin(t * 1.55 - 1.25) * 0.088 * reveal * floatMix;
+    const filmDrift = cos(t * 1.05 - 0.7) * 0.042 * reveal * floatMix;
+    const filmFlutter = sin(t * 1.15 - 0.9) * 0.095 * reveal * floatMix;
+    film.position.set(-1.50 * reveal ** 1.75 + filmDrift, 0.21 + 2.48 * reveal + filmBob, 0.19);
+    film.rotation.y = 0.52 + opened * 0.45 - 0.19 * swing + filmFlutter;
+    film.rotation.x = 0.40 + 0.38 * opened + filmFlutter * 0.45;
     film.scale.setScalar(Math.max(0.002, reveal));
     film.visible = reveal > 0.5;
   }
