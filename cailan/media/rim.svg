@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 1028.5" preserveAspectRatio="none">
+<defs>
+ <linearGradient id="alloy" x1="0" x2="1" y1=".22" y2=".8">
+ <stop stop-color="#847568"/><stop offset=".062" stop-color="#fffcee"/><stop offset=".12" stop-color="#928274"/><stop offset=".16" stop-color="#52493f"/><stop offset=".3" stop-color="#c0bbac"/><stop offset=".49" stop-color="#fff8ed"/><stop offset=".71" stop-color="#aca08a"/><stop offset=".84" stop-color="#544635"/><stop offset=".92" stop-color="#e6dcc8"/><stop offset=".97" stop-color="#fff"/><stop offset="1" stop-color="#908372"/>
+ </linearGradient>
+ <linearGradient id="reflect" x1="0" x2="0" y1="0" y2="1">
+ <stop stop-color="#18140e"/><stop offset=".022" stop-color="#ffeed3"/><stop offset=".056" stop-color="#342715"/><stop offset=".105" stop-color="#fffcf3"/><stop offset=".45" stop-color="#4d473d"/><stop offset=".68" stop-color="#8e8574"/><stop offset=".87" stop-color="#fff8eb"/><stop offset=".95" stop-color="#514c43"/><stop offset=".98" stop-color="#fff0da"/><stop offset="1" stop-color="#221e15"/>
+ </linearGradient>
+</defs>
+<rect x=".5" y=".5" width="499" height="1027.5" rx="80" fill="url(#alloy)" stroke="#5a534a"/>
+<rect x="3.6" y="3.6" width="492.8" height="1021.3" rx="76.4" fill="none" stroke="url(#reflect)" stroke-width="4" opacity=".8"/>
+<rect x="6" y="6" width="488" height="1016.5" rx="74" fill="#1d1916" stroke="#fffdf3" stroke-width="1.5"/>
+<path d="M0 120h6m488 0h6M0 906h6m488 0h6M380 0v6M119 1022v7" stroke="#5c544b" stroke-width="6"/>
+</svg>

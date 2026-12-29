@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1800 68" preserveAspectRatio="none">
+ <defs>
+   <linearGradient id="wood" x2="0" y2="1">
+     <stop stop-color="#2e0b00"/>
+     <stop offset=".12" stop-color="#b65417"/>
+     <stop offset=".21" stop-color="#8d310f"/>
+     <stop offset=".3" stop-color="#4b1406"/>
+     <stop offset=".55" stop-color="#250901"/>
+     <stop offset=".78" stop-color="#581805"/>
+     <stop offset=".95" stop-color="#9e3913"/>
+     <stop offset="1" stop-color="#290700"/>
+   </linearGradient>
+   <linearGradient id="lacquer" x2="1" y2="0">
+     <stop stop-color="#ffe09e" stop-opacity=".28"/>
+     <stop offset=".16" stop-color="#ffda9e" stop-opacity=".8"/>
+     <stop offset=".48" stop-color="#f6863b" stop-opacity=".5"/>
+     <stop offset=".94" stop-color="#ffa954" stop-opacity=".64"/>
+   </linearGradient>
+   <linearGradient id="gold" x2="0" y2="1">
+     <stop stop-color="#954613"/>
+     <stop offset=".16" stop-color="#fff6b3"/>
+     <stop offset=".35" stop-color="#b87520"/>
+     <stop offset=".67" stop-color="#783306"/>
+     <stop offset="1" stop-color="#ffc861"/>
+   </linearGradient>
+ </defs>
+ <path d="M15 16 1800 0V68L15 52C-4 52-4 16 15 16" fill="url(#wood)"/>
+ <path d="M3 28Q6 21 16 21L1800 6V15L18 25Q8 25 3 28" fill="url(#lacquer)"/>
+ <path d="M3 43Q6 49 16 49L1800 61V59L18 47Q8 47 3 43" fill="#e89951" opacity=".4"/>
+ <path d="M740 9.5v49H757V9.5Zm24 0v49.2h4V9.5Z" fill="url(#gold)"/>
+</svg>
