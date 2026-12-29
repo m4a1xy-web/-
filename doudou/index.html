@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Doudou 逗宠宠物尿垫包装与功能信息设计案例 — 陈晓奕品牌视觉设计师作品集。">
+<meta name="theme-color" content="#f7f5ed" id="theme-color-meta">
+<title>Doudou 逗宠 · 宠物尿垫包装设计 — 陈晓奕</title>
+<link rel="icon" href="media/logo.svg">
+<script>
+(function(){
+ try{
+  var q=new URLSearchParams(location.search);
+  var t=q.get('theme')||localStorage.getItem('theme');
+  if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';
+  document.documentElement.dataset.theme=t;
+  var m=document.getElementById('theme-color-meta');
+  if(m)m.content=t==='dark'?'#1c1815':'#f7f5ed';
+  var l=q.get('lang')||localStorage.getItem('language');
+  if(l==='en'||(l!=='zh'&&!navigator.language.toLowerCase().startsWith('zh')))document.documentElement.lang='en';
+ }catch(e){}
+})();
+</script>
+<link rel="stylesheet" href="paper.css">
+<script src="fold.js" defer></script>
+</head>
+<body>
+<svg class="defs" aria-hidden="true" width="0" height="0" xmlns="http://www.w3.org/2000/svg">
+ <defs>
+  <filter id="plate" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 .245  0 0 0 0 .195  0 0 0 0 .157  -1.97 0 0 1.84 0"/></filter>
+  <filter id="plate-dark" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 .937  0 0 0 0 .914  0 0 0 0 .871  -1.97 0 0 1.84 0"/></filter>
+  <symbol id="arrow" viewBox="0 0 32 32"><path d="M3 16h25M18 5l11 11-11 11"/></symbol>
+  <symbol id="plus" viewBox="0 0 32 32"><path d="M4 16h24M16 4v24"/></symbol>
+  <symbol id="moon" viewBox="0 0 32 32"><path d="M24.2 19.6A9.8 9.8 0 0 1 12.4 7.8a10 10 0 1 0 11.8 11.8Z"/></symbol>
+  <symbol id="sun" viewBox="0 0 32 32"><circle cx="16" cy="16" r="5.5"/><path d="M16 4.5v3M16 24.5v3M4.5 16h3M24.5 16h3M7.9 7.9l2.1 2.1M22 22l2.1 2.1M24.1 7.9 22 10M10 22l-2.1 2.1"/></symbol>
+ </defs>
+</svg>
+<header>
+ <div class="header-shell">
+  <a class="author" data-portfolio="home" href="https://m4a1xy-web.github.io/-/" aria-label="陈晓奕作品集首页" data-aria-en="Xiaoyi Chen portfolio home"><img src="media/logo.svg" width="36" height="36" alt=""><span><b>XIAOYI</b> CHEN</span></a>
+  <nav id="links">
+   <a href="#package" class="wave-link" data-en="Packaging">包装设计</a><a href="#layers" class="wave-link" data-en="Structure">功能结构</a><a href="#film" class="wave-link" data-en="Film">产品短片</a><a href="#home" class="wave-link" data-en="At home">真实场景</a>
+   <a class="all-mobile" data-portfolio="works" href="https://m4a1xy-web.github.io/-/#/works"><span data-en="All work">全部作品</span><svg class="out"><use href="#arrow"/></svg></a>
+  </nav>
+  <div class="tools"><button id="language" type="button" aria-label="Switch to English">EN</button><button id="themeToggle" type="button" aria-label="切换深色模式"><svg class="icon-moon"><use href="#moon"/></svg><svg class="icon-sun"><use href="#sun"/></svg></button><a class="all" data-portfolio="works" href="https://m4a1xy-web.github.io/-/#/works"><span data-en="All work">全部作品</span><i><svg class="out"><use href="#arrow"/></svg></i></a>
+  <button id="menu" type="button" aria-controls="links" aria-expanded="false" aria-label="目录" data-aria-en="Menu"><i></i><i></i></button></div>
+  <span class="scroll-meter" aria-hidden="true"></span>
+ </div>
+</header>
+<main>
+<section id="opening" aria-label="Doudou">
+ <div class="sun" aria-hidden="true"></div>
+ <div class="draft-grid" aria-hidden="true">
+  <span class="draft-tag t1"><i></i>SPEC · M 45 × 60 CM</span>
+  <span class="draft-tag t2"><i></i>30 PADS · 25 + 5 pH</span>
+  <span class="draft-tag t3"><i></i>DIELINE 640 × 525 MM</span>
+ </div>
+ <div class="stage">
+  <div class="land">
+   <div class="photo current"><img src="media/doudou-cover.jpg" fetchpriority="high" decoding="async" alt="窗边的柴犬、米白色逗宠包装与铺开的尿垫"></div>
+   <div class="photo" inert><img src="media/doudou-scene.jpg" loading="lazy" decoding="async" alt="浅色客厅里，幼犬在尿垫旁玩耍"><span class="scene-note" data-en="A puppy and its toy give a sense of the pad’s size when laid out on the floor.">包装放在一旁，幼犬和玩具让铺开的尿垫有了直观的尺寸参照。</span></div>
+   <span class="frame-node tl" aria-hidden="true"></span>
+   <span class="frame-node tr" aria-hidden="true"></span>
+   <span class="frame-node bl" aria-hidden="true"></span>
+   <span class="frame-node br" aria-hidden="true"></span>
+  </div>
+  <div class="photo-foot">
+   <div class="switch"><button id="back" type="button" aria-label="上一张场景" data-aria-en="Previous photo"><svg class="back"><use href="#arrow"/></svg></button><span id="counter">1 / 2</span><button id="forward" type="button" aria-label="下一张场景" data-aria-en="Next photo"><svg><use href="#arrow"/></svg></button></div>
+   <span aria-live="polite" id="photo-name">生活方式场景</span>
+  </div>
+ </div>
+ <div class="lead">
+  <img class="sign" src="media/pets.png" alt="">
+  <h1><img src="media/word.png" alt="Doudou"></h1>
+  <p data-en="Smart Protection Pet Pad Packaging">逗宠 · 宠物尿垫包装设计</p>
+  <div class="ph-beads" aria-hidden="true"><i class="b-acid"></i><i class="b-ideal"></i><i class="b-alk"></i><span>pH 6.0 — 7.5</span></div>
+ </div>
+ <div class="edition">
+  <div class="edition-meta"><span data-en="Project 03">项目 03</span><span>Packaging &amp; Information Design<br>2025 — 2026</span></div>
+  <a class="live-site" href="https://doudoupet.com.tw/" target="_blank" rel="noopener noreferrer"><i class="live-dot" aria-hidden="true"></i><span data-en="Shipped · doudoupet.com.tw">已量产上市 · 品牌官网</span><svg class="out"><use href="#arrow"/></svg></a>
+ </div>
+ <a class="dive" href="#package"><i><svg class="down"><use href="#arrow"/></svg></i><span data-en="View the case">查看完整案例</span></a>
+</section>
+
+<section id="package">
+ <div class="intro grid">
+  <h2 data-mask-reveal><span data-en="Two kinds of pads.">两种尿垫，</span><br><span data-en="One pack of 30.">一包 30 片。</span></h2>
+  <div class="brief">
+   <p data-reveal data-en="Everyday pad changes double as effortless health check-ins. Each 30-pad pack covers roughly a month: 25 plain diamond-embossed daily pads plus 5 DouDou-monogrammed pH monitoring pads—visually distinct the moment you open the bag.">每天换尿垫，也是一次零负担的健康观察。一包 30 片约合一个月用量，拆分为 25 片素面菱格日常款与 5 片带 DouDou 满版印花的 pH 显色款——不用额外采检，打开袋子凭垫面印花就能一眼拿对。</p>
+   <p data-reveal data-en="I placed size and total count directly under the product name, followed by the 25 + 5 split in lighter type. Warm ivory and grey-brown linework keep health monitoring calm and domestic—the same palette later extended to the brand’s official website.">我把尺寸和总片数放在品名下方，再用更轻一级的字号拆出 25 + 5 配比。米白底色搭配灰褐色线条，让 pH 监测更像日常护理而非医疗耗材——这套包装色系也直接延展成了逗宠官网的整站视觉基础。</p>
+   <div class="pack-matrix" data-reveal>
+    <div class="matrix-grid" aria-hidden="true">
+     <i></i><i></i><i></i><i></i><i></i>
+     <i></i><i></i><i></i><i></i><i></i>
+     <i></i><i></i><i></i><i></i><i></i>
+     <i></i><i></i><i></i><i></i><i></i>
+     <i></i><i></i><i></i><i></i><i></i>
+     <i class="is-ph">pH</i><i class="is-ph">pH</i><i class="is-ph">pH</i><i class="is-ph">pH</i><i class="is-ph">pH</i>
+    </div>
+    <div class="matrix-legend">
+     <div class="matrix-title" data-en="30-PAD MONTHLY RATIO">一包 30 片 · 月度混装逻辑</div>
+     <button type="button" class="matrix-row" data-hl="daily"><span class="m-swatch"></span><span data-en="25 Plain embossed · Daily absorption">25 片素面菱格 · 每日吸收除臭</span></button>
+     <button type="button" class="matrix-row" data-hl="ph"><span class="m-swatch is-ph"></span><span data-en="5 Monogrammed pH · Weekly check + card">5 片品牌印花 · 每周 1 次显色观察（附色卡）</span></button>
+    </div>
+   </div>
+   <div class="credits" data-reveal>
+    <p class="credit"><span data-en="My role">我的职责</span><span data-en="Packaging &amp; functional information design">包装与功能信息设计</span></p>
+    <p class="credit"><span data-en="Shipped">商业落地</span><span><em data-en="Commercial launch in Taiwan · Palette adopted on ">台湾量产上市 · 视觉色系延展至品牌官网 </em><a class="inline-ext" href="https://doudoupet.com.tw/" target="_blank" rel="noopener noreferrer">doudoupet.com.tw<svg class="out"><use href="#arrow"/></svg></a></span></p>
+   </div>
+  </div>
+ </div>
+ <div class="proof-band gutter" data-reveal>
+  <div class="proof-grid">
+   <div class="proof-item"><strong>3D</strong><span data-en="Channeling layer">立体导流层</span><small data-en="Dry-touch, no backflow">瞬吸干爽不回渗</small></div>
+   <div class="proof-item"><strong>2,000<small>cc</small></strong><span data-en="Single-pad absorption">单片极限吸收</span><small data-en="Pure-water test, zero leaks">纯水实测一滴不漏</small></div>
+   <div class="proof-item"><strong>−72<small>%</small></strong><span data-en="Ammonia reduction">密闭箱氨气下降</span><small data-en="100+ → 27.1 ppm · PHMB">100+ → 27.1 ppm · 无香精</small></div>
+   <div class="proof-item"><strong>25+5</strong><span data-en="Hybrid 30-pad pack">日常 + 显色混装</span><small data-en="Includes physical pH card">内附实体 pH 对照色卡</small></div>
+   <div class="proof-item"><strong>45×60</strong><span data-en="Size M (cm)">M 号单片尺寸</span><small data-en="4-corner adhesive tabs">四角背胶防移位</small></div>
+  </div>
+  <p class="proof-note" data-en="* 2,000 cc reflects a pure-water single-pad limit test (real urine is lower due to electrolytes); ammonia readings compare sealed-box tests against standard pads. pH colour change is for everyday observation, not medical diagnosis.">* 2,000 cc 为单片纯水极限实测（尿液含电解质，实际吸收量会略低）；氨气数据出自逗宠密闭箱与普通尿垫实测对比；pH 显色供日常观察趋势参考，非医疗诊断。</p>
+ </div>
+ <div class="count-scroll">
+  <div class="count-scene">
+   <div class="cast" aria-hidden="true"><i></i><i></i></div>
+   <canvas class="dust-canvas" aria-hidden="true"></canvas>
+   <div class="count a"><strong data-count="25">25</strong><span data-en="Everyday absorbent pads">片日常吸收垫</span></div>
+   <div class="bags">
+    <div class="bag bag-front"><span class="trim"><img src="media/doudou-product.png" loading="lazy" decoding="async" alt="逗宠米白色手提包装样机，展示正面与规格侧面"></span></div>
+    <div class="bag bag-back"><span class="trim"><img src="media/doudou-product-back.png" loading="lazy" decoding="async" alt="逗宠米白色手提包装样机，展示背面三层结构与 pH 色标侧面"></span></div>
+   </div>
+   <div class="count b"><strong data-count="5">5</strong><span data-en="pH monitoring pads">片 pH 监测垫</span></div>
+   <div class="under"><span>M &nbsp; 45 × 60 cm</span><span class="under-pill"><i class="b-acid"></i><i class="b-ideal"></i><i class="b-alk"></i><em data-en="Front · Specs · Back · pH">正面 · 规格 · 背面 · pH 色标</em></span></div>
+  </div>
+ </div>
+</section>
+
+<section id="spread" class="gutter">
+ <div class="fold-head">
+  <h2 data-mask-reveal data-en="Around the bag">包装的四个面</h2>
+  <div class="fold-cue"><i class="cue-dot" aria-hidden="true"></i><span data-en="Click any face or tab to inspect">点击包装各面或下方标签，切换查看设计说明</span></div>
+ </div>
+ <div class="fold-space">
+  <div class="paper">
+   <button class="panel front selected" type="button" aria-pressed="true" aria-label="正面" data-aria-en="Front panel"><span class="panel-card"><span class="print"></span><span class="panel-tag"><b>01</b><em data-en="Front">正面</em></span></span></button>
+   <button class="panel side" type="button" aria-pressed="false" aria-label="规格侧面" data-aria-en="Specs side panel"><span class="panel-card"><span class="print"></span><span class="panel-tag"><b>02</b><em data-en="Specs">规格</em></span></span></button>
+   <button class="panel rear" type="button" aria-pressed="false" aria-label="背面" data-aria-en="Back panel"><span class="panel-card"><span class="print"></span><span class="panel-tag"><b>03</b><em data-en="Back">背面</em></span></span></button>
+   <button class="panel ph" type="button" aria-pressed="false" aria-label="指示侧面" data-aria-en="pH key side panel"><span class="panel-card"><span class="print"></span><span class="panel-tag"><b>04</b><em data-en="pH key">pH 色标</em></span></span></button>
+  </div>
+ </div>
+ <div class="fold-dock">
+  <div class="fold-controls">
+   <div class="tabs" role="group" aria-label="选择包装面" data-aria-en="Choose a packaging panel">
+    <button type="button" aria-pressed="true"><small>01</small><span data-en="Front">正面</span></button>
+    <button type="button" aria-pressed="false"><small>02</small><span data-en="Specs">规格</span></button>
+    <button type="button" aria-pressed="false"><small>03</small><span data-en="Back">背面</span></button>
+    <button type="button" aria-pressed="false"><small>04</small><span data-en="pH key">pH 色标</span></button>
+   </div>
+   <div class="fold-stepper">
+    <button type="button" id="prevPanel" aria-label="上一面" data-aria-en="Previous panel"><svg class="back"><use href="#arrow"/></svg></button>
+    <span id="panel-counter">01 / 04</span>
+    <button type="button" id="nextPanel" aria-label="下一面" data-aria-en="Next panel"><svg><use href="#arrow"/></svg></button>
+   </div>
+  </div>
+  <div class="fold-detail">
+   <div class="fold-detail-meta"><strong id="panel-title">正面 · 货架第一眼识别层级</strong><span id="panel-dim">180 × 290 mm</span></div>
+   <div class="note-mask"><p aria-live="polite" id="panel-note">品名下方依次是尺寸、总片数和分项数量。底部三枚图标分别说明除臭、导流吸收和 pH 指示。</p></div>
+  </div>
+ </div>
+</section>
+
+<section id="layers" class="grid">
+ <div class="diagram">
+  <div class="diagram-stage"><span class="trim"><img src="media/doudou-structure.png" loading="lazy" decoding="async" alt="三层尿垫结构，表面压纹、中层和底层的分解示意"></span></div>
+  <span class="spot" aria-hidden="true"><img src="media/doudou-structure.png" loading="lazy" decoding="async" alt=""></span>
+ </div>
+ <div class="layer-copy">
+  <h2 data-mask-reveal data-en="Inside the pad">拆开看三层</h2>
+  <p data-reveal data-en="I used the same three symbols on the front of the bag. Here the layers follow the order of the drawing on the back.">正面用图标标出功能，背面再沿着垫面的厚度，把三层结构逐一展开。</p>
+  <div class="layer-index" aria-label="查看各层" data-aria-en="Inspect layers">
+   <button type="button" aria-expanded="true" data-reveal><span class="ink flow"></span><span data-en="Surface channels">表层导流</span><svg><use href="#plus"/></svg></button>
+   <p data-en="3D diamond embossing channels liquid downward fast—tested up to 2,000 cc of pure water with a dry-touch surface and 4-corner adhesive tabs to prevent shifting.">3D 立体菱格压纹快速向下导流、表面干爽不回渗；单片纯水极限实测可达 2,000 cc，底部配四角背胶固定不移位。</p>
+   <button type="button" aria-expanded="false" data-reveal><span class="ink odor"></span><span data-en="Odour control">中层除臭</span><svg><use href="#plus"/></svg></button>
+   <p data-en="Fragrance-free polymeric PHMB suppresses odour-causing bacteria at the source, reducing sealed-box ammonia readings from 100+ ppm to 27.1 ppm (−72%).">不添加香精遮味，改由表层高分子抑菌成分 PHMB 从源头抑制细菌；密闭箱实测氨气浓度由 100+ ppm 降至 27.1 ppm（下降 72%）。</p>
+   <button type="button" aria-expanded="false" data-reveal><span class="ink indicator"></span><span data-en="Visual pH indicator">底层 pH 指示</span><svg><use href="#plus"/></svg></button>
+   <p data-en="Each pack includes 5 DouDou-monogrammed pH pads paired with the side colour key and an enclosed reference card—making weekly urine checks part of normal cleanup.">每包 5 片显色款印有 DouDou 品牌满版印花，便于与 25 片素面款一眼区分；尿液接触后温和显色，对照盒侧与内附色卡即可记录变化。</p>
+  </div>
+  <div class="ph-lab" data-state="ideal" data-reveal>
+   <div class="ph-dish-wrap">
+    <canvas class="ph-dish" width="280" height="280" aria-label="pH 显色物理颗粒互动盘" data-aria-en="Interactive pH indicator physics dish"></canvas>
+   </div>
+   <div class="ph-lab-body">
+    <div class="ph-lab-top">
+     <div class="ph-meter-read">
+      <span class="ph-num-tag">pH</span>
+      <strong class="ph-dish-readout" aria-live="polite">6.8</strong>
+      <span class="ph-status-chip" id="ph-status-chip">理想范围</span>
+     </div>
+     <div class="ph-lab-ctrl">
+      <span class="ph-lab-hint" data-en="Auto cycle · Stir dish">自动演进 · 可拨动</span>
+      <button type="button" class="ph-play-toggle" id="phPlayToggle" aria-pressed="false" aria-label="暂停自动切换" data-aria-en="Pause auto cycle"><i class="ph-ico-pause"><b></b><b></b></i><i class="ph-ico-play"></i></button>
+     </div>
+    </div>
+    <div class="ph-spectrum" aria-hidden="true">
+     <div class="ph-spectrum-bar"><span class="ph-tick t60"></span><span class="ph-tick t75"></span><span class="ph-needle"></span></div>
+     <div class="ph-spectrum-scale"><span>4.5</span><span>6.0</span><span>7.5</span><span>9.0</span></div>
+    </div>
+    <div class="ph-pills" role="group" aria-label="pH 颜色区间" data-aria-en="pH colour range">
+     <button type="button" data-ph="acid" aria-pressed="false"><i class="b-acid"></i><span>&lt; 6.0</span></button>
+     <button type="button" data-ph="ideal" aria-pressed="true"><i class="b-ideal"></i><span>6.0 – 7.5</span></button>
+     <button type="button" data-ph="alk" aria-pressed="false"><i class="b-alk"></i><span>&gt; 7.5</span></button>
+    </div>
+    <p class="ph-lab-note" id="ph-lab-note">呈柔和黄绿色，维持日常饮水与观察即可。</p>
+    <div class="ph-routine" aria-label="三步观察习惯" data-aria-en="Three-step observation habit">
+     <span><b>01</b><em data-en="Wk 1 · Log baseline">第一周 · 记基准色</em></span>
+     <span><b>02</b><em data-en="Weekly · Compare shifts">每周一次 · 对照变化</em></span>
+     <span><b>03</b><em data-en="If off · Ask a vet">若异常 · 供兽医参考</em></span>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="film" class="gutter">
+ <div class="film-head">
+  <h2 data-mask-reveal data-en="Absorption in motion">尿垫怎样吸水？</h2>
+  <p data-reveal data-en="The drawing shows where the layers sit. The film follows the water, from the first pour to a press on the wet pad.">结构图说明各层的位置，短片则从倒水对比开始，拍下水在垫面的流向、内部结构和吸水后按压的过程。</p>
+ </div>
+ <div class="cinema">
+  <video controls playsinline preload="metadata" data-cursor="native" poster="../assets/0377cf8a6f0e.webp" src="../assets/3ba82c092062.mp4" aria-label="逗宠尿垫产品视频" data-aria-en="Doudou pet pad product film"></video>
+  <button class="play" type="button" aria-label="播放短片" data-aria-en="Play film"><svg viewBox="0 0 30 30"><path d="M9 5L25 15 9 25Z"/></svg></button>
+ </div>
+ <div class="chapters">
+  <button type="button" data-time="0"><small>00:00</small><span data-en="Pour test">倒水对比</span></button>
+  <button type="button" data-time="5.15"><small>00:05</small><span data-en="Surface flow">垫面导流</span></button>
+  <button type="button" data-time="9.38"><small>00:09</small><span data-en="Cross section">内部结构</span></button>
+  <button type="button" data-time="16.12"><small>00:16</small><span data-en="Press test">按压垫面</span></button>
+ </div>
+</section>
+
+<section id="home" class="grid">
+ <div class="home-copy">
+  <h2 data-mask-reveal><span data-en="At home">在家里，</span><br><span data-en="with Doudou">尿垫怎么铺？</span></h2>
+  <p data-reveal data-en="In the entryway the bag sits beside the shoe cabinet, within reach of the mat. The other two photographs show the pad in relation to a water bowl, a dog bed and the edge of a bed.">入户处，包装袋靠着鞋柜，和铺开的尿垫刚好同框。再往屋里走，围栏里的水碗、宠物窝和卧室的床沿，都能让人直观看出垫子占多大一块地方。</p>
+ </div>
+ <figure class="entry"><div class="shot"><img loading="lazy" decoding="async" src="../assets/cfe21c1206c8.webp" alt="鞋柜边的柯基与逗宠包装" width="1448" height="1086"></div><figcaption><span data-en="Entryway · Packaging and pad">入户处 · 包装与尿垫同框</span></figcaption></figure>
+ <figure class="pen"><div class="shot"><img loading="lazy" decoding="async" src="../assets/c83d5b9e2a26.webp" alt="围栏里的雪纳瑞、宠物窝和尿垫" width="1448" height="1086"></div><figcaption><span data-en="Playpen · Resting area">围栏休息区 · 日常铺垫</span></figcaption></figure>
+ <figure class="bed"><div class="shot"><img loading="lazy" decoding="async" src="../assets/a66e13c52db5.webp" alt="床边地板上的金毛和尿垫" width="1448" height="1086"></div><figcaption><span data-en="Bedside · Everyday use">床边 · 生活场景</span></figcaption></figure>
+ <img class="pets" src="media/pets.png" loading="lazy" decoding="async" alt="">
+</section>
+</main>
+<footer class="gutter">
+ <canvas class="mosaic-canvas" aria-hidden="true"></canvas>
+ <a class="next" data-portfolio="next" href="https://m4a1xy-web.github.io/-/#/works/tsailan-dim-sum"><span data-en="Next project">下一个项目</span><strong data-en="Chua Lam Dim Sum">蔡澜点心</strong><svg class="out"><use href="#arrow"/></svg></a>
+ <div><a data-portfolio="works" href="https://m4a1xy-web.github.io/-/#/works" data-en="All work">全部作品</a><a href="#opening"><span data-en="Back to top">回到顶部</span><svg class="up"><use href="#arrow"/></svg></a></div>
+</footer>
+<div class="gyro-cursor" data-visible="false" style="--gyro-color:#8f4bff" aria-hidden="true">
+ <div class="gyro-cursor__ripples"></div>
+ <div class="gyro-cursor__point">
+  <svg class="gyro-cursor__head" width="24" height="24" viewBox="0 0 24 24"><path d="M3.039 4.277l3.904 13.563c.185 .837 .92 1.516 1.831 1.642l.17 .016a2.2 2.2 0 0 0 1.982 -1.006l.045 -.078l1.4 -2.072l4.05 4.05a2.067 2.067 0 0 0 2.924 0l1.047 -1.047c.388 -.388 .606 -.913 .606 -1.461l-.008 -.182a2.067 2.067 0 0 0 -.598 -1.28l-4.047 -4.048l2.103 -1.412c.726 -.385 1.18 -1.278 1.053 -2.189a2.2 2.2 0 0 0 -1.701 -1.845l-13.524 -3.89a1 1 0 0 0 -1.236 1.24z"/></svg>
+ </div>
+</div>
+</body>
+</html>
