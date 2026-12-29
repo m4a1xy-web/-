@@ -776,8 +776,6 @@ function folds(r,h,still){
 function render(){
  frame=0
  const y=window.scrollY,h=innerHeight,still=quiet.matches
- const maxScroll=Math.max(1,document.documentElement.scrollHeight-h)
- header.style.setProperty('--progress',clamp(y/maxScroll).toFixed(4))
  const first=opening.getBoundingClientRect(),r=count.parentNode.getBoundingClientRect(),c=count.getBoundingClientRect(),s=paper.getBoundingClientRect(),v=cinema.getBoundingClientRect(),f=filmSec.getBoundingClientRect()
  if((y-lastY)*(lastY-holdY)<0)holdY=lastY
  if(Math.abs(y-holdY)>22||y<h*.5)header.classList.toggle('away',!still&&innerWidth<=900&&y>h*.62&&y>lastY)
