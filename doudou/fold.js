@@ -16,21 +16,31 @@ const slides=[
 const slideLabel=i=>slides[i][eng?1:0]
 const header=$('header'),menu=$('#menu'),lang=$('#language'),themeBtn=$('#themeToggle'),themeMeta=$('#theme-color-meta'),photos=$$('.photo')
 
-// Edition-aware return links (index.html vs editorial.html, hosted /doudou/ vs standalone local file)
+// Edition-aware return links & navbar label alignment (index.html Paper Studio vs editorial.html Sun-Ad)
+const isEditorialEdition=document.documentElement.dataset.edition==='editorial'||new URLSearchParams(location.search).get('from')==='editorial'||document.referrer.includes('editorial.html')
+if(isEditorialEdition)document.documentElement.dataset.edition='editorial'
 function syncPortfolioLinks(){
- const q=new URLSearchParams(location.search)
- const from=q.get('from')||(document.referrer.includes('editorial.html')?'editorial':'')
  const isHttp=location.protocol==='http:'||location.protocol==='https:'
  const inSubdir=isHttp&&/\/doudou\/(?:index\.html)?$/i.test(location.pathname)
  const base=inSubdir?'../':'https://m4a1xy-web.github.io/-/'
- const homeUrl=from==='editorial'?base+'editorial.html':base
+ const homeUrl=isEditorialEdition?base+'editorial.html':base
  const hashPrefix=homeUrl+'#'
  $$('[data-portfolio]').forEach(a=>{
   const k=a.dataset.portfolio
   if(k==='home')a.href=homeUrl
   else if(k==='works')a.href=hashPrefix+'/works'
+  else if(k==='approach')a.href=hashPrefix+'/#approach'
+  else if(k==='profile')a.href=hashPrefix+'/profile'
+  else if(k==='archive')a.href=hashPrefix+'/archive'
+  else if(k==='contact')a.href=hashPrefix+'/contact'
   else if(k==='next')a.href=hashPrefix+'/works/tsailan-dim-sum'
  })
+ const contactNav=$('.nav-contact')
+ if(contactNav&&isEditorialEdition){
+  contactNav.textContent='联系'
+  contactNav.dataset.zh='联系'
+  contactNav.setAttribute('data-en','Contact')
+ }
 }
 syncPortfolioLinks()
 
@@ -569,8 +579,8 @@ document.addEventListener('keydown',e=>{
 })
 
 function applyLang(persist=false){
- lang.textContent=eng?'中':'EN'
- lang.setAttribute('aria-label',t('Switch to English','切换到中文'))
+ lang.textContent=eng?'中文':'EN'
+ lang.setAttribute('aria-label',t('Switch to English','切换中文'))
  document.documentElement.lang=eng?'en':'zh-CN'
  document.title=t('Doudou 逗宠 · 宠物尿垫包装设计 — 陈晓奕','Doudou · Pet Pad Packaging Design — Xiaoyi Chen')
  $$('[data-en]').forEach(el=>{el.dataset.zh??=el.textContent;el.textContent=t(el.dataset.zh,el.dataset.en)})
@@ -588,7 +598,7 @@ addEventListener('storage',e=>{
 })
 
 // Sunlit ambient particle breeze + 3D mouse-reactive tilt on dual floating bags
-const opening=$('#opening'),count=$('.count-scene'),bagFront=$('.bag-front'),bagBack=$('.bag-back'),numbers=$$('.count'),cinema=$('.cinema'),filmSec=$('#film'),nav=$$('nav a:not(.all-mobile)'),parts=nav.map(a=>$(a.hash))
+const opening=$('#opening'),count=$('.count-scene'),bagFront=$('.bag-front'),bagBack=$('.bag-back'),numbers=$$('.count'),cinema=$('.cinema'),filmSec=$('#film')
 
 ;(function initPackageFX(){
  const cv=$('.dust-canvas')
@@ -769,13 +779,11 @@ function render(){
  const maxScroll=Math.max(1,document.documentElement.scrollHeight-h)
  header.style.setProperty('--progress',clamp(y/maxScroll).toFixed(4))
  const first=opening.getBoundingClientRect(),r=count.parentNode.getBoundingClientRect(),c=count.getBoundingClientRect(),s=paper.getBoundingClientRect(),v=cinema.getBoundingClientRect(),f=filmSec.getBoundingClientRect()
- const part=lastIndex(parts,el=>el.getBoundingClientRect().top<=h*.36)
  if((y-lastY)*(lastY-holdY)<0)holdY=lastY
  if(Math.abs(y-holdY)>22||y<h*.5)header.classList.toggle('away',!still&&innerWidth<=900&&y>h*.62&&y>lastY)
  lastY=y
  header.classList.toggle('compact',y>48)
  header.classList.toggle('on-film',f.top<=44&&f.bottom>=44)
- nav.forEach((el,i)=>{if(i===part)el.setAttribute('aria-current','location');else el.removeAttribute('aria-current')})
  if(first.bottom>0){
   const q=still?0:clamp(y/first.height)
   opening.style.setProperty('--zoom',1+q*.09)

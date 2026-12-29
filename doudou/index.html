@@ -18,6 +18,8 @@
   if(m)m.content=t==='dark'?'#1c1815':'#f7f5ed';
   var l=q.get('lang')||localStorage.getItem('language');
   if(l==='en'||(l!=='zh'&&!navigator.language.toLowerCase().startsWith('zh')))document.documentElement.lang='en';
+  var ed=q.get('from')==='editorial'||(document.referrer&&document.referrer.indexOf('editorial.html')>-1);
+  if(ed)document.documentElement.dataset.edition='editorial';
  }catch(e){}
 })();
 </script>
@@ -37,13 +39,16 @@
 </svg>
 <header>
  <div class="header-shell">
-  <a class="author" data-portfolio="home" href="https://m4a1xy-web.github.io/-/" aria-label="陈晓奕作品集首页" data-aria-en="Xiaoyi Chen portfolio home"><img src="media/logo.svg" width="36" height="36" alt=""><span><b>XIAOYI</b> CHEN</span></a>
-  <nav id="links">
-   <a href="#package" class="wave-link" data-en="Packaging">包装设计</a><a href="#layers" class="wave-link" data-en="Structure">功能结构</a><a href="#film" class="wave-link" data-en="Film">产品短片</a><a href="#home" class="wave-link" data-en="At home">真实场景</a>
-   <a class="all-mobile" data-portfolio="works" href="https://m4a1xy-web.github.io/-/#/works"><span data-en="All work">全部作品</span><svg class="out"><use href="#arrow"/></svg></a>
+  <a class="author" data-portfolio="home" href="https://m4a1xy-web.github.io/-/" aria-label="陈晓奕作品集首页" data-aria-en="Xiaoyi Chen portfolio home"><img src="media/logo.svg" width="38" height="38" alt=""><span><b>XIAOYI</b> CHEN</span></a>
+  <nav id="links" aria-label="主导航" data-aria-en="Main navigation">
+   <a data-portfolio="works" class="wave-link is-current" aria-current="page" href="https://m4a1xy-web.github.io/-/#/works" data-en="Work">作品</a>
+   <a data-portfolio="approach" class="wave-link" href="https://m4a1xy-web.github.io/-/#/#approach" data-en="Approach">方法</a>
+   <a data-portfolio="profile" class="wave-link" href="https://m4a1xy-web.github.io/-/#/profile" data-en="Profile">关于</a>
+   <a data-portfolio="archive" class="wave-link" href="https://m4a1xy-web.github.io/-/#/archive" data-en="Archive">档案</a>
+   <a data-portfolio="contact" class="wave-link nav-contact" href="https://m4a1xy-web.github.io/-/#/contact" data-en="Let’s talk">聊聊</a>
   </nav>
-  <div class="tools"><button id="language" type="button" aria-label="Switch to English">EN</button><button id="themeToggle" type="button" aria-label="切换深色模式"><svg class="icon-moon"><use href="#moon"/></svg><svg class="icon-sun"><use href="#sun"/></svg></button><a class="all" data-portfolio="works" href="https://m4a1xy-web.github.io/-/#/works"><span data-en="All work">全部作品</span><i><svg class="out"><use href="#arrow"/></svg></i></a>
-  <button id="menu" type="button" aria-controls="links" aria-expanded="false" aria-label="目录" data-aria-en="Menu"><i></i><i></i></button></div>
+  <div class="tools"><button id="language" type="button" aria-label="Switch to English">EN</button><button id="themeToggle" type="button" aria-label="切换深色模式"><svg class="icon-moon"><use href="#moon"/></svg><svg class="icon-sun"><use href="#sun"/></svg></button>
+  <button id="menu" type="button" aria-controls="links" aria-expanded="false" aria-label="菜单" data-aria-en="Menu"><i></i><i></i></button></div>
   <span class="scroll-meter" aria-hidden="true"></span>
  </div>
 </header>
